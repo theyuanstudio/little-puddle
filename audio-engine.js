@@ -119,6 +119,25 @@
             playNote(185, 0.3, 0.10, { delay: 0.12, wet: 0.05 });
         },
 
+        // Bouncy spring "boing boing" — 2nd wrong
+        wrongFunny: function() {
+            playNote(600, 0.08, 0.25, { delay: 0, wet: 0.05 });
+            playNote(400, 0.08, 0.22, { delay: 0.08, wet: 0.05 });
+            playNote(700, 0.08, 0.25, { delay: 0.16, wet: 0.05 });
+            playNote(350, 0.08, 0.22, { delay: 0.24, wet: 0.05 });
+            playNote(800, 0.1, 0.28, { delay: 0.32, wet: 0.1 });
+            playNote(250, 0.3, 0.20, { delay: 0.42, wet: 0.15 });
+        },
+
+        // Slapstick "bonk bonk" — 3rd+ wrong
+        wrongBonk: function() {
+            playNote(180, 0.06, 0.30, { delay: 0, wet: 0 });
+            playNote(800, 0.04, 0.15, { delay: 0.02, wet: 0 });
+            playNote(160, 0.06, 0.28, { delay: 0.18, wet: 0 });
+            playNote(750, 0.04, 0.13, { delay: 0.20, wet: 0 });
+            playNote(140, 0.12, 0.25, { delay: 0.36, wet: 0.1 });
+        },
+
         pop: function() {
             // Quick percussive tap
             playNote(NOTES.G5, 0.08, 0.12, { wet: 0 });
