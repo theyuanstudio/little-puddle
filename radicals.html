@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Little Puddle - Chinese Radicals</title>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+        body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:linear-gradient(135deg,#fce4ec 0%,#f8bbd0 50%,#f48fb1 100%);min-height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden}
+        #game-container{position:relative;width:100%;max-width:520px;background:#fffef8;border-radius:24px;box-shadow:0 8px 32px rgba(136,14,79,0.15);overflow:hidden;padding:20px;display:flex;flex-direction:column;gap:12px}
+        .header{display:flex;justify-content:space-between;align-items:center}
+        .progress{font-size:15px;color:#880e4f;font-weight:600}
+        .level-badge{font-size:13px;padding:4px 12px;border-radius:20px;background:#fce4ec;color:#880e4f;font-weight:600}
+
+        .char-display{text-align:center;padding:8px 0}
+        .target-char{font-size:56px;color:#880e4f;font-weight:800}
+        .char-info{display:flex;justify-content:center;gap:16px;margin-top:6px;flex-wrap:wrap}
+        .info-tag{background:#fce4ec;padding:4px 12px;border-radius:12px;font-size:14px;color:#ad1457}
+        .sound-btn{background:none;border:none;font-size:24px;cursor:pointer;margin-left:6px}
+
+        #trace-canvas{width:100%;aspect-ratio:1;display:block;background:#fafafa;border-radius:16px;border:2px solid #fce4ec;cursor:pointer}
+
+        .combo-section{background:#fce4ec;border-radius:14px;padding:12px;text-align:center}
+        .combo-title{font-size:13px;color:#ad1457;font-weight:600;margin-bottom:8px}
+        .combo-row{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap}
+        .combo-char{font-size:28px;color:#880e4f;background:white;padding:6px 12px;border-radius:10px;cursor:pointer;transition:transform 0.2s}
+        .combo-char:active{transform:scale(1.1)}
+        .combo-plus{font-size:20px;color:#ad1457}
+        .combo-arrow{font-size:20px;color:#ad1457}
+        .combo-meaning{font-size:12px;color:#c2185b;margin-top:2px}
+
+        .nav-row{display:flex;justify-content:space-between;align-items:center}
+        .nav-btn{background:linear-gradient(135deg,#f48fb1,#e91e63);color:white;border:none;padding:12px 28px;font-size:18px;border-radius:14px;cursor:pointer;font-weight:600;box-shadow:0 3px 12px rgba(233,30,99,0.3)}
+        .nav-btn:active{transform:scale(1.05)}
+        .nav-btn:disabled{opacity:.4;pointer-events:none}
+        .feedback{text-align:center;font-size:28px;min-height:36px}
+
+        #start-screen,#complete-screen{position:absolute;top:0;left:0;right:0;bottom:0;background:rgba(255,255,255,.97);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;z-index:10}
+        #complete-screen{display:none}
+        h1{color:#880e4f;font-size:30px}
+        .subtitle{color:#e91e63;font-size:17px}
+        .btn{background:linear-gradient(135deg,#f48fb1,#e91e63);color:white;border:none;padding:18px 44px;font-size:22px;border-radius:16px;cursor:pointer;font-weight:600;box-shadow:0 4px 16px rgba(233,30,99,0.3)}
+
+        .radical-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:10px;max-width:320px}
+        .rad-cell{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:10px;font-size:22px;font-weight:700;cursor:pointer;transition:all .2s}
+        .rad-cell.done{background:#c8e6c9;color:#2e7d32}
+        .rad-cell.current{background:#e91e63;color:white;transform:scale(1.1)}
+        .rad-cell.pending{background:#fce4ec;color:#f48fb1}
+        .audio-toggle{background:none;border:2px solid #f8bbd0;border-radius:50%;width:34px;height:34px;font-size:17px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s}
+        .audio-toggle.off{opacity:.4}
+    </style>
+</head>
+<body>
+<div id="game-container">
+    <div id="start-screen">
+        <h1>🏮 Radical Garden</h1>
+        <p class="subtitle">Learn the building blocks of Chinese!</p>
+        <div class="radical-grid" id="start-grid"></div>
+        <button class="btn" style="margin-top:16px" onclick="startGame()">Start</button>
+    </div>
+    <div id="complete-screen">
+        <h1>🎊 Wonderful!</h1>
+        <p class="subtitle">You learned all the radicals!</p>
+        <button class="btn" onclick="restartGame()">Play Again</button>
+    </div>
+
+    <div class="header">
+        <div class="progress" id="progress">1/15</div>
+        <button class="audio-toggle" id="audio-toggle" onclick="toggleAudio()">🔊</button>
+        <div class="level-badge" id="level-badge">Basic</div>
+    </div>
+
+    <div class="char-display">
+        <span class="target-char" id="target-char">口</span>
+        <button class="sound-btn" onclick="speakChar()">🔊</button>
+        <div class="char-info" id="char-info"></div>
+    </div>
+
+    <canvas id="trace-canvas"></canvas>
+    <div class="feedback" id="feedback"></div>
+
+    <div class="combo-section" id="combo-section">
+        <div class="combo-title">See how it combines:</div>
+        <div class="combo-row" id="combo-row"></div>
+    </div>
+
+    <div class="nav-row">
+        <button class="nav-btn" id="prev-btn" onclick="prevChar()">←</button>
+        <button class="nav-btn" onclick="clearTrace()">Clear</button>
+        <button class="nav-btn" id="next-btn" onclick="nextChar()">→</button>
+    </div>
+</div>
+
+<script src="audio-engine.js"></script>
+<script>
+const RADICALS = [
+    // Basic set
+    {char:'口',pinyin:'kǒu',meaning:'mouth',strokes:3,level:'Basic',
+     combos:[{parts:['口','口','口'],result:'品',meaning:'character/quality'},{parts:['口','天'],result:'吞',meaning:'swallow'}]},
+    {char:'日',pinyin:'rì',meaning:'sun/day',strokes:4,level:'Basic',
+     combos:[{parts:['日','月'],result:'明',meaning:'bright'},{parts:['日','日'],result:'昌',meaning:'prosperous'}]},
+    {char:'月',pinyin:'yuè',meaning:'moon/month',strokes:4,level:'Basic',
+     combos:[{parts:['日','月'],result:'明',meaning:'bright'},{parts:['月','月'],result:'朋',meaning:'friend'}]},
+    {char:'木',pinyin:'mù',meaning:'tree/wood',strokes:4,level:'Basic',
+     combos:[{parts:['木','木'],result:'林',meaning:'forest'},{parts:['木','木','木'],result:'森',meaning:'dense forest'}]},
+    {char:'水',pinyin:'shuǐ',meaning:'water',strokes:4,level:'Basic',
+     combos:[{parts:['水','水','水'],result:'淼',meaning:'vast water'},{parts:['氵','工'],result:'江',meaning:'river'}]},
+    {char:'火',pinyin:'huǒ',meaning:'fire',strokes:4,level:'Basic',
+     combos:[{parts:['火','火'],result:'炎',meaning:'flame/hot'},{parts:['火','山'],result:'灾',meaning:'disaster'}]},
+    {char:'土',pinyin:'tǔ',meaning:'earth/soil',strokes:3,level:'Basic',
+     combos:[{parts:['土','土'],result:'圭',meaning:'jade tablet'},{parts:['土','也'],result:'地',meaning:'ground'}]},
+    {char:'人',pinyin:'rén',meaning:'person',strokes:2,level:'Basic',
+     combos:[{parts:['人','人'],result:'从',meaning:'follow'},{parts:['人','木'],result:'休',meaning:'rest'}]},
+    // Intermediate
+    {char:'大',pinyin:'dà',meaning:'big',strokes:3,level:'Intermediate',
+     combos:[{parts:['大','一'],result:'天',meaning:'sky/heaven'},{parts:['大','口'],result:'因',meaning:'cause'}]},
+    {char:'小',pinyin:'xiǎo',meaning:'small',strokes:3,level:'Intermediate',
+     combos:[{parts:['小','大'],result:'尖',meaning:'sharp/pointed'}]},
+    {char:'山',pinyin:'shān',meaning:'mountain',strokes:3,level:'Intermediate',
+     combos:[{parts:['山','山','山'],result:'𡷈',meaning:'many mountains'},{parts:['山','石'],result:'岩',meaning:'rock/cliff'}]},
+    {char:'女',pinyin:'nǚ',meaning:'woman',strokes:3,level:'Intermediate',
+     combos:[{parts:['女','子'],result:'好',meaning:'good'},{parts:['女','马'],result:'妈',meaning:'mother'}]},
+    {char:'子',pinyin:'zǐ',meaning:'child',strokes:3,level:'Intermediate',
+     combos:[{parts:['女','子'],result:'好',meaning:'good'},{parts:['子','子'],result:'孖',meaning:'twins'}]},
+    // Advanced
+    {char:'心',pinyin:'xīn',meaning:'heart/mind',strokes:4,level:'Advanced',
+     combos:[{parts:['心','田'],result:'思',meaning:'think'},{parts:['忄','生'],result:'性',meaning:'nature'}]},
+    {char:'手',pinyin:'shǒu',meaning:'hand',strokes:4,level:'Advanced',
+     combos:[{parts:['扌','寸'],result:'打',meaning:'hit'},{parts:['扌','巴'],result:'把',meaning:'hold'}]},
+];
+
+function toggleAudio(){SproutAudio.toggle();SproutAudio.updateButton()}
+document.addEventListener('DOMContentLoaded',()=>SproutAudio.updateButton());
+
+let currentIndex = 0;
+let canvas, ctx;
+let isTracing = false;
+let tracePoints = [];
+let allTraces = [];
+let completed = new Set();
+
+function speakChar() {
+    SproutAudio.init();
+    const r = RADICALS[currentIndex];
+    SproutAudio.speak(r.char, 'zh-CN');
+    setTimeout(()=> SproutAudio.speak(`means ${r.meaning}`, 'en'), 800);
+}
+
+function initCanvas(){
+    canvas=document.getElementById('trace-canvas');ctx=canvas.getContext('2d');
+    resizeCanvas();window.addEventListener('resize',resizeCanvas);
+    canvas.addEventListener('touchstart',e=>{e.preventDefault();onDown(e)},{passive:false});
+    canvas.addEventListener('touchmove',e=>{e.preventDefault();onMove(e)},{passive:false});
+    canvas.addEventListener('touchend',e=>{e.preventDefault();onUp()},{passive:false});
+    canvas.addEventListener('mousedown',onDown);canvas.addEventListener('mousemove',onMove);
+    canvas.addEventListener('mouseup',onUp);canvas.addEventListener('mouseleave',onUp);
+}
+function resizeCanvas(){const r=canvas.getBoundingClientRect();canvas.width=r.width*devicePixelRatio;canvas.height=r.height*devicePixelRatio;ctx.scale(devicePixelRatio,devicePixelRatio);drawCanvas()}
+function getPos(e){const r=canvas.getBoundingClientRect(),t=e.touches?e.touches[0]:e;return{x:t.clientX-r.left,y:t.clientY-r.top}}
+function onDown(e){SproutAudio.init();isTracing=true;tracePoints=[getPos(e)];SproutAudio.pop()}
+function onMove(e){if(!isTracing)return;tracePoints.push(getPos(e));drawCanvas();drawTrace(tracePoints,'#e91e63',6,1)}
+function onUp(){
+    if(!isTracing)return;isTracing=false;
+    if(tracePoints.length>10){allTraces.push([...tracePoints]);evaluate()}
+    tracePoints=[];drawCanvas();
+}
+
+function evaluate(){
+    let allDist=0;
+    for(const tr of allTraces)for(let i=1;i<tr.length;i++){const p=tr[i-1],c=tr[i];allDist+=Math.sqrt((c.x-p.x)**2+(c.y-p.y)**2)}
+    const r=canvas.getBoundingClientRect();
+    if(allDist/(r.width*1.2)>0.4){completed.add(currentIndex);SproutAudio.correct();document.getElementById('feedback').textContent='🌸 Beautiful!';setTimeout(()=>document.getElementById('feedback').textContent='',1500)}
+}
+
+function drawCanvas(){
+    const r=canvas.getBoundingClientRect();ctx.clearRect(0,0,r.width,r.height);
+    // Guide character
+    ctx.font=`bold ${r.width*.65}px -apple-system,sans-serif`;ctx.textAlign='center';ctx.textBaseline='middle';
+    ctx.fillStyle='#fce4ec';ctx.fillText(RADICALS[currentIndex].char,r.width/2,r.height/2);
+    // Grid lines for reference
+    ctx.strokeStyle='#f8bbd0';ctx.lineWidth=1;ctx.setLineDash([5,10]);ctx.globalAlpha=.3;
+    ctx.beginPath();ctx.moveTo(r.width/2,0);ctx.lineTo(r.width/2,r.height);ctx.moveTo(0,r.height/2);ctx.lineTo(r.width,r.height/2);ctx.stroke();
+    ctx.setLineDash([]);ctx.globalAlpha=1;
+    for(const tr of allTraces)drawTrace(tr,'#e91e63',5,.6);
+}
+
+function drawTrace(pts,col,w,a){
+    if(pts.length<2)return;ctx.beginPath();ctx.moveTo(pts[0].x,pts[0].y);
+    for(let i=1;i<pts.length;i++){const p=pts[i-1],c=pts[i];ctx.quadraticCurveTo(p.x,p.y,(p.x+c.x)/2,(p.y+c.y)/2)}
+    ctx.strokeStyle=col;ctx.lineWidth=w;ctx.lineCap='round';ctx.lineJoin='round';ctx.globalAlpha=a;ctx.stroke();ctx.globalAlpha=1;
+}
+
+function clearTrace(){allTraces=[];tracePoints=[];drawCanvas()}
+
+function updateUI(){
+    const r=RADICALS[currentIndex];
+    document.getElementById('target-char').textContent=r.char;
+    document.getElementById('progress').textContent=`${currentIndex+1}/${RADICALS.length}`;
+    document.getElementById('level-badge').textContent=r.level;
+    document.getElementById('char-info').innerHTML=
+        `<span class="info-tag">${r.pinyin}</span><span class="info-tag">${r.meaning}</span><span class="info-tag">${r.strokes} strokes</span>`;
+    // Combos
+    const comboRow=document.getElementById('combo-row');
+    comboRow.innerHTML='';
+    if(r.combos&&r.combos.length>0){
+        document.getElementById('combo-section').style.display='block';
+        for(const c of r.combos.slice(0,2)){
+            const div=document.createElement('div');div.style.display='flex';div.style.alignItems='center';div.style.gap='4px';div.style.margin='0 8px';
+            c.parts.forEach((p,i)=>{
+                if(i>0){const plus=document.createElement('span');plus.className='combo-plus';plus.textContent='+';div.appendChild(plus)}
+                const ch=document.createElement('span');ch.className='combo-char';ch.textContent=p;
+                ch.onclick=()=>{SproutAudio.speak(p,'zh-CN')};
+                div.appendChild(ch);
+            });
+            const arrow=document.createElement('span');arrow.className='combo-arrow';arrow.textContent='→';div.appendChild(arrow);
+            const res=document.createElement('span');res.className='combo-char';res.style.fontSize='32px';res.textContent=c.result;
+            res.onclick=()=>{SproutAudio.speak(c.result,'zh-CN')};
+            div.appendChild(res);
+            const meaning=document.createElement('div');meaning.className='combo-meaning';meaning.textContent=c.meaning;
+            const wrap=document.createElement('div');wrap.appendChild(div);wrap.appendChild(meaning);
+            comboRow.appendChild(wrap);
+        }
+    } else { document.getElementById('combo-section').style.display='none'; }
+    document.getElementById('prev-btn').disabled=currentIndex===0;
+    document.getElementById('next-btn').disabled=currentIndex===RADICALS.length-1;
+    document.getElementById('feedback').textContent=completed.has(currentIndex)?'🌸':'';
+}
+
+function nextChar(){if(currentIndex<RADICALS.length-1){currentIndex++;allTraces=[];tracePoints=[];updateUI();drawCanvas();setTimeout(speakChar,400)}if(completed.size===RADICALS.length)document.getElementById('complete-screen').style.display='flex'}
+function prevChar(){if(currentIndex>0){currentIndex--;allTraces=[];tracePoints=[];updateUI();drawCanvas()}}
+
+function startGame(){
+    document.getElementById('start-screen').style.display='none';
+    updateUI();drawCanvas();setTimeout(speakChar,500);
+}
+function restartGame(){currentIndex=0;completed.clear();allTraces=[];document.getElementById('complete-screen').style.display='none';updateUI();drawCanvas()}
+
+// Build start grid
+const sg=document.getElementById('start-grid');
+RADICALS.forEach(r=>{const d=document.createElement('div');d.className='rad-cell pending';d.textContent=r.char;sg.appendChild(d)});
+
+initCanvas();
+</script>
+</body>
+</html>

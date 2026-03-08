@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Little Puddle - Pattern Puzzle</title>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+        body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:linear-gradient(135deg,#e3f2fd 0%,#bbdefb 50%,#90caf9 100%);min-height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden}
+        #game{position:relative;width:100%;max-width:520px;background:#fffef8;border-radius:24px;box-shadow:0 8px 32px rgba(21,101,192,0.15);overflow:hidden;padding:24px 20px;display:flex;flex-direction:column;gap:14px}
+
+        .header{display:flex;justify-content:space-between;align-items:center}
+        .score{font-size:16px;color:#1565c0;font-weight:600}
+        .level-tabs{display:flex;gap:6px}
+        .level-tab{background:#e3f2fd;border:2px solid #90caf9;padding:5px 12px;border-radius:14px;font-size:12px;cursor:pointer;color:#1565c0;font-weight:600;transition:all .2s}
+        .level-tab.active{background:#1e88e5;border-color:#1565c0;color:white}
+
+        .prompt{text-align:center;color:#1565c0;font-size:16px;font-weight:600;padding:4px 0}
+
+        .sequence{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;padding:12px;background:#e3f2fd;border-radius:16px;min-height:70px}
+        .seq-item{width:52px;height:52px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:28px;border:3px solid #90caf9;background:white}
+        .seq-item.blank{background:#fff9c4;border:3px dashed #fbc02d;font-size:24px}
+        .seq-item.blank::after{content:'?';color:#f57f17;font-weight:700}
+
+        .choices{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:4px 0}
+        .choice{height:60px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:30px;background:#e3f2fd;border:3px solid #90caf9;cursor:pointer;transition:all .15s}
+        .choice:active{transform:scale(.93)}
+        .choice.correct{background:#4caf50;border-color:#2e7d32}
+        .choice.wrong{background:#ffcdd2;border-color:#ef5350}
+
+        .feedback{text-align:center;font-size:26px;min-height:34px}
+        .streak{text-align:center;font-size:14px;color:#1565c0;min-height:20px}
+
+        #start-screen{position:absolute;top:0;left:0;right:0;bottom:0;background:rgba(255,255,255,.97);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;z-index:10}
+        h1{color:#1565c0;font-size:28px}
+        .subtitle{color:#42a5f5;font-size:16px}
+        .btn{background:linear-gradient(135deg,#42a5f5,#1e88e5);color:white;border:none;padding:18px 44px;font-size:22px;border-radius:16px;cursor:pointer;font-weight:600;box-shadow:0 4px 16px rgba(30,136,229,0.3)}
+
+        .audio-toggle{background:none;border:2px solid #90caf9;border-radius:50%;width:34px;height:34px;font-size:17px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s}
+        .audio-toggle.off{opacity:.4}
+        .particle{position:absolute;pointer-events:none;font-size:22px;animation:fly 1s ease-out forwards}
+        @keyframes fly{0%{opacity:1;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.3)}}
+    </style>
+</head>
+<body>
+<div id="game">
+    <div id="start-screen">
+        <h1>🧩 Pattern Puzzle</h1>
+        <p class="subtitle">Find what comes next!</p>
+        <button class="btn" onclick="startGame()">Start</button>
+    </div>
+
+    <div class="header">
+        <div class="score">⭐ <span id="score">0</span></div>
+        <button class="audio-toggle" id="audio-toggle" onclick="toggleAudio()">🔊</button>
+        <div class="level-tabs">
+            <button class="level-tab active" data-lv="easy" onclick="setLevel('easy')">Easy</button>
+            <button class="level-tab" data-lv="medium" onclick="setLevel('medium')">Medium</button>
+            <button class="level-tab" data-lv="hard" onclick="setLevel('hard')">Hard</button>
+        </div>
+    </div>
+
+    <div class="prompt" id="prompt">What comes next?</div>
+    <div class="sequence" id="sequence"></div>
+    <div class="choices" id="choices"></div>
+    <div class="feedback" id="feedback"></div>
+    <div class="streak" id="streak"></div>
+</div>
+
+<script src="audio-engine.js"></script>
+<script>
+// Pattern generators by difficulty
+const SHAPES = ['🔴','🔵','🟢','🟡','🟣','🟠','🩷'];
+const ANIMALS = ['🐱','🐶','🐟','🐦','🐰','🐷','🐮','🐵'];
+const FOOD = ['🍎','🍌','🍇','🍉','🍊','🍓','🍒'];
+const NUMBERS_EMOJI = ['1️⃣','2️⃣','3️⃣','4️⃣','5️⃣','6️⃣','7️⃣','8️⃣','9️⃣'];
+
+function toggleAudio(){SproutAudio.toggle();SproutAudio.updateButton()}
+document.addEventListener('DOMContentLoaded',()=>SproutAudio.updateButton());
+
+let level = 'easy';
+let score = 0;
+let streak = 0;
+let answered = false;
+
+function setLevel(lv){
+    level=lv;
+    document.querySelectorAll('.level-tab').forEach(b=>b.classList.toggle('active',b.dataset.lv===lv));
+    generateRound();
+}
+
+function pick(arr,n){const s=shuffle([...arr]);return s.slice(0,n)}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function randInt(min,max){return Math.floor(Math.random()*(max-min+1))+min}
+
+function generatePattern(){
+    const patternType = randInt(0, level==='easy'?2 : level==='medium'?4 : 6);
+
+    switch(patternType){
+        case 0: { // AB AB AB — simple repeat
+            const items=pick(SHAPES,2);
+            const seq=[];for(let i=0;i<6;i++)seq.push(items[i%2]);
+            return {seq, answer:seq[seq.length-1], prompt:'What comes next?'};
+        }
+        case 1: { // ABC ABC — 3-item repeat
+            const items=pick(ANIMALS,3);
+            const seq=[];for(let i=0;i<7;i++)seq.push(items[i%3]);
+            return {seq, answer:seq[seq.length-1], prompt:'Complete the pattern!'};
+        }
+        case 2: { // AA BB AA BB — double repeat
+            const items=pick(FOOD,2);
+            const seq=[];
+            for(let i=0;i<8;i++)seq.push(items[Math.floor(i/2)%2]);
+            return {seq, answer:seq[seq.length-1], prompt:'What comes next?'};
+        }
+        case 3: { // Growing: A AB ABC
+            const items=pick(SHAPES,3);
+            const seq=[items[0], items[0],items[1], items[0],items[1],items[2], items[0]];
+            return {seq, answer:items[0], prompt:'What comes next?'};
+        }
+        case 4: { // Mirror: ABCBA
+            const items=pick(ANIMALS,3);
+            const seq=[items[0],items[1],items[2],items[1],items[0],items[1],items[2]];
+            return {seq, answer:seq[seq.length-1], prompt:'Continue the pattern!'};
+        }
+        case 5: { // Number sequence +1
+            const start=randInt(0,5);
+            const seq=[];for(let i=0;i<5;i++)seq.push(NUMBERS_EMOJI[start+i]);
+            return {seq, answer:NUMBERS_EMOJI[start+4], prompt:'What number is next?'};
+        }
+        case 6: { // ABCD repeat with 4 items
+            const items=pick(SHAPES,4);
+            const seq=[];for(let i=0;i<9;i++)seq.push(items[i%4]);
+            return {seq, answer:seq[seq.length-1], prompt:'Complete the pattern!'};
+        }
+    }
+}
+
+function generateRound(){
+    answered=false;
+    const {seq, answer, prompt} = generatePattern();
+
+    // Show all but last, last is blank
+    const visible=seq.slice(0,-1);
+    const seqEl=document.getElementById('sequence');
+    seqEl.innerHTML='';
+    visible.forEach(s=>{
+        const d=document.createElement('div');d.className='seq-item';d.textContent=s;
+        seqEl.appendChild(d);
+    });
+    const blank=document.createElement('div');blank.className='seq-item blank';
+    seqEl.appendChild(blank);
+
+    document.getElementById('prompt').textContent=prompt;
+
+    // Generate choices: answer + distractors
+    const pool=new Set();
+    pool.add(answer);
+    const allItems=[...SHAPES,...ANIMALS,...FOOD,...NUMBERS_EMOJI];
+    while(pool.size<4){
+        pool.add(allItems[randInt(0,allItems.length-1)]);
+    }
+    const choices=shuffle([...pool]);
+
+    const choicesEl=document.getElementById('choices');
+    choicesEl.innerHTML='';
+    choices.forEach(c=>{
+        const btn=document.createElement('div');
+        btn.className='choice';
+        btn.textContent=c;
+        btn.onclick=()=>onChoose(c,answer,btn,blank);
+        choicesEl.appendChild(btn);
+    });
+
+    document.getElementById('feedback').textContent='';
+}
+
+function onChoose(chosen,answer,btn,blank){
+    if(answered)return;
+    SproutAudio.init();
+    answered=true;
+
+    if(chosen===answer){
+        btn.classList.add('correct');
+        blank.classList.remove('blank');
+        blank.textContent=answer;
+        blank.style.background='#c8e6c9';blank.style.borderStyle='solid';blank.style.borderColor='#4caf50';
+        score++;streak++;
+        document.getElementById('score').textContent=score;
+        document.getElementById('feedback').textContent='🎉 Correct!';
+        document.getElementById('streak').textContent=streak>1?`🔥 ${streak} in a row!`:'';
+        SproutAudio.correct();
+        spawnParticles();
+        setTimeout(generateRound,1500);
+    } else {
+        btn.classList.add('wrong');
+        streak=0;
+        document.getElementById('feedback').textContent='Not quite!';
+        document.getElementById('streak').textContent='';
+        SproutAudio.wrong();
+        // Show correct
+        setTimeout(()=>{
+            document.querySelectorAll('.choice').forEach(c=>{
+                if(c.textContent===answer)c.classList.add('correct');
+            });
+            blank.classList.remove('blank');
+            blank.textContent=answer;
+            blank.style.background='#c8e6c9';blank.style.borderStyle='solid';blank.style.borderColor='#4caf50';
+        },600);
+        setTimeout(generateRound,2500);
+    }
+}
+
+function spawnParticles(){
+    const container=document.getElementById('game');
+    const emojis=['⭐','🌟','✨','🎉','💫'];
+    for(let i=0;i<6;i++){
+        const p=document.createElement('div');p.className='particle';
+        p.textContent=emojis[Math.floor(Math.random()*emojis.length)];
+        p.style.left=(30+Math.random()*40)+'%';p.style.top=(40+Math.random()*20)+'%';
+        p.style.setProperty('--dx',(Math.random()-.5)*200+'px');
+        p.style.setProperty('--dy',-(50+Math.random()*150)+'px');
+        container.appendChild(p);setTimeout(()=>p.remove(),1000);
+    }
+}
+
+function startGame(){
+    SproutAudio.init();
+    document.getElementById('start-screen').style.display='none';
+    generateRound();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Little Puddle - Word World</title>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+        body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:linear-gradient(135deg,#fff3e0 0%,#ffe0b2 50%,#ffcc80 100%);min-height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden}
+        #game{position:relative;width:100%;max-width:520px;background:#fffef8;border-radius:24px;box-shadow:0 8px 32px rgba(230,81,0,0.15);overflow:hidden;padding:24px 20px;display:flex;flex-direction:column;gap:12px}
+
+        .header{display:flex;justify-content:space-between;align-items:center}
+        .score{font-size:16px;color:#e65100;font-weight:600}
+        .cat-tabs{display:flex;gap:5px;flex-wrap:wrap}
+        .cat-tab{background:#fff3e0;border:2px solid #ffe0b2;padding:5px 12px;border-radius:16px;font-size:12px;cursor:pointer;color:#e65100;font-weight:600;transition:all .2s}
+        .cat-tab.active{background:#ff9800;border-color:#e65100;color:white}
+
+        .mode-row{display:flex;gap:6px;justify-content:center}
+        .mode-tab{background:#fff3e0;border:2px solid #ffe0b2;padding:6px 16px;border-radius:16px;font-size:13px;cursor:pointer;color:#e65100;font-weight:600;transition:all .2s}
+        .mode-tab.active{background:#e65100;border-color:#bf360c;color:white}
+
+        .prompt-area{text-align:center;padding:10px 0}
+        .prompt-main{font-size:72px;transition:transform .3s;min-height:80px;display:flex;align-items:center;justify-content:center}
+        .prompt-main.text-mode{font-size:38px;color:#e65100;font-weight:700}
+        .prompt-sub{font-size:14px;color:#bf360c;margin-top:6px;min-height:20px}
+        .sound-btn{background:none;border:none;font-size:28px;cursor:pointer;margin-top:4px}
+        .listen-prompt{font-size:64px;cursor:pointer;animation:pulse 2s infinite}
+        @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
+        .listen-hint{font-size:14px;color:#bf360c;margin-top:8px}
+
+        .match-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+        .match-card{background:#fff3e0;border:3px solid #ffe0b2;border-radius:16px;padding:14px;text-align:center;cursor:pointer;transition:all .15s;min-height:80px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+        .match-card:active{transform:scale(.95)}
+        .match-card.correct{background:#4caf50;border-color:#2e7d32}
+        .match-card.correct .card-text,.match-card.correct .card-sub{color:white}
+        .match-card.wrong{background:#ffcdd2;border-color:#ef5350}
+        .card-text{font-size:28px;font-weight:700;color:#e65100}
+        .card-sub{font-size:13px;color:#ff9800;margin-top:2px}
+        .card-emoji{font-size:36px}
+
+        .visual-area{height:110px;border-radius:16px;display:flex;align-items:center;justify-content:center;transition:background .5s;margin-top:2px}
+
+        .feedback{text-align:center;font-size:26px;min-height:34px}
+
+        #start-screen{position:absolute;top:0;left:0;right:0;bottom:0;background:rgba(255,255,255,.97);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;z-index:10}
+        h1{color:#e65100;font-size:28px}
+        .subtitle{color:#ff9800;font-size:16px}
+        .btn{background:linear-gradient(135deg,#ffb74d,#ff9800);color:white;border:none;padding:16px 40px;font-size:20px;border-radius:16px;cursor:pointer;font-weight:600;box-shadow:0 4px 16px rgba(255,152,0,0.3)}
+        .start-label{font-size:13px;color:#bf360c;font-weight:600;margin-top:8px}
+
+        .audio-toggle{background:none;border:2px solid #ffe0b2;border-radius:50%;width:34px;height:34px;font-size:17px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s}
+        .audio-toggle.off{opacity:.4}
+        .particle{position:absolute;pointer-events:none;font-size:24px;animation:fly 1s ease-out forwards}
+        @keyframes fly{0%{opacity:1;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.3)}}
+    </style>
+</head>
+<body>
+<div id="game">
+    <div id="start-screen">
+        <h1>🌍 Word World</h1>
+        <p class="subtitle">Match words to pictures!</p>
+        <div class="start-label">Learning Mode</div>
+        <div class="mode-row" id="start-modes">
+            <button class="mode-tab active" data-mode="read" onclick="setStartMode('read')">📖 Read</button>
+            <button class="mode-tab" data-mode="listen" onclick="setStartMode('listen')">👂 Listen</button>
+            <button class="mode-tab" data-mode="hybrid" onclick="setStartMode('hybrid')">🔀 Hybrid</button>
+        </div>
+        <button class="btn" onclick="startGame()">Start</button>
+    </div>
+
+    <div class="header">
+        <div class="score">⭐ <span id="score">0</span></div>
+        <button class="audio-toggle" id="audio-toggle" onclick="toggleAudio()">🔊</button>
+        <div class="cat-tabs">
+            <button class="cat-tab active" data-cat="colors" onclick="switchCat('colors')">Colors</button>
+            <button class="cat-tab" data-cat="animals" onclick="switchCat('animals')">Animals</button>
+            <button class="cat-tab" data-cat="shapes" onclick="switchCat('shapes')">Shapes</button>
+            <button class="cat-tab" data-cat="food" onclick="switchCat('food')">Food</button>
+        </div>
+    </div>
+
+    <div class="mode-row" id="game-modes">
+        <button class="mode-tab active" data-mode="read" onclick="switchMode('read')">📖 Read</button>
+        <button class="mode-tab" data-mode="listen" onclick="switchMode('listen')">👂 Listen</button>
+        <button class="mode-tab" data-mode="hybrid" onclick="switchMode('hybrid')">🔀 Hybrid</button>
+    </div>
+
+    <div class="prompt-area" id="prompt-area">
+        <div class="prompt-main" id="prompt-main">🔴</div>
+        <button class="sound-btn" id="sound-btn" onclick="speakPrompt()">🔊</button>
+        <div class="prompt-sub" id="prompt-sub"></div>
+    </div>
+
+    <div class="visual-area" id="visual-area"></div>
+
+    <div class="match-grid" id="match-grid"></div>
+
+    <div class="feedback" id="feedback"></div>
+</div>
+
+<script src="audio-engine.js"></script>
+<script>
+const CATEGORIES = {
+    colors: [
+        {en:'Red',cn:'红色',pinyin:'hóng sè',emoji:'🔴',color:'#f44336'},
+        {en:'Blue',cn:'蓝色',pinyin:'lán sè',emoji:'🔵',color:'#2196f3'},
+        {en:'Green',cn:'绿色',pinyin:'lǜ sè',emoji:'🟢',color:'#4caf50'},
+        {en:'Yellow',cn:'黄色',pinyin:'huáng sè',emoji:'🟡',color:'#ffeb3b'},
+        {en:'Purple',cn:'紫色',pinyin:'zǐ sè',emoji:'🟣',color:'#9c27b0'},
+        {en:'Orange',cn:'橙色',pinyin:'chéng sè',emoji:'🟠',color:'#ff9800'},
+        {en:'Pink',cn:'粉色',pinyin:'fěn sè',emoji:'🩷',color:'#e91e63'},
+        {en:'White',cn:'白色',pinyin:'bái sè',emoji:'⚪',color:'#f5f5f5'},
+        {en:'Black',cn:'黑色',pinyin:'hēi sè',emoji:'⚫',color:'#212121'},
+        {en:'Brown',cn:'棕色',pinyin:'zōng sè',emoji:'🟤',color:'#795548'},
+    ],
+    animals: [
+        {en:'Cat',cn:'猫',pinyin:'māo',emoji:'🐱'},{en:'Dog',cn:'狗',pinyin:'gǒu',emoji:'🐶'},
+        {en:'Fish',cn:'鱼',pinyin:'yú',emoji:'🐟'},{en:'Bird',cn:'鸟',pinyin:'niǎo',emoji:'🐦'},
+        {en:'Rabbit',cn:'兔子',pinyin:'tù zi',emoji:'🐰'},{en:'Horse',cn:'马',pinyin:'mǎ',emoji:'🐴'},
+        {en:'Pig',cn:'猪',pinyin:'zhū',emoji:'🐷'},{en:'Cow',cn:'牛',pinyin:'niú',emoji:'🐮'},
+        {en:'Monkey',cn:'猴子',pinyin:'hóu zi',emoji:'🐵'},{en:'Elephant',cn:'大象',pinyin:'dà xiàng',emoji:'🐘'},
+        {en:'Tiger',cn:'老虎',pinyin:'lǎo hǔ',emoji:'🐯'},{en:'Panda',cn:'熊猫',pinyin:'xióng māo',emoji:'🐼'},
+    ],
+    shapes: [
+        {en:'Circle',cn:'圆形',pinyin:'yuán xíng',emoji:'⭕'},{en:'Square',cn:'正方形',pinyin:'zhèng fāng xíng',emoji:'🔲'},
+        {en:'Triangle',cn:'三角形',pinyin:'sān jiǎo xíng',emoji:'🔺'},{en:'Star',cn:'星形',pinyin:'xīng xíng',emoji:'⭐'},
+        {en:'Heart',cn:'心形',pinyin:'xīn xíng',emoji:'❤️'},{en:'Diamond',cn:'菱形',pinyin:'líng xíng',emoji:'🔷'},
+        {en:'Moon',cn:'月亮',pinyin:'yuè liang',emoji:'🌙'},{en:'Sun',cn:'太阳',pinyin:'tài yáng',emoji:'☀️'},
+    ],
+    food: [
+        {en:'Apple',cn:'苹果',pinyin:'píng guǒ',emoji:'🍎'},{en:'Banana',cn:'香蕉',pinyin:'xiāng jiāo',emoji:'🍌'},
+        {en:'Rice',cn:'米饭',pinyin:'mǐ fàn',emoji:'🍚'},{en:'Noodles',cn:'面条',pinyin:'miàn tiáo',emoji:'🍜'},
+        {en:'Bread',cn:'面包',pinyin:'miàn bāo',emoji:'🍞'},{en:'Milk',cn:'牛奶',pinyin:'niú nǎi',emoji:'🥛'},
+        {en:'Egg',cn:'鸡蛋',pinyin:'jī dàn',emoji:'🥚'},{en:'Watermelon',cn:'西瓜',pinyin:'xī guā',emoji:'🍉'},
+        {en:'Grape',cn:'葡萄',pinyin:'pú tao',emoji:'🍇'},{en:'Cake',cn:'蛋糕',pinyin:'dàn gāo',emoji:'🎂'},
+    ]
+};
+
+function toggleAudio(){SproutAudio.toggle();SproutAudio.updateButton()}
+document.addEventListener('DOMContentLoaded',()=>SproutAudio.updateButton());
+
+let currentCat = 'colors';
+let target = null;
+let options = [];
+let score = 0;
+let answered = false;
+let roundCount = 0;
+
+// Game mode: 'read', 'listen', 'hybrid'
+let gameMode = 'read';
+
+// Sub-mode for the current round (what's actually shown)
+// read sub-modes: 'en2emoji', 'cn2emoji', 'emoji2en', 'emoji2cn'
+// listen sub-modes: 'listen-en', 'listen-cn'
+let subMode = 'en2emoji';
+
+const READ_SUBS = ['en2emoji','cn2emoji','emoji2en','emoji2cn'];
+const LISTEN_SUBS = ['listen-en','listen-cn'];
+const ALL_SUBS = [...READ_SUBS,...LISTEN_SUBS];
+
+function setStartMode(m){
+    gameMode=m;
+    document.querySelectorAll('#start-modes .mode-tab').forEach(b=>b.classList.toggle('active',b.dataset.mode===m));
+}
+
+function switchMode(m){
+    gameMode=m;
+    document.querySelectorAll('#game-modes .mode-tab').forEach(b=>b.classList.toggle('active',b.dataset.mode===m));
+    generateRound();
+}
+
+function pickSubMode(){
+    if(gameMode==='read'){
+        return READ_SUBS[roundCount%READ_SUBS.length];
+    } else if(gameMode==='listen'){
+        return LISTEN_SUBS[roundCount%LISTEN_SUBS.length];
+    } else {
+        // hybrid: mix all
+        return ALL_SUBS[roundCount%ALL_SUBS.length];
+    }
+}
+
+function speakPrompt(){
+    if(subMode==='listen-en'){
+        SproutAudio.speak(target.en,'en');
+    } else if(subMode==='listen-cn'){
+        SproutAudio.speak(target.cn,'zh-CN');
+    } else {
+        SproutAudio.speakBoth(target.en, target.cn, 700);
+    }
+}
+
+function switchCat(cat){
+    currentCat=cat;
+    document.querySelectorAll('.cat-tab').forEach(b=>b.classList.toggle('active',b.dataset.cat===cat));
+    generateRound();
+}
+
+function generateRound(){
+    answered=false;
+    roundCount++;
+    const items=CATEGORIES[currentCat];
+
+    subMode=pickSubMode();
+
+    const shuffled=shuffle([...items]);
+    target=shuffled[0];
+    options=shuffle(shuffled.slice(0,4));
+
+    renderRound();
+
+    // Auto-speak for listen modes, delayed speak for read
+    if(subMode.startsWith('listen')){
+        setTimeout(()=>speakPrompt(),300);
+    } else {
+        setTimeout(()=>speakPrompt(),500);
+    }
+}
+
+function isListenMode(){ return subMode.startsWith('listen'); }
+
+function renderRound(){
+    const va=document.getElementById('visual-area');
+    const grid=document.getElementById('match-grid');
+    const pm=document.getElementById('prompt-main');
+    const ps=document.getElementById('prompt-sub');
+    const sb=document.getElementById('sound-btn');
+
+    pm.className='prompt-main';
+
+    if(isListenMode()){
+        // Listen mode: show speaker icon, no text
+        const lang = subMode==='listen-en' ? 'English' : '中文';
+        pm.innerHTML=`<span class="listen-prompt" onclick="speakPrompt()">🔊</span>`;
+        ps.textContent=`Listen and match! (${lang})`;
+        sb.style.display='none';
+    } else if(subMode==='en2emoji'){
+        pm.textContent=target.en;
+        pm.classList.add('text-mode');
+        ps.textContent=`${target.cn} (${target.pinyin})`;
+        sb.style.display='';
+    } else if(subMode==='cn2emoji'){
+        pm.textContent=target.cn;
+        pm.classList.add('text-mode');
+        ps.textContent=`${target.en} (${target.pinyin})`;
+        sb.style.display='';
+    } else if(subMode==='emoji2en'){
+        pm.textContent=target.emoji;
+        ps.textContent='';
+        sb.style.display='';
+    } else if(subMode==='emoji2cn'){
+        pm.textContent=target.emoji;
+        ps.textContent='';
+        sb.style.display='';
+    }
+
+    // Visual area for colors
+    if(currentCat==='colors'&&target.color&&!isListenMode()){
+        va.style.background=target.color;va.style.display='flex';
+        va.innerHTML=`<span style="font-size:48px">${target.emoji}</span>`;
+    } else {
+        va.style.background='#fff3e0';va.style.display='none';
+    }
+
+    // Choice cards
+    grid.innerHTML='';
+    options.forEach((opt,i)=>{
+        const card=document.createElement('div');
+        card.className='match-card';
+        card.onclick=()=>onChoose(i);
+
+        if(subMode==='en2emoji'||subMode==='cn2emoji'||isListenMode()){
+            // Choices are emojis
+            card.innerHTML=`<div class="card-emoji">${opt.emoji}</div><div class="card-sub">${isListenMode()?'':opt.en}</div>`;
+        } else if(subMode==='emoji2en'){
+            card.innerHTML=`<div class="card-text">${opt.en}</div><div class="card-sub">${opt.cn}</div>`;
+        } else {
+            card.innerHTML=`<div class="card-text">${opt.cn}</div><div class="card-sub">${opt.pinyin}</div>`;
+        }
+        grid.appendChild(card);
+    });
+
+    document.getElementById('feedback').textContent='';
+}
+
+function onChoose(i){
+    if(answered)return;
+    SproutAudio.init();
+    answered=true;
+    const cards=document.querySelectorAll('.match-card');
+
+    if(options[i]===target){
+        cards[i].classList.add('correct');
+        score++;
+        document.getElementById('score').textContent=score;
+        SproutAudio.correct();
+        document.getElementById('feedback').textContent='🎉 Correct!';
+        spawnParticles();
+
+        // On correct, reveal the word if in listen mode
+        if(isListenMode()){
+            const pm=document.getElementById('prompt-main');
+            pm.innerHTML='';
+            pm.textContent=target.emoji;
+            pm.className='prompt-main';
+            document.getElementById('prompt-sub').textContent=`${target.en} — ${target.cn} (${target.pinyin})`;
+        }
+        SproutAudio.speak(target.cn, 'zh-CN');
+        setTimeout(generateRound,1800);
+    } else {
+        cards[i].classList.add('wrong');
+        SproutAudio.wrong();
+        document.getElementById('feedback').textContent='Try again!';
+        // In listen mode, replay the audio
+        if(isListenMode()) setTimeout(()=>speakPrompt(),600);
+        setTimeout(()=>{
+            for(let j=0;j<options.length;j++){if(options[j]===target)cards[j].classList.add('correct')}
+        },500);
+        setTimeout(generateRound,2500);
+    }
+}
+
+function spawnParticles(){
+    const container=document.getElementById('game');
+    const emojis=['⭐','🌟','✨','🎉','🌸'];
+    for(let i=0;i<6;i++){
+        const p=document.createElement('div');p.className='particle';
+        p.textContent=emojis[Math.floor(Math.random()*emojis.length)];
+        p.style.left=(30+Math.random()*40)+'%';p.style.top=(40+Math.random()*20)+'%';
+        p.style.setProperty('--dx',(Math.random()-.5)*200+'px');
+        p.style.setProperty('--dy',-(50+Math.random()*150)+'px');
+        container.appendChild(p);setTimeout(()=>p.remove(),1000);
+    }
+}
+
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+function startGame(){
+    SproutAudio.init();
+    document.getElementById('start-screen').style.display='none';
+    // Sync game mode tabs with start selection
+    document.querySelectorAll('#game-modes .mode-tab').forEach(b=>b.classList.toggle('active',b.dataset.mode===gameMode));
+    generateRound();
+}
+</script>
+</body>
+</html>

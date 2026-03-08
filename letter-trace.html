@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Little Puddle - Letter Trace</title>
+    <style>
+        * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; touch-action:manipulation; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 50%, #90caf9 100%);
+            min-height: 100vh; display:flex; align-items:center; justify-content:center; overflow:hidden;
+        }
+        #game-container {
+            position:relative; width:100%; max-width:520px; background:#fffef8;
+            border-radius:24px; box-shadow:0 8px 32px rgba(21,101,192,0.15); overflow:hidden; padding:20px;
+        }
+        .header { display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; }
+        .progress-text { font-size:15px; color:#1565c0; font-weight:600; }
+        .mode-toggle {
+            display:flex; gap:6px;
+        }
+        .mode-btn {
+            background:#e3f2fd; border:2px solid #bbdefb; padding:5px 14px; border-radius:16px;
+            font-size:13px; cursor:pointer; color:#1565c0; font-weight:600; transition:all 0.2s;
+        }
+        .mode-btn.active { background:#1976d2; border-color:#1565c0; color:white; }
+
+        .letter-display {
+            text-align:center; padding:8px 0;
+        }
+        .target-letter {
+            font-size:36px; color:#0d47a1; font-weight:800;
+        }
+        .letter-word {
+            font-size:18px; color:#42a5f5; margin-top:4px;
+        }
+        .letter-word .emoji { font-size:28px; }
+        .sound-btn { background:none; border:none; font-size:24px; cursor:pointer; margin-left:6px; }
+
+        #trace-canvas {
+            width:100%; aspect-ratio:1; display:block; background:#fafafa;
+            border-radius:16px; border:2px solid #e3f2fd; cursor:pointer;
+        }
+
+        .nav-row { display:flex; justify-content:space-between; align-items:center; margin-top:12px; }
+        .nav-btn {
+            background:linear-gradient(135deg,#42a5f5,#1e88e5); color:white; border:none;
+            padding:12px 28px; font-size:18px; border-radius:14px; cursor:pointer; font-weight:600;
+            box-shadow:0 3px 12px rgba(25,118,210,0.3); transition:transform 0.2s;
+        }
+        .nav-btn:active { transform:scale(1.05); }
+        .nav-btn:disabled { opacity:0.4; pointer-events:none; }
+
+        .feedback {
+            text-align:center; font-size:28px; min-height:40px; margin-top:8px;
+            transition: opacity 0.3s;
+        }
+
+        #start-screen, #complete-screen {
+            position:absolute; top:0;left:0;right:0;bottom:0; background:rgba(255,255,255,0.97);
+            display:flex; flex-direction:column; align-items:center; justify-content:center; gap:16px; z-index:10;
+        }
+        #complete-screen { display:none; }
+        h1 { color:#1565c0; font-size:30px; }
+        .subtitle { color:#42a5f5; font-size:17px; }
+        .btn {
+            background:linear-gradient(135deg,#42a5f5,#1e88e5); color:white; border:none;
+            padding:18px 44px; font-size:22px; border-radius:16px; cursor:pointer; font-weight:600;
+            box-shadow:0 4px 16px rgba(25,118,210,0.3);
+        }
+
+        .letter-grid {
+            display:grid; grid-template-columns:repeat(7,1fr); gap:6px; margin-top:10px; max-width:350px;
+        }
+        .letter-dot {
+            width:100%; aspect-ratio:1; border-radius:50%; display:flex; align-items:center; justify-content:center;
+            font-size:14px; font-weight:700; transition:all 0.3s;
+        }
+        .letter-dot.done { background:#c8e6c9; color:#2e7d32; }
+        .letter-dot.current { background:#1976d2; color:white; transform:scale(1.15); }
+        .letter-dot.pending { background:#e3f2fd; color:#90caf9; }
+        .audio-toggle{background:none;border:2px solid #bbdefb;border-radius:50%;width:34px;height:34px;font-size:17px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s}
+        .audio-toggle.off{opacity:.4}
+    </style>
+</head>
+<body>
+<div id="game-container">
+    <div id="start-screen">
+        <h1>🔤 Letter Garden</h1>
+        <p class="subtitle">Trace letters to grow your alphabet!</p>
+        <div class="mode-toggle" style="margin-top:8px">
+            <button class="mode-btn active" onclick="setStartCase('upper')">ABC</button>
+            <button class="mode-btn" onclick="setStartCase('lower')">abc</button>
+            <button class="mode-btn" onclick="setStartCase('both')">Aa</button>
+        </div>
+        <button class="btn" style="margin-top:16px" onclick="startGame()">Start</button>
+    </div>
+
+    <div id="complete-screen">
+        <h1>🌈 Amazing!</h1>
+        <p class="subtitle">You traced every letter!</p>
+        <button class="btn" onclick="restartGame()">Play Again</button>
+    </div>
+
+    <div class="header">
+        <div class="progress-text" id="progress">A — 1/26</div>
+        <button class="audio-toggle" id="audio-toggle" onclick="toggleAudio()">🔊</button>
+        <div class="mode-toggle">
+            <button class="mode-btn active" id="btn-upper" onclick="switchCase('upper')">ABC</button>
+            <button class="mode-btn" id="btn-lower" onclick="switchCase('lower')">abc</button>
+        </div>
+    </div>
+
+    <div class="letter-display">
+        <span class="target-letter" id="target-letter">A</span>
+        <button class="sound-btn" onclick="speakLetter()">🔊</button>
+        <div class="letter-word" id="letter-word"><span class="emoji">🍎</span> Apple</div>
+    </div>
+
+    <canvas id="trace-canvas"></canvas>
+
+    <div class="feedback" id="feedback"></div>
+
+    <div class="nav-row">
+        <button class="nav-btn" id="prev-btn" onclick="prevLetter()">←</button>
+        <button class="nav-btn" onclick="clearTrace()">Clear</button>
+        <button class="nav-btn" id="next-btn" onclick="nextLetter()">→</button>
+    </div>
+</div>
+
+<script src="audio-engine.js"></script>
+<script>
+const LETTERS = [
+    {letter:'A',word:'Apple',emoji:'🍎'},{letter:'B',word:'Bear',emoji:'🐻'},{letter:'C',word:'Cat',emoji:'🐱'},
+    {letter:'D',word:'Dog',emoji:'🐶'},{letter:'E',word:'Elephant',emoji:'🐘'},{letter:'F',word:'Fish',emoji:'🐟'},
+    {letter:'G',word:'Grapes',emoji:'🍇'},{letter:'H',word:'House',emoji:'🏠'},{letter:'I',word:'Ice cream',emoji:'🍦'},
+    {letter:'J',word:'Jellyfish',emoji:'🪼'},{letter:'K',word:'Kite',emoji:'🪁'},{letter:'L',word:'Lion',emoji:'🦁'},
+    {letter:'M',word:'Moon',emoji:'🌙'},{letter:'N',word:'Nest',emoji:'🪹'},{letter:'O',word:'Orange',emoji:'🍊'},
+    {letter:'P',word:'Penguin',emoji:'🐧'},{letter:'Q',word:'Queen',emoji:'👸'},{letter:'R',word:'Rainbow',emoji:'🌈'},
+    {letter:'S',word:'Star',emoji:'⭐'},{letter:'T',word:'Tree',emoji:'🌳'},{letter:'U',word:'Umbrella',emoji:'☂️'},
+    {letter:'V',word:'Violin',emoji:'🎻'},{letter:'W',word:'Whale',emoji:'🐋'},{letter:'X',word:'Xylophone',emoji:'🎵'},
+    {letter:'Y',word:'Yarn',emoji:'🧶'},{letter:'Z',word:'Zebra',emoji:'🦓'}
+];
+
+// Simplified stroke guides for uppercase (normalized 0-1 coordinates)
+const STROKES = {
+    'A':[[.5,.1],[.15,.9],' ',[.5,.1],[.85,.9],' ',[.3,.55],[.7,.55]],
+    'B':[[.2,.1],[.2,.9],' ',[.2,.1],[.65,.1],[.78,.2],[.78,.35],[.65,.48],[.2,.5],' ',[.2,.5],[.7,.5],[.82,.62],[.82,.78],[.7,.9],[.2,.9]],
+    'C':[[.8,.25],[.65,.12],[.45,.1],[.28,.18],[.2,.35],[.2,.65],[.28,.82],[.45,.9],[.65,.88],[.8,.75]],
+    'D':[[.2,.1],[.2,.9],' ',[.2,.1],[.55,.1],[.72,.2],[.8,.4],[.8,.6],[.72,.8],[.55,.9],[.2,.9]],
+    'E':[[.75,.1],[.2,.1],[.2,.5],[.65,.5],' ',[.2,.5],[.2,.9],[.75,.9]],
+    'F':[[.2,.9],[.2,.1],[.75,.1],' ',[.2,.5],[.6,.5]],
+    'G':[[.8,.25],[.6,.1],[.4,.1],[.22,.25],[.2,.5],[.22,.75],[.4,.9],[.6,.9],[.8,.75],[.8,.5],[.55,.5]],
+    'H':[[.2,.1],[.2,.9],' ',[.8,.1],[.8,.9],' ',[.2,.5],[.8,.5]],
+    'I':[[.35,.1],[.65,.1],' ',[.5,.1],[.5,.9],' ',[.35,.9],[.65,.9]],
+    'J':[[.35,.1],[.7,.1],' ',[.55,.1],[.55,.75],[.45,.88],[.3,.88],[.22,.75]],
+    'K':[[.2,.1],[.2,.9],' ',[.75,.1],[.2,.55],' ',[.35,.42],[.75,.9]],
+    'L':[[.2,.1],[.2,.9],[.75,.9]],
+    'M':[[.15,.9],[.15,.1],[.5,.55],[.85,.1],[.85,.9]],
+    'N':[[.2,.9],[.2,.1],[.8,.9],[.8,.1]],
+    'O':[[.5,.1],[.25,.1],[.15,.3],[.15,.7],[.25,.9],[.5,.9],[.75,.9],[.85,.7],[.85,.3],[.75,.1],[.5,.1]],
+    'P':[[.2,.9],[.2,.1],[.6,.1],[.78,.2],[.78,.35],[.6,.48],[.2,.48]],
+    'Q':[[.5,.1],[.25,.1],[.15,.3],[.15,.7],[.25,.9],[.5,.9],[.75,.9],[.85,.7],[.85,.3],[.75,.1],[.5,.1],' ',[.6,.7],[.85,.95]],
+    'R':[[.2,.9],[.2,.1],[.6,.1],[.78,.2],[.78,.35],[.6,.48],[.2,.48],' ',[.5,.48],[.8,.9]],
+    'S':[[.78,.22],[.6,.1],[.4,.1],[.22,.22],[.22,.35],[.4,.48],[.6,.52],[.78,.65],[.78,.78],[.6,.9],[.4,.9],[.22,.78]],
+    'T':[[.15,.1],[.85,.1],' ',[.5,.1],[.5,.9]],
+    'U':[[.2,.1],[.2,.7],[.3,.85],[.5,.9],[.7,.85],[.8,.7],[.8,.1]],
+    'V':[[.15,.1],[.5,.9],[.85,.1]],
+    'W':[[.1,.1],[.3,.9],[.5,.4],[.7,.9],[.9,.1]],
+    'X':[[.2,.1],[.8,.9],' ',[.8,.1],[.2,.9]],
+    'Y':[[.15,.1],[.5,.5],' ',[.85,.1],[.5,.5],[.5,.9]],
+    'Z':[[.2,.1],[.8,.1],[.2,.9],[.8,.9]]
+};
+
+function toggleAudio(){SproutAudio.toggle();SproutAudio.updateButton()}
+document.addEventListener('DOMContentLoaded',()=>SproutAudio.updateButton());
+
+let currentIndex = 0;
+let caseMode = 'upper'; // 'upper', 'lower', 'both'
+let startCaseMode = 'upper';
+let canvas, ctx, canvasRect;
+let isTracing = false;
+let tracePoints = [];
+let allTraces = [];
+let completed = new Set();
+
+function speakLetter() {
+    SproutAudio.init();
+    const l = LETTERS[currentIndex];
+    const letter = getDisplayLetter();
+    SproutAudio.speak(letter, 'en');
+    setTimeout(() => SproutAudio.speak(`${letter} is for ${l.word}`, 'en'), 600);
+}
+
+function getDisplayLetter() {
+    const base = LETTERS[currentIndex].letter;
+    if (caseMode === 'lower') return base.toLowerCase();
+    if (caseMode === 'both') return base + base.toLowerCase();
+    return base;
+}
+
+function initCanvas() {
+    canvas = document.getElementById('trace-canvas');
+    ctx = canvas.getContext('2d');
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+    canvas.addEventListener('touchstart', e=>{e.preventDefault();onDown(e);},{passive:false});
+    canvas.addEventListener('touchmove', e=>{e.preventDefault();onMove(e);},{passive:false});
+    canvas.addEventListener('touchend', e=>{e.preventDefault();onUp();},{passive:false});
+    canvas.addEventListener('mousedown', onDown);
+    canvas.addEventListener('mousemove', onMove);
+    canvas.addEventListener('mouseup', onUp);
+    canvas.addEventListener('mouseleave', onUp);
+}
+
+function resizeCanvas() {
+    const r = canvas.getBoundingClientRect();
+    canvas.width = r.width * devicePixelRatio;
+    canvas.height = r.height * devicePixelRatio;
+    ctx.scale(devicePixelRatio, devicePixelRatio);
+    canvasRect = canvas.getBoundingClientRect();
+    drawCanvas();
+}
+
+function getPos(e) {
+    const r = canvas.getBoundingClientRect();
+    const t = e.touches ? e.touches[0] : e;
+    return { x: t.clientX - r.left, y: t.clientY - r.top };
+}
+
+function onDown(e) { SproutAudio.init(); isTracing=true; tracePoints=[getPos(e)]; SproutAudio.pop(); }
+function onMove(e) { if(!isTracing)return; tracePoints.push(getPos(e)); drawCanvas(); drawUserTrace(tracePoints,'#1976d2',6,1); }
+function onUp() {
+    if(!isTracing)return; isTracing=false;
+    if(tracePoints.length > 10) { allTraces.push([...tracePoints]); evaluateTrace(); }
+    tracePoints = [];
+    drawCanvas();
+}
+
+function evaluateTrace() {
+    // Simple check: did they draw enough on the canvas?
+    let totalDist = 0;
+    for (let i=1;i<allTraces[allTraces.length-1].length;i++) {
+        const p=allTraces[allTraces.length-1][i-1], c=allTraces[allTraces.length-1][i];
+        totalDist += Math.sqrt((c.x-p.x)**2+(c.y-p.y)**2);
+    }
+    const r = canvas.getBoundingClientRect();
+    const coverage = totalDist / (r.width * 0.5);
+
+    // Check total coverage across all traces
+    let allDist = 0;
+    for (const tr of allTraces) {
+        for (let i=1;i<tr.length;i++) {
+            const p=tr[i-1],c=tr[i];
+            allDist += Math.sqrt((c.x-p.x)**2+(c.y-p.y)**2);
+        }
+    }
+    const totalCoverage = allDist / (r.width * 1.5);
+
+    if (totalCoverage > 0.5) {
+        completed.add(currentIndex);
+        SproutAudio.correct();
+        document.getElementById('feedback').textContent = '⭐ Great job!';
+        setTimeout(()=> document.getElementById('feedback').textContent='', 1500);
+    }
+}
+
+function drawCanvas() {
+    const r = canvas.getBoundingClientRect();
+    ctx.clearRect(0,0,r.width,r.height);
+
+    // Draw guide letter
+    const letter = caseMode === 'lower' ? LETTERS[currentIndex].letter.toLowerCase() : LETTERS[currentIndex].letter;
+    ctx.font = `bold ${r.width * 0.7}px -apple-system, sans-serif`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillStyle = '#e3f2fd';
+    ctx.fillText(letter, r.width/2, r.height/2);
+
+    // Draw stroke guides
+    const strokes = STROKES[LETTERS[currentIndex].letter];
+    if (strokes) {
+        ctx.beginPath();
+        let penDown = true;
+        for (const p of strokes) {
+            if (p === ' ') { penDown = false; continue; }
+            const x = p[0] * r.width * 0.8 + r.width * 0.1;
+            const y = p[1] * r.height * 0.8 + r.height * 0.1;
+            if (!penDown) { ctx.moveTo(x,y); penDown=true; }
+            else ctx.lineTo(x,y);
+        }
+        ctx.strokeStyle = '#bbdefb';
+        ctx.lineWidth = 3;
+        ctx.setLineDash([8,8]);
+        ctx.lineCap = 'round';
+        ctx.stroke();
+        ctx.setLineDash([]);
+    }
+
+    // Draw previous traces
+    for (const tr of allTraces) {
+        drawUserTrace(tr, '#1976d2', 5, 0.6);
+    }
+}
+
+function drawUserTrace(points, color, width, alpha) {
+    if (points.length < 2) return;
+    ctx.beginPath();
+    ctx.moveTo(points[0].x, points[0].y);
+    for (let i=1;i<points.length;i++) {
+        const p=points[i-1],c=points[i];
+        ctx.quadraticCurveTo(p.x,p.y,(p.x+c.x)/2,(p.y+c.y)/2);
+    }
+    ctx.strokeStyle=color; ctx.lineWidth=width; ctx.lineCap='round'; ctx.lineJoin='round';
+    ctx.globalAlpha=alpha; ctx.stroke(); ctx.globalAlpha=1;
+}
+
+function clearTrace() { allTraces=[]; tracePoints=[]; drawCanvas(); }
+
+function updateUI() {
+    const l = LETTERS[currentIndex];
+    document.getElementById('target-letter').textContent = getDisplayLetter();
+    document.getElementById('letter-word').innerHTML = `<span class="emoji">${l.emoji}</span> ${l.word}`;
+    document.getElementById('progress').textContent = `${l.letter} — ${currentIndex+1}/26`;
+    document.getElementById('prev-btn').disabled = currentIndex === 0;
+    document.getElementById('next-btn').disabled = currentIndex === 25;
+    document.getElementById('feedback').textContent = completed.has(currentIndex) ? '⭐' : '';
+}
+
+function nextLetter() {
+    if (currentIndex < 25) { currentIndex++; allTraces=[]; tracePoints=[]; updateUI(); drawCanvas(); speakLetter(); }
+    if (completed.size === 26) document.getElementById('complete-screen').style.display = 'flex';
+}
+function prevLetter() {
+    if (currentIndex > 0) { currentIndex--; allTraces=[]; tracePoints=[]; updateUI(); drawCanvas(); }
+}
+
+function switchCase(mode) {
+    caseMode = mode;
+    document.getElementById('btn-upper').classList.toggle('active', mode==='upper');
+    document.getElementById('btn-lower').classList.toggle('active', mode==='lower');
+    updateUI(); drawCanvas();
+}
+
+function setStartCase(mode) {
+    startCaseMode = mode;
+    document.querySelectorAll('#start-screen .mode-btn').forEach(b => b.classList.remove('active'));
+    event.target.classList.add('active');
+}
+
+function startGame() {
+    caseMode = startCaseMode;
+    document.getElementById('start-screen').style.display = 'none';
+    switchCase(caseMode === 'both' ? 'upper' : caseMode);
+    updateUI(); drawCanvas();
+    setTimeout(speakLetter, 500);
+}
+
+function restartGame() {
+    currentIndex=0; completed.clear(); allTraces=[]; tracePoints=[];
+    document.getElementById('complete-screen').style.display='none';
+    updateUI(); drawCanvas();
+}
+
+initCanvas();
+</script>
+</body>
+</html>

@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Little Puddle - Memory Match</title>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+        body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:linear-gradient(135deg,#e8f5e9 0%,#c8e6c9 50%,#a5d6a7 100%);min-height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden}
+        #game{position:relative;width:100%;max-width:520px;background:#fffef8;border-radius:24px;box-shadow:0 8px 32px rgba(46,125,50,0.15);overflow:hidden;padding:24px 20px;display:flex;flex-direction:column;gap:12px}
+
+        .header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+        .stats{display:flex;gap:16px;font-size:15px;color:#2e7d32;font-weight:600}
+        .cat-tabs{display:flex;gap:6px;flex-wrap:wrap}
+        .cat-tab{background:#e8f5e9;border:2px solid #a5d6a7;padding:5px 12px;border-radius:14px;font-size:12px;cursor:pointer;color:#2e7d32;font-weight:600;transition:all .2s}
+        .cat-tab.active{background:#4caf50;border-color:#2e7d32;color:white}
+
+        .board{display:grid;gap:8px;justify-content:center}
+        .card{aspect-ratio:1;border-radius:14px;cursor:pointer;position:relative;transform-style:preserve-3d;transition:transform .4s}
+        .card.flipped{transform:rotateY(180deg)}
+        .card.matched{transform:rotateY(180deg)}
+        .card-face{position:absolute;inset:0;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;backface-visibility:hidden}
+        .card-back{background:linear-gradient(135deg,#66bb6a,#43a047);border:3px solid #2e7d32;display:flex;align-items:center;justify-content:center}
+        .card-back::after{content:'🌱';font-size:36px}
+        .card-front{background:#e8f5e9;border:3px solid #a5d6a7;transform:rotateY(180deg)}
+        .card.matched .card-front{background:#c8e6c9;border-color:#66bb6a}
+        .card-emoji{font-size:48px}
+        .card-label{font-size:16px;color:#2e7d32;font-weight:600;margin-top:4px;text-align:center;line-height:1.2}
+
+        .feedback{text-align:center;font-size:26px;min-height:34px}
+        .size-row{display:flex;gap:6px;justify-content:center}
+        .size-btn{background:#e8f5e9;border:2px solid #a5d6a7;padding:5px 12px;border-radius:14px;font-size:12px;cursor:pointer;color:#2e7d32;font-weight:600;transition:all .2s}
+        .size-btn.active{background:#4caf50;border-color:#2e7d32;color:white}
+
+        #start-screen{position:absolute;top:0;left:0;right:0;bottom:0;background:rgba(255,255,255,.97);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;z-index:10}
+        h1{color:#2e7d32;font-size:28px}
+        .subtitle{color:#4caf50;font-size:16px}
+        .btn{background:linear-gradient(135deg,#66bb6a,#4caf50);color:white;border:none;padding:18px 44px;font-size:22px;border-radius:16px;cursor:pointer;font-weight:600;box-shadow:0 4px 16px rgba(76,175,80,0.3)}
+
+        .audio-toggle{background:none;border:2px solid #a5d6a7;border-radius:50%;width:34px;height:34px;font-size:17px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s}
+        .audio-toggle.off{opacity:.4}
+        .particle{position:absolute;pointer-events:none;font-size:22px;animation:fly 1s ease-out forwards}
+        @keyframes fly{0%{opacity:1;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.3)}}
+
+        #win-screen{position:absolute;top:0;left:0;right:0;bottom:0;background:rgba(255,255,255,.95);display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;z-index:10}
+        .win-emoji{font-size:64px}
+        .win-text{font-size:22px;color:#2e7d32;font-weight:700}
+        .win-stats{font-size:15px;color:#4caf50}
+    </style>
+</head>
+<body>
+<div id="game">
+    <div id="start-screen">
+        <h1>🧠 Memory Match</h1>
+        <p class="subtitle">Find the matching pairs!</p>
+        <button class="btn" onclick="startGame()">Start</button>
+    </div>
+
+    <div id="win-screen">
+        <div class="win-emoji">🎉🌟🎉</div>
+        <div class="win-text">You did it!</div>
+        <div class="win-stats" id="win-stats"></div>
+        <button class="btn" onclick="newRound()">Play Again</button>
+    </div>
+
+    <div class="header">
+        <div class="stats">
+            <button class="audio-toggle" id="audio-toggle" onclick="toggleAudio()">🔊</button>
+            <span>⭐ <span id="moves">0</span> moves</span>
+            <span>✅ <span id="pairs">0</span>/<span id="total-pairs">0</span></span>
+        </div>
+        <div class="cat-tabs">
+            <button class="cat-tab active" data-cat="animals" onclick="switchCat('animals')">Animals</button>
+            <button class="cat-tab" data-cat="food" onclick="switchCat('food')">Food</button>
+            <button class="cat-tab" data-cat="nature" onclick="switchCat('nature')">Nature</button>
+            <button class="cat-tab" data-cat="mixed" onclick="switchCat('mixed')">Mix</button>
+        </div>
+    </div>
+
+    <div class="size-row">
+        <button class="size-btn active" data-size="4" onclick="setSize(4)">2×2</button>
+        <button class="size-btn" data-size="8" onclick="setSize(8)">2×4</button>
+        <button class="size-btn" data-size="12" onclick="setSize(12)">3×4</button>
+        <button class="size-btn" data-size="16" onclick="setSize(16)">4×4</button>
+    </div>
+
+    <div class="board" id="board"></div>
+    <div class="feedback" id="feedback"></div>
+</div>
+
+<script src="audio-engine.js"></script>
+<script>
+const DECKS = {
+    animals: [
+        {emoji:'🐱',en:'Cat',cn:'猫'},{emoji:'🐶',en:'Dog',cn:'狗'},
+        {emoji:'🐟',en:'Fish',cn:'鱼'},{emoji:'🐦',en:'Bird',cn:'鸟'},
+        {emoji:'🐰',en:'Rabbit',cn:'兔子'},{emoji:'🐴',en:'Horse',cn:'马'},
+        {emoji:'🐷',en:'Pig',cn:'猪'},{emoji:'🐮',en:'Cow',cn:'牛'},
+        {emoji:'🐵',en:'Monkey',cn:'猴子'},{emoji:'🐘',en:'Elephant',cn:'大象'},
+        {emoji:'🐯',en:'Tiger',cn:'老虎'},{emoji:'🐼',en:'Panda',cn:'熊猫'},
+    ],
+    food: [
+        {emoji:'🍎',en:'Apple',cn:'苹果'},{emoji:'🍌',en:'Banana',cn:'香蕉'},
+        {emoji:'🍚',en:'Rice',cn:'米饭'},{emoji:'🍜',en:'Noodles',cn:'面条'},
+        {emoji:'🍞',en:'Bread',cn:'面包'},{emoji:'🥛',en:'Milk',cn:'牛奶'},
+        {emoji:'🥚',en:'Egg',cn:'鸡蛋'},{emoji:'🍉',en:'Watermelon',cn:'西瓜'},
+        {emoji:'🍇',en:'Grape',cn:'葡萄'},{emoji:'🎂',en:'Cake',cn:'蛋糕'},
+        {emoji:'🍕',en:'Pizza',cn:'比萨'},{emoji:'🍦',en:'Ice cream',cn:'冰淇淋'},
+    ],
+    nature: [
+        {emoji:'🌸',en:'Flower',cn:'花'},{emoji:'🌳',en:'Tree',cn:'树'},
+        {emoji:'☀️',en:'Sun',cn:'太阳'},{emoji:'🌙',en:'Moon',cn:'月亮'},
+        {emoji:'⭐',en:'Star',cn:'星星'},{emoji:'🌈',en:'Rainbow',cn:'彩虹'},
+        {emoji:'☁️',en:'Cloud',cn:'云'},{emoji:'🌊',en:'Wave',cn:'波浪'},
+        {emoji:'🍃',en:'Leaf',cn:'叶子'},{emoji:'🌺',en:'Hibiscus',cn:'木槿'},
+        {emoji:'🍄',en:'Mushroom',cn:'蘑菇'},{emoji:'🌻',en:'Sunflower',cn:'向日葵'},
+    ]
+};
+
+function toggleAudio(){SproutAudio.toggle();SproutAudio.updateButton()}
+document.addEventListener('DOMContentLoaded',()=>SproutAudio.updateButton());
+
+let currentCat = 'animals';
+let boardSize = 4;
+let cards = [];
+let flipped = [];
+let matched = 0;
+let moves = 0;
+let locked = false;
+
+function switchCat(cat){
+    currentCat=cat;
+    document.querySelectorAll('.cat-tab').forEach(b=>b.classList.toggle('active',b.dataset.cat===cat));
+    newRound();
+}
+
+function setSize(s){
+    boardSize=s;
+    document.querySelectorAll('.size-btn').forEach(b=>b.classList.toggle('active',+b.dataset.size===s));
+    newRound();
+}
+
+function getDeck(){
+    if(currentCat==='mixed'){
+        const all=[...DECKS.animals,...DECKS.food,...DECKS.nature];
+        return shuffle(all);
+    }
+    return [...DECKS[currentCat]];
+}
+
+function newRound(){
+    document.getElementById('win-screen').style.display='none';
+    matched=0;moves=0;flipped=[];locked=false;
+    const pairCount=boardSize/2;
+    const deck=shuffle(getDeck()).slice(0,pairCount);
+
+    // Create pairs: one shows emoji, other shows word
+    cards=[];
+    deck.forEach((item,idx)=>{
+        cards.push({id:idx,type:'emoji',item,matchId:idx});
+        cards.push({id:idx,type:'word',item,matchId:idx});
+    });
+    cards=shuffle(cards);
+
+    updateStats();
+    renderBoard();
+    document.getElementById('feedback').textContent='';
+}
+
+function renderBoard(){
+    const board=document.getElementById('board');
+    let cols;
+    if(boardSize<=4)cols=2;
+    else if(boardSize<=8)cols=4;
+    else if(boardSize<=12)cols=4;
+    else cols=4;
+
+    board.style.gridTemplateColumns=`repeat(${cols},1fr)`;
+    board.innerHTML='';
+
+    cards.forEach((card,i)=>{
+        const el=document.createElement('div');
+        el.className='card';
+        el.innerHTML=`
+            <div class="card-face card-back"></div>
+            <div class="card-face card-front">
+                ${card.type==='emoji'
+                    ?`<div class="card-emoji">${card.item.emoji}</div><div class="card-label">${card.item.en}</div>`
+                    :`<div class="card-label" style="font-size:24px;font-weight:700;color:#2e7d32">${card.item.cn}</div><div class="card-label">${card.item.en}</div>`
+                }
+            </div>`;
+        el.onclick=()=>flipCard(i,el);
+        board.appendChild(el);
+    });
+}
+
+function flipCard(i,el){
+    if(locked)return;
+    if(flipped.length>=2)return;
+    if(el.classList.contains('flipped')||el.classList.contains('matched'))return;
+
+    SproutAudio.init();
+    SproutAudio.flip();
+    el.classList.add('flipped');
+    flipped.push({index:i,el});
+
+    const item=cards[i].item;
+    SproutAudio.speak(item.en, 'en');
+
+    if(flipped.length===2){
+        moves++;
+        updateStats();
+        locked=true;
+
+        const [a,b]=flipped;
+        if(cards[a.index].matchId===cards[b.index].matchId && a.index!==b.index){
+            setTimeout(()=>{
+                a.el.classList.add('matched');
+                b.el.classList.add('matched');
+                matched++;
+                updateStats();
+                SproutAudio.match();
+                document.getElementById('feedback').textContent='🎉 Match!';
+                spawnParticles();
+                SproutAudio.speak(item.cn, 'zh-CN');
+                flipped=[];
+                locked=false;
+                if(matched===boardSize/2){
+                    setTimeout(showWin,800);
+                }
+            },500);
+        } else {
+            setTimeout(()=>{
+                SproutAudio.wrong();
+                document.getElementById('feedback').textContent='Try again!';
+                a.el.classList.remove('flipped');
+                b.el.classList.remove('flipped');
+                flipped=[];
+                locked=false;
+            },900);
+        }
+    }
+}
+
+function updateStats(){
+    document.getElementById('moves').textContent=moves;
+    document.getElementById('pairs').textContent=matched;
+    document.getElementById('total-pairs').textContent=boardSize/2;
+}
+
+function showWin(){
+    SproutAudio.win();
+    const stars=moves<=boardSize/2+2?'⭐⭐⭐':moves<=boardSize?'⭐⭐':'⭐';
+    document.getElementById('win-stats').textContent=`${moves} moves ${stars}`;
+    document.getElementById('win-screen').style.display='flex';
+}
+
+function spawnParticles(){
+    const container=document.getElementById('game');
+    const emojis=['⭐','🌟','✨','🎉','🌸'];
+    for(let i=0;i<6;i++){
+        const p=document.createElement('div');p.className='particle';
+        p.textContent=emojis[Math.floor(Math.random()*emojis.length)];
+        p.style.left=(30+Math.random()*40)+'%';p.style.top=(40+Math.random()*20)+'%';
+        p.style.setProperty('--dx',(Math.random()-.5)*200+'px');
+        p.style.setProperty('--dy',-(50+Math.random()*150)+'px');
+        container.appendChild(p);setTimeout(()=>p.remove(),1000);
+    }
+}
+
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+function startGame(){
+    SproutAudio.init();
+    document.getElementById('start-screen').style.display='none';
+    newRound();
+}
+</script>
+</body>
+</html>
