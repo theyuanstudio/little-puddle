@@ -24,7 +24,7 @@
         .card.matched{transform:rotateY(180deg)}
         .card-face{position:absolute;inset:0;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;backface-visibility:hidden}
         .card-back{background:linear-gradient(135deg,#66bb6a,#43a047);border:3px solid #2e7d32;display:flex;align-items:center;justify-content:center}
-        .card-back::after{content:'🌱';font-size:36px}
+        .card-back::after{content:'';display:block;width:36px;height:36px;background:url('assets/logo-96.png') center/contain no-repeat}
         .card-front{background:#e8f5e9;border:3px solid #a5d6a7;transform:rotateY(180deg)}
         .card.matched .card-front{background:#c8e6c9;border-color:#66bb6a}
         .card-emoji{font-size:48px}
@@ -35,7 +35,9 @@
         .size-btn{background:#e8f5e9;border:2px solid #a5d6a7;padding:5px 12px;border-radius:14px;font-size:12px;cursor:pointer;color:#2e7d32;font-weight:600;transition:all .2s}
         .size-btn.active{background:#4caf50;border-color:#2e7d32;color:white}
 
-        #start-screen{position:fixed;top:0;left:0;right:0;bottom:0;background:linear-gradient(135deg,#e8f5e9 0%,#c8e6c9 50%,#a5d6a7 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;z-index:100;overflow:auto;padding:20px}
+        #start-screen{position:fixed;top:0;left:0;right:0;bottom:0;background:url('assets/backgrounds/memory-match.png') center/cover no-repeat, linear-gradient(180deg,#e8f4fd,#d0ebff,#b8dfff);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;z-index:100;overflow:auto;padding:20px}
+        #start-screen>*{position:relative;z-index:1}
+        #start-screen::after{content:'';position:absolute;inset:0;background:rgba(255,255,255,0.4);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
         h1{font-family:'Paytone One',sans-serif;color:#2e7d32;font-size:28px}
         .subtitle{color:#4caf50;font-size:16px}
         .btn{background:linear-gradient(135deg,#66bb6a,#4caf50);color:white;border:none;padding:18px 44px;font-size:22px;border-radius:16px;cursor:pointer;font-weight:600;box-shadow:0 4px 16px rgba(76,175,80,0.3)}
@@ -55,7 +57,7 @@
     </style>
 </head>
 <body>
-<a class="home-logo" onclick="var s=document.getElementById('start-screen'); if(!s||s.style.display==='none'?confirm('Leave the game and go back to Little Puddle?'):true) window.location.href='index.html'">🌱 Little Puddle</a>
+<a class="home-logo" onclick="var s=document.getElementById('start-screen'); if(!s||s.style.display==='none'?confirm('Leave the game and go back to Little Puddle?'):true) window.location.href='index.html'"><img src="assets/logo-96.png" alt="" style="width:28px;height:28px;vertical-align:middle;margin-right:4px">Little Puddle</a>
 <div id="game">
     <div id="start-screen">
         <h1>🧠 Memory Match</h1>
@@ -96,6 +98,7 @@
 </div>
 
 <script src="audio-engine.js"></script>
+<script src="puddle-character.js"></script>
 <script>
 const DECKS = {
     animals: [
@@ -227,6 +230,7 @@ function flipCard(i,el){
                 matched++;
                 updateStats();
                 SproutAudio.match();
+                PuddleCharacter.correct();
                 document.getElementById('feedback').textContent='🎉 Match!';
                 spawnParticles();
                 SproutAudio.speak(item.cn, 'zh-CN');
@@ -239,6 +243,7 @@ function flipCard(i,el){
         } else {
             setTimeout(()=>{
                 SproutAudio.wrong();
+                PuddleCharacter.wrong();
                 document.getElementById('feedback').textContent='Try again!';
                 a.el.classList.remove('flipped');
                 b.el.classList.remove('flipped');

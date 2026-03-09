@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Little Puddle — Background Illustrations Preview</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Paytone+One&display=swap" rel="stylesheet">
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:'Nunito',system-ui,sans-serif;background:linear-gradient(180deg,#e8f4fd,#d0ebff,#b8dfff);min-height:100vh;padding:32px 20px}
+        h1{font-family:'Paytone One',sans-serif;color:#1a6fb5;text-align:center;font-size:28px;margin-bottom:4px}
+        .subtitle{text-align:center;color:#6EC5FF;font-size:15px;margin-bottom:32px}
+        .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:24px;max-width:1100px;margin:0 auto}
+        .card{background:white;border-radius:20px;overflow:hidden;box-shadow:0 4px 20px rgba(110,197,255,0.12);transition:transform .2s}
+        .card:hover{transform:translateY(-4px)}
+        .card-img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+        .card-info{padding:16px 20px}
+        .card-info h3{font-family:'Paytone One',sans-serif;font-size:18px;color:#1a6fb5;font-weight:400;margin-bottom:4px}
+        .card-info .scene{font-size:13px;color:#6EC5FF;font-weight:600;margin-bottom:4px}
+        .card-info .desc{font-size:12px;color:#999;line-height:1.4}
+
+        /* Start screen mockup */
+        .mockup{position:relative;aspect-ratio:1;overflow:hidden}
+        .mockup img{width:100%;height:100%;object-fit:cover}
+        .mockup-overlay{
+            position:absolute;inset:0;
+            display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+            background:rgba(255,255,255,0.3);
+            backdrop-filter:blur(2px);
+        }
+        .mockup-overlay h2{font-family:'Paytone One',sans-serif;font-size:22px;color:#1a6fb5;text-shadow:0 1px 8px rgba(255,255,255,0.8)}
+        .mockup-overlay p{font-size:13px;color:#1a6fb5;text-shadow:0 1px 4px rgba(255,255,255,0.8)}
+        .mockup-overlay .mock-btn{
+            background:linear-gradient(135deg,#6EC5FF,#1a6fb5);color:white;border:none;
+            padding:10px 28px;font-size:16px;border-radius:14px;font-weight:600;
+            box-shadow:0 4px 16px rgba(26,111,181,0.3);margin-top:4px;
+        }
+
+        .section-title{font-family:'Paytone One',sans-serif;color:#1a6fb5;font-size:20px;text-align:center;margin:48px 0 16px}
+
+        /* Thumbnail row */
+        .thumb-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;max-width:1100px;margin:0 auto 48px}
+        .thumb{border-radius:14px;overflow:hidden;box-shadow:0 2px 12px rgba(110,197,255,0.15);transition:transform .2s}
+        .thumb:hover{transform:scale(1.05)}
+        .thumb img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+        .thumb-label{text-align:center;padding:6px;font-size:11px;color:#1a6fb5;font-weight:600;background:white}
+    </style>
+</head>
+<body>
+
+<h1>Background Illustrations</h1>
+<p class="subtitle">Little Puddle visiting water environments — start screens & thumbnails</p>
+
+<!-- Full previews with start screen mockup overlay -->
+<div class="grid">
+    <div class="card">
+        <div class="mockup">
+            <img src="char-trace.png" alt="Character Tracing">
+            <div class="mockup-overlay">
+                <h2>Character Tracing</h2>
+                <p>Trace to help the plants grow!</p>
+                <button class="mock-btn">Start</button>
+            </div>
+        </div>
+        <div class="card-info">
+            <h3>Bamboo Koi Pond</h3>
+            <div class="scene">Character Tracing</div>
+            <div class="desc">Misty bamboo grove with koi pond, lotus flowers, and morning light. Zen calligraphy atmosphere.</div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="mockup">
+            <img src="number-find.png" alt="Number Find">
+            <div class="mockup-overlay">
+                <h2>Number Find</h2>
+                <p>Find the right number!</p>
+                <button class="mock-btn">Start</button>
+            </div>
+        </div>
+        <div class="card-info">
+            <h3>Magical Tide Pool</h3>
+            <div class="scene">Number Find</div>
+            <div class="desc">Ocean shore with starfish, sea glass, and smooth pebbles. Lavender sky coastal magic.</div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="mockup">
+            <img src="letter-trace.png" alt="Letter Tracing">
+            <div class="mockup-overlay">
+                <h2>Letter Tracing</h2>
+                <p>Trace letters to grow your alphabet!</p>
+                <button class="mock-btn">Start</button>
+            </div>
+        </div>
+        <div class="card-info">
+            <h3>Enchanted Forest Stream</h3>
+            <div class="scene">Letter Tracing</div>
+            <div class="desc">Gentle brook through a sunlit meadow. Fireflies, stepping stones, and wildflowers.</div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="mockup">
+            <img src="radicals.png" alt="Chinese Radicals">
+            <div class="mockup-overlay">
+                <h2>Chinese Radicals</h2>
+                <p>Learn the building blocks!</p>
+                <button class="mock-btn">Start</button>
+            </div>
+        </div>
+        <div class="card-info">
+            <h3>Cherry Blossom Garden</h3>
+            <div class="scene">Chinese Radicals</div>
+            <div class="desc">Chinese garden pond with red bridge, cherry blossom petals, and warm lantern glow.</div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="mockup">
+            <img src="word-world.png" alt="Word World">
+            <div class="mockup-overlay">
+                <h2>Word World</h2>
+                <p>Match words to pictures!</p>
+                <button class="mock-btn">Start</button>
+            </div>
+        </div>
+        <div class="card-info">
+            <h3>Tropical Rain Garden</h3>
+            <div class="scene">Word World</div>
+            <div class="desc">Gentle rain shower with rainbow, lush leaves, and joyful puddle splashes.</div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="mockup">
+            <img src="memory-match.png" alt="Memory Match">
+            <div class="mockup-overlay">
+                <h2>Memory Match</h2>
+                <p>Find the matching pairs!</p>
+                <button class="mock-btn">Start</button>
+            </div>
+        </div>
+        <div class="card-info">
+            <h3>Mirror Pond at Dusk</h3>
+            <div class="scene">Memory Match</div>
+            <div class="desc">Still forest pond with perfect reflections, glowing mushrooms, and fireflies.</div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="mockup">
+            <img src="pattern-puzzle.png" alt="Pattern Puzzle">
+            <div class="mockup-overlay">
+                <h2>Pattern Puzzle</h2>
+                <p>Find what comes next!</p>
+                <button class="mock-btn">Start</button>
+            </div>
+        </div>
+        <div class="card-info">
+            <h3>Layered Waterfall</h3>
+            <div class="scene">Pattern Puzzle</div>
+            <div class="desc">Cascading waterfall over colorful striped rocks. Mist, ferns, and tiny rainbows.</div>
+        </div>
+    </div>
+</div>
+
+<!-- Thumbnail size preview -->
+<div class="section-title">Homepage Thumbnail Size</div>
+<div class="thumb-row">
+    <div class="thumb">
+        <img src="char-trace.png" alt="">
+        <div class="thumb-label">Character Tracing</div>
+    </div>
+    <div class="thumb">
+        <img src="number-find.png" alt="">
+        <div class="thumb-label">Number Find</div>
+    </div>
+    <div class="thumb">
+        <img src="letter-trace.png" alt="">
+        <div class="thumb-label">Letter Tracing</div>
+    </div>
+    <div class="thumb">
+        <img src="radicals.png" alt="">
+        <div class="thumb-label">Radicals</div>
+    </div>
+    <div class="thumb">
+        <img src="word-world.png" alt="">
+        <div class="thumb-label">Word World</div>
+    </div>
+    <div class="thumb">
+        <img src="memory-match.png" alt="">
+        <div class="thumb-label">Memory Match</div>
+    </div>
+    <div class="thumb">
+        <img src="pattern-puzzle.png" alt="">
+        <div class="thumb-label">Pattern Puzzle</div>
+    </div>
+</div>
+
+</body>
+</html>

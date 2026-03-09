@@ -311,7 +311,7 @@
         #start-screen {
             position: fixed;
             top: 0; left: 0; right: 0; bottom: 0;
-            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 50%, #a5d6a7 100%);
+            background: url('assets/backgrounds/number-find.png') center/cover no-repeat, linear-gradient(180deg,#e8f4fd,#d0ebff,#b8dfff);
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -321,6 +321,8 @@
             overflow: auto;
             padding: 20px;
         }
+        #start-screen>*{position:relative;z-index:1}
+        #start-screen::after{content:'';position:absolute;inset:0;background:rgba(255,255,255,0.4);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 
         #start-screen h1 {
             font-family: 'Paytone One', sans-serif;
@@ -401,11 +403,12 @@
     </style>
 </head>
 <body>
-    <a class="home-logo" onclick="var s=document.getElementById('start-screen'); if(!s||s.style.display==='none'?confirm('Leave the game and go back to Little Puddle?'):true) window.location.href='index.html'">🌱 Little Puddle</a>
+    <a class="home-logo" onclick="var s=document.getElementById('start-screen'); if(!s||s.style.display==='none'?confirm('Leave the game and go back to Little Puddle?'):true) window.location.href='index.html'"><img src="assets/logo-96.png" alt="" style="width:28px;height:28px;vertical-align:middle;margin-right:4px">Little Puddle</a>
     <div id="game-container">
         <!-- Start Screen -->
         <div id="start-screen">
-            <h1>🌱 Number Garden</h1>
+            <img src="assets/character/waving.png" alt="" style="width:80px;height:80px">
+            <h1>Number Garden</h1>
             <p class="subtitle">Find the right number!</p>
 
             <div class="start-label">Number Range</div>
@@ -468,10 +471,8 @@
         <!-- Choices Grid -->
         <div class="choices-grid grid-4" id="choices-grid"></div>
 
-        <!-- Sprout -->
-        <div class="sprout-area">
-            <div class="sprout-emoji" id="sprout">🌱</div>
-        </div>
+        <!-- Space for puddle character -->
+        <div style="height:60px"></div>
 
         <!-- Celebration -->
         <div id="celebration-overlay">
@@ -480,6 +481,7 @@
     </div>
 
     <script src="audio-engine.js"></script>
+    <script src="puddle-character.js"></script>
     <script>
     // =========================================================================
     // Chinese number conversion
@@ -635,10 +637,9 @@
             streak++;
             totalCorrect++;
             playCorrect();
+            PuddleCharacter.correct();
             updateStreak();
             updateDifficulty();
-            growSprout();
-
             // In listen mode, briefly reveal the answer
             if (listenMode) {
                 const promptArea = document.querySelector('.prompt-area');
@@ -663,6 +664,7 @@
             cards[index].classList.add('disabled');
             streak = 0;
             totalWrong++;
+            PuddleCharacter.wrong();
             roundWrong++;
 
             // Play sound
@@ -738,11 +740,7 @@
     }
 
     function growSprout() {
-        const sprout = document.getElementById('sprout');
-        const phases = ['🌱', '🌿', '☘️', '🌻', '🌳', '🌲', '🎄', '💐', '🌸', '🏵️'];
-        const phase = Math.min(Math.floor(totalCorrect / 3), phases.length - 1);
-        sprout.textContent = phases[phase];
-        sprout.style.transform = `scale(${1 + phase * 0.08})`;
+        // Replaced by PuddleCharacter companion
     }
 
     // =========================================================================

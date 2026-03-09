@@ -62,10 +62,12 @@
 
         #start-screen {
             position:fixed; top:0;left:0;right:0;bottom:0;
-            background:linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 50%, #a5d6a7 100%);
+            background:url('assets/backgrounds/letter-trace.png') center/cover no-repeat, linear-gradient(180deg,#e8f4fd,#d0ebff,#b8dfff);
             display:flex; flex-direction:column; align-items:center; justify-content:center; gap:16px; z-index:100;
             overflow:auto; padding:20px;
         }
+        #start-screen>*{position:relative;z-index:1}
+        #start-screen::after{content:'';position:absolute;inset:0;background:rgba(255,255,255,0.4);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
         #complete-screen {
             position:absolute; top:0;left:0;right:0;bottom:0; background:rgba(255,255,255,0.97);
             display:flex; flex-direction:column; align-items:center; justify-content:center; gap:16px; z-index:10;
@@ -98,7 +100,7 @@
     </style>
 </head>
 <body>
-<a class="home-logo" onclick="var s=document.getElementById('start-screen'); if(!s||s.style.display==='none'?confirm('Leave the game and go back to Little Puddle?'):true) window.location.href='index.html'">🌱 Little Puddle</a>
+<a class="home-logo" onclick="var s=document.getElementById('start-screen'); if(!s||s.style.display==='none'?confirm('Leave the game and go back to Little Puddle?'):true) window.location.href='index.html'"><img src="assets/logo-96.png" alt="" style="width:28px;height:28px;vertical-align:middle;margin-right:4px">Little Puddle</a>
 <div id="game-container">
     <div id="start-screen">
         <h1>🔤 Letter Garden</h1>
@@ -144,6 +146,7 @@
 </div>
 
 <script src="audio-engine.js"></script>
+<script src="puddle-character.js"></script>
 <script>
 const LETTERS = [
     {letter:'A',word:'Apple',emoji:'🍎'},{letter:'B',word:'Bear',emoji:'🐻'},{letter:'C',word:'Cat',emoji:'🐱'},
@@ -275,6 +278,7 @@ function evaluateTrace() {
     if (totalCoverage > 0.5) {
         completed.add(currentIndex);
         SproutAudio.correct();
+        PuddleCharacter.correct();
         document.getElementById('feedback').textContent = '⭐ Great job!';
         setTimeout(()=> document.getElementById('feedback').textContent='', 1500);
     }
