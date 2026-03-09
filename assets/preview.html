@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Little Puddle — Character Preview</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Paytone+One&display=swap" rel="stylesheet">
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:'Nunito',system-ui,sans-serif;background:linear-gradient(180deg,#e8f4fd,#d0ebff,#b8dfff);min-height:100vh;padding:32px 20px}
+
+        h1{font-family:'Paytone One',sans-serif;color:#1a6fb5;text-align:center;font-size:28px;margin-bottom:4px}
+        .subtitle{text-align:center;color:#6EC5FF;font-size:15px;margin-bottom:32px}
+
+        /* Expression Grid */
+        h2{font-family:'Paytone One',sans-serif;color:#1a6fb5;font-size:20px;margin-bottom:16px;text-align:center}
+        .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:20px;max-width:900px;margin:0 auto 48px}
+        .card{background:white;border-radius:20px;padding:20px;text-align:center;box-shadow:0 4px 20px rgba(110,197,255,0.12);transition:transform .2s}
+        .card:hover{transform:translateY(-4px)}
+        .card img{width:128px;height:128px;border-radius:16px}
+        .card h3{font-family:'Paytone One',sans-serif;font-size:16px;color:#333;margin:10px 0 4px;font-weight:400}
+        .card .use{font-size:12px;color:#6EC5FF;font-weight:600}
+        .card .desc{font-size:12px;color:#999;margin-top:4px}
+
+        /* Animation Demos */
+        .anim-section{max-width:900px;margin:0 auto 48px}
+        .anim-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:20px}
+        .anim-card{background:white;border-radius:20px;padding:24px 16px;text-align:center;box-shadow:0 4px 20px rgba(110,197,255,0.12)}
+        .anim-card img{width:96px;height:96px}
+        .anim-card h3{font-family:'Paytone One',sans-serif;font-size:14px;color:#333;margin:12px 0 2px;font-weight:400}
+        .anim-card .trigger{font-size:11px;color:#6EC5FF;font-weight:600}
+
+        /* Animations */
+        .anim-float{animation:float 3s ease-in-out infinite}
+        @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+
+        .anim-bounce{animation:bounce 0.6s ease infinite}
+        @keyframes bounce{0%,100%{transform:translateY(0)}40%{transform:translateY(-20px)}60%{transform:translateY(-8px)}}
+
+        .anim-wiggle{animation:wiggle 0.8s ease-in-out infinite}
+        @keyframes wiggle{0%,100%{transform:rotate(0)}20%{transform:rotate(-8deg)}40%{transform:rotate(8deg)}60%{transform:rotate(-5deg)}80%{transform:rotate(5deg)}}
+
+        .anim-pop{animation:pop 1.5s ease infinite}
+        @keyframes pop{0%{transform:scale(0)}15%{transform:scale(1.15)}25%{transform:scale(0.95)}35%{transform:scale(1)}100%{transform:scale(1)}}
+
+        .anim-pulse{animation:pulse 2s ease-in-out infinite}
+        @keyframes pulse{0%,100%{filter:drop-shadow(0 0 0 rgba(110,197,255,0));transform:scale(1)}50%{filter:drop-shadow(0 0 16px rgba(110,197,255,0.5));transform:scale(1.05)}}
+
+        .anim-shake{animation:shake 0.5s ease-in-out infinite}
+        @keyframes shake{0%,100%{transform:translateX(0)}15%{transform:translateX(-6px)}30%{transform:translateX(6px)}45%{transform:translateX(-4px)}60%{transform:translateX(4px)}75%{transform:translateX(-2px)}}
+
+        .anim-spin{animation:spin 2s ease-in-out infinite}
+        @keyframes spin{0%{transform:rotate(0) scale(1)}50%{transform:rotate(360deg) scale(1.1)}100%{transform:rotate(360deg) scale(1)}}
+
+        .anim-sleepy{animation:sleepy 3s ease-in-out infinite}
+        @keyframes sleepy{0%,100%{transform:rotate(0) translateY(0)}25%{transform:rotate(-3deg) translateY(2px)}75%{transform:rotate(3deg) translateY(2px)}}
+
+        /* Integration Preview */
+        .integration{max-width:900px;margin:0 auto 48px}
+        .int-demo{background:white;border-radius:20px;padding:32px;box-shadow:0 4px 20px rgba(110,197,255,0.12);display:flex;flex-direction:column;align-items:center;gap:16px}
+        .int-demo .character{position:relative;width:128px;height:128px}
+        .int-demo .character img{width:100%;height:100%;transition:opacity 0.3s}
+        .int-demo .character img.hidden{opacity:0;position:absolute;top:0;left:0}
+        .int-demo .character img.visible{opacity:1;position:absolute;top:0;left:0}
+        .int-buttons{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+        .int-buttons button{
+            padding:8px 16px;border-radius:12px;border:2px solid #6EC5FF;
+            font-size:13px;font-weight:600;cursor:pointer;background:#e8f4fd;color:#1a6fb5;
+            font-family:'Nunito',sans-serif;transition:all .2s
+        }
+        .int-buttons button:hover{background:#6EC5FF;color:white}
+        .int-buttons button.active{background:#1a6fb5;color:white;border-color:#1a6fb5}
+        .speech-bubble{
+            background:#f0f8ff;border:2px solid #6EC5FF;border-radius:16px;padding:12px 20px;
+            font-size:14px;color:#1a6fb5;font-weight:600;position:relative;min-height:44px;
+            text-align:center;transition:all .3s
+        }
+        .speech-bubble::after{
+            content:'';position:absolute;top:-10px;left:50%;margin-left:-8px;
+            border:8px solid transparent;border-bottom-color:#6EC5FF
+        }
+    </style>
+</head>
+<body>
+
+<h1>Little Puddle Character</h1>
+<p class="subtitle">Expressions, Animations & Integration Preview</p>
+
+<!-- EXPRESSIONS -->
+<h2>Expressions</h2>
+<div class="grid">
+    <div class="card">
+        <img src="logo-c-puddle-face.png" alt="Default">
+        <h3>Default</h3>
+        <div class="use">Logo / Neutral</div>
+        <div class="desc">Base character, favicon, brand mark</div>
+    </div>
+    <div class="card">
+        <img src="character/waving.png" alt="Waving">
+        <h3>Waving</h3>
+        <div class="use">Welcome / Greeting</div>
+        <div class="desc">Homepage header, game start screens</div>
+    </div>
+    <div class="card">
+        <img src="character/happy.png" alt="Happy">
+        <h3>Happy</h3>
+        <div class="use">Correct Answer</div>
+        <div class="desc">Celebration after getting it right</div>
+    </div>
+    <div class="card">
+        <img src="character/thinking.png" alt="Thinking">
+        <h3>Thinking</h3>
+        <div class="use">Question Time</div>
+        <div class="desc">While presenting a question or quiz</div>
+    </div>
+    <div class="card">
+        <img src="character/surprised.png" alt="Surprised">
+        <h3>Surprised</h3>
+        <div class="use">Achievement / Streak</div>
+        <div class="desc">Streak milestones, new records</div>
+    </div>
+    <div class="card">
+        <img src="character/encouraging.png" alt="Encouraging">
+        <h3>Encouraging</h3>
+        <div class="use">Try Again</div>
+        <div class="desc">After a wrong answer, supportive</div>
+    </div>
+    <div class="card">
+        <img src="character/excited.png" alt="Excited">
+        <h3>Excited</h3>
+        <div class="use">Level Up / Big Win</div>
+        <div class="desc">Major achievements, win screens</div>
+    </div>
+    <div class="card">
+        <img src="character/giggling.png" alt="Giggling">
+        <h3>Giggling</h3>
+        <div class="use">Funny Moments</div>
+        <div class="desc">Silly sounds, playful interactions</div>
+    </div>
+    <div class="card">
+        <img src="character/sleeping.png" alt="Sleeping">
+        <h3>Sleeping</h3>
+        <div class="use">Idle / Goodbye</div>
+        <div class="desc">Idle timeout, session end</div>
+    </div>
+</div>
+
+<!-- ANIMATIONS -->
+<h2>CSS Animations</h2>
+<div class="anim-section">
+    <div class="anim-grid">
+        <div class="anim-card">
+            <img class="anim-float" src="character/waving.png" alt="Float">
+            <h3>Float</h3>
+            <div class="trigger">Idle on homepage</div>
+        </div>
+        <div class="anim-card">
+            <img class="anim-bounce" src="character/happy.png" alt="Bounce">
+            <h3>Bounce</h3>
+            <div class="trigger">Correct answer</div>
+        </div>
+        <div class="anim-card">
+            <img class="anim-wiggle" src="character/giggling.png" alt="Wiggle">
+            <h3>Wiggle</h3>
+            <div class="trigger">Tap / hover</div>
+        </div>
+        <div class="anim-card">
+            <img class="anim-pop" src="character/surprised.png" alt="Pop-in">
+            <h3>Pop In</h3>
+            <div class="trigger">Character appears</div>
+        </div>
+        <div class="anim-card">
+            <img class="anim-pulse" src="character/excited.png" alt="Pulse Glow">
+            <h3>Pulse Glow</h3>
+            <div class="trigger">Streak active</div>
+        </div>
+        <div class="anim-card">
+            <img class="anim-shake" src="character/encouraging.png" alt="Shake">
+            <h3>Shake</h3>
+            <div class="trigger">Wrong answer</div>
+        </div>
+        <div class="anim-card">
+            <img class="anim-spin" src="character/excited.png" alt="Spin">
+            <h3>Spin</h3>
+            <div class="trigger">Level up</div>
+        </div>
+        <div class="anim-card">
+            <img class="anim-sleepy" src="character/sleeping.png" alt="Sleepy">
+            <h3>Sway</h3>
+            <div class="trigger">Idle / sleeping</div>
+        </div>
+    </div>
+</div>
+
+<!-- INTERACTIVE DEMO -->
+<h2>Interactive Demo</h2>
+<div class="integration">
+    <div class="int-demo">
+        <div class="character" id="character">
+            <img src="character/waving.png" class="visible" id="char-img">
+        </div>
+        <div class="speech-bubble" id="speech">Hi there! Tap a mood below!</div>
+        <div class="int-buttons" id="buttons">
+            <button onclick="setMood('waving','Hi there! Ready to learn?','anim-float')" class="active">Waving</button>
+            <button onclick="setMood('happy','Great job! You got it right!','anim-bounce')">Correct!</button>
+            <button onclick="setMood('thinking','Hmm, which one is it?','anim-float')">Thinking</button>
+            <button onclick="setMood('encouraging','Almost! Try again!','anim-shake')">Wrong</button>
+            <button onclick="setMood('surprised','Wow! 5 in a row!','anim-pop')">Streak!</button>
+            <button onclick="setMood('excited','You did it! Amazing!','anim-spin')">Level Up</button>
+            <button onclick="setMood('giggling','Hehe, that was silly!','anim-wiggle')">Funny</button>
+            <button onclick="setMood('sleeping','Zzz... see you next time!','anim-sleepy')">Bye</button>
+        </div>
+    </div>
+</div>
+
+<script>
+function setMood(name, text, anim) {
+    const img = document.getElementById('char-img');
+    const speech = document.getElementById('speech');
+
+    // Remove all animation classes
+    img.className = '';
+
+    // Swap image
+    img.src = name === 'default' ? 'logo-c-puddle-face.png' : `character/${name}.png`;
+
+    // Force reflow then add animation
+    void img.offsetWidth;
+    img.className = 'visible ' + anim;
+
+    // Update speech
+    speech.textContent = text;
+
+    // Update active button
+    document.querySelectorAll('#buttons button').forEach(b => b.classList.remove('active'));
+    event.target.classList.add('active');
+}
+</script>
+
+</body>
+</html>
