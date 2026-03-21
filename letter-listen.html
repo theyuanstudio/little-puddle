@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="description" content="Hear a letter spoken aloud, then find the match! Builds letter recognition and phonics skills. Free audio letter game for kids.">
+    <link rel="canonical" href="https://littlepuddle.kids/letter-listen.html">
+    <link rel="icon" href="favicon.ico">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Letter Listen - Little Puddle">
+    <meta property="og:description" content="Hear a letter spoken aloud, then find the match! Builds phonics skills.">
+    <meta property="og:url" content="https://littlepuddle.kids/letter-listen.html">
+    <meta property="og:image" content="https://littlepuddle.kids/assets/thumbnails/letter-listen.png">
+    <meta property="og:site_name" content="Little Puddle">
+    <meta name="twitter:card" content="summary_large_image">
+    <title>Little Puddle - Letter Listen</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Paytone+One&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="puddle-ui.css">
+    <style>
+        .difficulty-badge {
+            font-size: 13px;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+
+        .diff-easy { background: var(--lp-light); color: var(--lp); }
+        .diff-medium { background: #fff9c4; color: #f57f17; }
+        .diff-hard { background: #ffccbc; color: #d84315; }
+        .diff-expert { background: #e1bee7; color: #7b1fa2; }
+
+        /* Prompt */
+        .prompt-area {
+            text-align: center;
+            padding: 16px 0;
+            min-height: 180px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .prompt-label {
+            font-size: 18px;
+            color: var(--lp-text);
+            margin-bottom: 12px;
+        }
+
+        .listen-prompt {
+            font-size: 72px;
+            cursor: pointer;
+            animation: pulse 1.5s ease-in-out infinite;
+            display: inline-block;
+            line-height: 1;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+        }
+
+        .replay-btn {
+            background: none;
+            border: 2px solid var(--lp-mid);
+            border-radius: 16px;
+            padding: 8px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            color: var(--lp);
+            font-weight: 600;
+            margin-top: 12px;
+            transition: all 0.2s;
+        }
+
+        .replay-btn:active { transform: scale(1.1); }
+
+        .reveal-letter {
+            font-family: 'Paytone One', sans-serif;
+            font-size: 64px;
+            color: var(--lp-dark);
+            line-height: 1.1;
+            margin-top: 8px;
+            min-height: 70px;
+        }
+
+        /* Grid */
+        .choices-grid {
+            display: grid;
+            gap: 12px;
+            justify-content: center;
+        }
+
+        .grid-4 { grid-template-columns: repeat(2, 1fr); }
+        .grid-6 { grid-template-columns: repeat(3, 1fr); }
+        .grid-9 { grid-template-columns: repeat(3, 1fr); }
+        .grid-12 { grid-template-columns: repeat(4, 1fr); }
+
+        .choice-card {
+            padding: 16px 8px;
+            min-height: 72px;
+        }
+
+        .choice-card.correct {
+            transform: scale(1.08);
+        }
+
+        .choice-card.correct .choice-letter {
+            color: white;
+        }
+
+        .choice-card.correct .choice-sub {
+            color: rgba(255,255,255,0.8);
+        }
+
+        .choice-letter {
+            font-family: 'Paytone One', sans-serif;
+            font-size: 36px;
+            color: var(--lp);
+            line-height: 1.1;
+        }
+
+        .choice-sub {
+            font-size: 13px;
+            color: var(--lp-text);
+            margin-top: 2px;
+        }
+
+        /* Reveal effect */
+        .choice-card.reveal {
+            animation: revealPulse 0.8s ease;
+            box-shadow: 0 0 0 4px #fff9c4, 0 0 24px rgba(255, 193, 7, 0.4);
+            border-color: #ffc107;
+            background: #fffde7;
+        }
+
+        @keyframes revealPulse {
+            0% { transform: scale(1); }
+            20% { transform: scale(1.12); }
+            40% { transform: scale(0.95); }
+            60% { transform: scale(1.08); }
+            80% { transform: scale(0.98); }
+            100% { transform: scale(1); }
+        }
+
+        .reveal-message {
+            position: absolute;
+            bottom: 16px;
+            left: 0; right: 0;
+            text-align: center;
+            font-size: 18px;
+            font-weight: 700;
+            color: #f57f17;
+            animation: revealFade 2s ease forwards;
+            z-index: 25;
+            pointer-events: none;
+        }
+
+        @keyframes revealFade {
+            0% { opacity: 0; transform: translateY(10px); }
+            15% { opacity: 1; transform: translateY(0); }
+            80% { opacity: 1; }
+            100% { opacity: 0; }
+        }
+
+        /* Start screen background */
+        #start-screen {
+            background: url('assets/thumbnails/letter-listen.png') center/cover no-repeat,
+                        linear-gradient(180deg, #e8f4fd, #d0ebff, #b8dfff);
+        }
+    </style>
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"WebApplication","name":"Letter Listen","url":"https://littlepuddle.kids/letter-listen.html","applicationCategory":"EducationalApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"audience":{"@type":"EducationalAudience","educationalRole":"student"},"inLanguage":"en","description":"Hear a letter spoken aloud, then find the match! Builds phonics skills.","isPartOf":{"@type":"WebSite","name":"Little Puddle","url":"https://littlepuddle.kids"}}
+    </script>
+</head>
+<body class="lp-blue">
+    <a class="home-logo" onclick="PuddleUtils.confirmExit()"><img src="assets/logo-96.png" alt="">Little Puddle</a>
+    <div id="game-container" class="game-container">
+        <!-- Start Screen -->
+        <div id="start-screen">
+            <img class="start-character" src="assets/character/waving.png" alt="">
+            <div class="start-card">
+                <h1>Letter Listen</h1>
+                <p class="subtitle">Hear a letter, find the match!</p>
+
+                <div class="start-label">Letter Case</div>
+                <div class="start-options">
+                    <button class="start-opt active" id="start-case-upper" onclick="toggleStartCase('upper')">ABC</button>
+                    <button class="start-opt" id="start-case-lower" onclick="toggleStartCase('lower')">abc</button>
+                    <button class="start-opt" id="start-case-mixed" onclick="toggleStartCase('mixed')">Aa</button>
+                </div>
+
+                <div class="start-label" style="margin-top:8px">Difficulty</div>
+                <div class="start-options">
+                    <button class="start-opt active" id="start-diff-0" onclick="toggleStartDiff(0)">Easy</button>
+                    <button class="start-opt" id="start-diff-1" onclick="toggleStartDiff(1)">Medium</button>
+                    <button class="start-opt" id="start-diff-2" onclick="toggleStartDiff(2)">Hard</button>
+                    <button class="start-opt" id="start-diff-3" onclick="toggleStartDiff(3)">Expert</button>
+                </div>
+
+                <button class="btn" onclick="startGame()">Start</button>
+            </div>
+        </div>
+
+        <!-- Header -->
+        <div class="header">
+            <div class="difficulty-badge diff-easy" id="diff-badge">Easy</div>
+            <div class="pill-tabs" style="justify-content:flex-end">
+                <button class="pill-tab active" id="toggle-hint" onclick="toggleHint()">Aa</button>
+                <button class="pill-tab active" id="toggle-audio" onclick="toggleAudio()"><img src="assets/icons/speaker.png" alt="Audio" style="width:24px;height:24px;vertical-align:middle"></button>
+            </div>
+        </div>
+
+        <!-- Prompt -->
+        <div class="prompt-area" id="prompt-area">
+            <div class="prompt-label" id="prompt-label">Listen and find the letter!</div>
+            <span class="listen-prompt" onclick="speakTarget()"><img src="assets/icons/speaker.png" alt="Listen" style="width:72px;height:72px"></span>
+            <br>
+            <button class="replay-btn" onclick="speakTarget()">Replay</button>
+            <div class="reveal-letter" id="reveal-letter"></div>
+        </div>
+
+        <!-- Choices Grid -->
+        <div class="choices-grid grid-4" id="choices-grid"></div>
+    </div>
+
+    <script src="audio-engine.js"></script>
+    <script src="puddle-utils.js"></script>
+    <script src="puddle-ui.js"></script>
+    <script src="puddle-character.js"></script>
+    <script>
+    // =========================================================================
+    // Letter data
+    // =========================================================================
+    const LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+
+    // Groups of visually/phonetically similar letters for harder distractors
+    const CONFUSABLE = {
+        'B': ['D','P','R','G'],
+        'D': ['B','T','P','G'],
+        'P': ['B','D','T','G'],
+        'T': ['D','P','C','G'],
+        'G': ['J','C','D','B'],
+        'J': ['G','K','H','D'],
+        'C': ['S','K','Z','G'],
+        'S': ['C','Z','X','F'],
+        'Z': ['S','C','X','G'],
+        'M': ['N','W','H','R'],
+        'N': ['M','H','R','L'],
+        'F': ['S','V','X','H'],
+        'V': ['F','W','B','G'],
+        'W': ['V','M','U','Y'],
+        'A': ['E','I','H','K'],
+        'E': ['I','A','G','B'],
+        'I': ['E','Y','A','L'],
+        'O': ['U','Q','W','A'],
+        'U': ['O','W','Q','V'],
+        'Q': ['O','U','K','G'],
+        'K': ['Q','C','G','J'],
+        'H': ['A','J','N','M'],
+        'L': ['I','R','N','M'],
+        'R': ['L','N','P','B'],
+        'X': ['S','Z','F','C'],
+        'Y': ['I','W','E','U'],
+    };
+
+    // =========================================================================
+    // State
+    // =========================================================================
+    (function(){
+        const saved = localStorage.getItem('ls-audio');
+        if (saved === 'off') {
+            document.addEventListener('DOMContentLoaded', () => {
+                const btn = document.getElementById('toggle-audio');
+                if (btn) btn.classList.remove('active');
+            });
+        }
+    })();
+
+    let letterCase = 'upper';  // 'upper', 'lower', 'mixed'
+    let showHintToggle = true;
+    let targetLetter = 'A';
+    let choices = [];
+    let streak = 0;
+    let totalCorrect = 0;
+    let totalWrong = 0;
+    let difficulty = 0;
+    let startDifficulty = 0;
+    let answered = false;
+    let roundWrong = 0;
+
+    const audioOn = () => document.getElementById('toggle-audio').classList.contains('active');
+    const hintOn = () => document.getElementById('toggle-hint').classList.contains('active');
+
+    // Difficulty settings
+    const DIFF_CONFIG = [
+        { name: 'Easy',   cls: 'diff-easy',   choices: 4,  gridCls: 'grid-4'  },
+        { name: 'Medium', cls: 'diff-medium',  choices: 6,  gridCls: 'grid-6'  },
+        { name: 'Hard',   cls: 'diff-hard',    choices: 9,  gridCls: 'grid-9'  },
+        { name: 'Expert', cls: 'diff-expert',  choices: 12, gridCls: 'grid-12' },
+    ];
+
+    // Audio helpers
+    function playCorrect() { if (audioOn()) SproutAudio.correct(); }
+    function playWrong()   { if (audioOn()) SproutAudio.wrong(); }
+    function playMilestone(){ if (audioOn()) SproutAudio.levelUp(); }
+    function playPop()     { if (audioOn()) SproutAudio.pop(); }
+
+    function speakTarget() {
+        if (!audioOn()) return;
+        SproutAudio.init();
+        SproutAudio.speak(targetLetter, 'en');
+    }
+
+    // =========================================================================
+    // Display helpers
+    // =========================================================================
+    function displayLetter(letter) {
+        if (letterCase === 'lower') return letter.toLowerCase();
+        if (letterCase === 'mixed') return Math.random() < 0.5 ? letter : letter.toLowerCase();
+        return letter;
+    }
+
+    // =========================================================================
+    // Game Logic
+    // =========================================================================
+    function generateRound() {
+        answered = false;
+        roundWrong = 0;
+        const cfg = DIFF_CONFIG[difficulty];
+
+        // Pick target letter
+        targetLetter = LETTERS[Math.floor(Math.random() * LETTERS.length)];
+
+        // Generate distractors — confusable letters first
+        const numChoices = cfg.choices;
+        const choiceSet = new Set([targetLetter]);
+
+        const confusables = CONFUSABLE[targetLetter] || [];
+        const shuffledConfusables = PuddleUtils.shuffle([...confusables]);
+        for (const c of shuffledConfusables) {
+            if (choiceSet.size >= numChoices) break;
+            choiceSet.add(c);
+        }
+
+        // Fill remaining with random letters
+        let attempts = 0;
+        while (choiceSet.size < numChoices && attempts < 100) {
+            attempts++;
+            const randomLetter = LETTERS[Math.floor(Math.random() * LETTERS.length)];
+            choiceSet.add(randomLetter);
+        }
+
+        choices = PuddleUtils.shuffle([...choiceSet]);
+        renderRound();
+
+        // Auto-speak the letter
+        if (audioOn()) {
+            setTimeout(() => speakTarget(), 400);
+        }
+    }
+
+    function onChoose(index) {
+        if (answered) return;
+        const cards = document.querySelectorAll('.choice-card');
+        if (cards[index].classList.contains('disabled')) return;
+        PuddleUtils.markPlayed();
+        SproutAudio.init();
+        playPop();
+        answered = true;
+
+        const chosen = choices[index];
+
+        if (chosen === targetLetter) {
+            // Correct
+            cards[index].classList.add('correct');
+            streak++;
+            totalCorrect++;
+            playCorrect();
+            PuddleCharacter.correct();
+            updateStreak();
+            updateDifficulty();
+
+            // Reveal the letter
+            document.getElementById('reveal-letter').textContent = targetLetter;
+
+            // Milestone particles
+            if (streak > 0 && streak % 5 === 0) {
+                setTimeout(() => {
+                    playMilestone();
+                    spawnParticles();
+                }, 300);
+            }
+
+            setTimeout(() => generateRound(), 1200);
+        } else {
+            // Wrong — disable this choice, let user try again
+            cards[index].classList.add('wrong');
+            cards[index].classList.add('disabled');
+            streak = 0;
+            totalWrong++;
+            roundWrong++;
+            PuddleCharacter.wrong();
+
+            // Play sound
+            try {
+                if (audioOn()) {
+                    if (roundWrong >= 3) SproutAudio.wrongBonk();
+                    else if (roundWrong >= 2) SproutAudio.wrongFunny();
+                    else SproutAudio.wrong();
+                }
+            } catch(e) { /* don't let audio break the game */ }
+
+            updateStreak();
+            updateDifficulty();
+
+            // Count remaining enabled choices
+            const remaining = document.querySelectorAll('.choice-card:not(.disabled)');
+            if (remaining.length <= 1) {
+                // Only 1 left — reveal with gentle nudge effect
+                answered = true;
+                if (audioOn()) setTimeout(() => speakTarget(), 500);
+
+                setTimeout(() => {
+                    remaining.forEach(c => c.classList.add('reveal'));
+                    const msg = document.createElement('div');
+                    msg.className = 'reveal-message';
+                    const encouragements = ['There it is!', 'That\'s the one!', 'Found it!', 'Right here!'];
+                    msg.textContent = '👆 ' + encouragements[Math.floor(Math.random() * encouragements.length)];
+                    document.getElementById('game-container').appendChild(msg);
+                    setTimeout(() => msg.remove(), 2200);
+                    document.getElementById('reveal-letter').textContent = targetLetter;
+                }, 400);
+                setTimeout(() => generateRound(), 2500);
+            } else {
+                // More choices remain — allow another pick
+                answered = false;
+                if (audioOn()) setTimeout(() => speakTarget(), 500);
+            }
+        }
+    }
+
+    function updateDifficulty() {
+        let d = startDifficulty;
+        if (streak >= 12) d = Math.max(d, 3);
+        else if (streak >= 7) d = Math.max(d, 2);
+        else if (streak >= 3) d = Math.max(d, 1);
+
+        const total = totalCorrect + totalWrong;
+        if (total > 5) {
+            const accuracy = totalCorrect / total;
+            if (accuracy < 0.5 && d > startDifficulty) d = Math.max(startDifficulty, d - 1);
+        }
+        difficulty = d;
+
+        const cfg = DIFF_CONFIG[difficulty];
+        const badge = document.getElementById('diff-badge');
+        badge.textContent = cfg.name;
+        badge.className = 'difficulty-badge ' + cfg.cls;
+    }
+
+    function updateStreak() {
+        // Streak tracked by PuddleCharacter
+    }
+
+    // =========================================================================
+    // Rendering
+    // =========================================================================
+    function renderRound() {
+        const cfg = DIFF_CONFIG[difficulty];
+
+        // Reset reveal
+        document.getElementById('reveal-letter').textContent = '';
+
+        // Grid
+        const grid = document.getElementById('choices-grid');
+        grid.className = 'choices-grid ' + cfg.gridCls;
+        grid.innerHTML = '';
+
+        choices.forEach((letter, i) => {
+            const card = document.createElement('div');
+            card.className = 'choice-card';
+            card.onclick = () => onChoose(i);
+
+            const shown = displayLetter(letter);
+            let html = `<div class="choice-letter">${shown}</div>`;
+
+            // Show hint (other case) if enabled
+            if (hintOn()) {
+                if (shown === letter) {
+                    html += `<div class="choice-sub">${letter.toLowerCase()}</div>`;
+                } else {
+                    html += `<div class="choice-sub">${letter}</div>`;
+                }
+            }
+
+            card.innerHTML = html;
+            grid.appendChild(card);
+        });
+    }
+
+    // =========================================================================
+    // Particles
+    // =========================================================================
+    function spawnParticles() {
+        const container = document.getElementById('game-container');
+        const emojis = ['⭐', '🌟', '✨', '🔤', '🅰️', '🅱️'];
+        for (let i = 0; i < 8; i++) {
+            const p = document.createElement('div');
+            p.className = 'particle';
+            p.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+            p.style.left = (30 + Math.random() * 60) + '%';
+            p.style.top = (30 + Math.random() * 40) + '%';
+            p.style.setProperty('--dx', (Math.random() - 0.5) * 200 + 'px');
+            p.style.setProperty('--dy', -(50 + Math.random() * 150) + 'px');
+            container.appendChild(p);
+            setTimeout(() => p.remove(), 1000);
+        }
+    }
+
+    // =========================================================================
+    // Toggles
+    // =========================================================================
+    function toggleHint() {
+        const btn = document.getElementById('toggle-hint');
+        btn.classList.toggle('active');
+        renderRound();
+    }
+
+    function toggleAudio() {
+        const btn = document.getElementById('toggle-audio');
+        btn.classList.toggle('active');
+        const on = btn.classList.contains('active');
+        localStorage.setItem('ls-audio', on ? 'on' : 'off');
+        if (on) SproutAudio.init();
+    }
+
+    function toggleStartCase(c) {
+        letterCase = c;
+        document.getElementById('start-case-upper').classList.toggle('active', c === 'upper');
+        document.getElementById('start-case-lower').classList.toggle('active', c === 'lower');
+        document.getElementById('start-case-mixed').classList.toggle('active', c === 'mixed');
+    }
+
+    function toggleStartDiff(level) {
+        startDifficulty = level;
+        for (let i = 0; i < 4; i++) {
+            document.getElementById('start-diff-' + i).classList.toggle('active', i === level);
+        }
+    }
+
+    // =========================================================================
+    // Start
+    // =========================================================================
+    function startGame() {
+        SproutAudio.init();
+        document.getElementById('start-screen').style.display = 'none';
+
+        // Audio must be on for this game
+        const audioBtn = document.getElementById('toggle-audio');
+        audioBtn.classList.add('active');
+        localStorage.setItem('ls-audio', 'on');
+
+        streak = 0;
+        totalCorrect = 0;
+        totalWrong = 0;
+        difficulty = startDifficulty;
+        updateDifficulty();
+        generateRound();
+    }
+    </script>
+</body>
+</html>

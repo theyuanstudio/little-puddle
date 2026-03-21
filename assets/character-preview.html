@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Little Puddle — Character Expressions</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Paytone+One&display=swap" rel="stylesheet">
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:'Nunito',sans-serif;background:linear-gradient(180deg,#e8f4fd,#d0ebff);min-height:100vh;padding:32px 16px}
+        h1{font-family:'Paytone One',sans-serif;font-size:28px;color:#1a6fb5;text-align:center;margin-bottom:8px}
+        .subtitle{text-align:center;color:#3a8abf;font-size:15px;margin-bottom:32px}
+        h2{font-family:'Paytone One',sans-serif;font-size:18px;color:#555;margin:32px 0 16px;padding-bottom:8px;border-bottom:2px solid #ddd;max-width:900px;margin-left:auto;margin-right:auto}
+        .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:16px;max-width:900px;margin:0 auto}
+        .card{background:white;border-radius:16px;padding:16px;text-align:center;box-shadow:0 2px 12px rgba(0,0,0,0.08);transition:transform 0.2s}
+        .card:hover{transform:translateY(-4px)}
+        .card img{width:100px;height:100px;object-fit:contain;margin-bottom:8px}
+        .card .name{font-weight:700;color:#333;font-size:14px}
+        .card .use{font-size:11px;color:#888;margin-top:4px;line-height:1.3}
+        .card.new{border:2px solid #4db6ac}
+        .card.new .badge{background:#e0f2f1;color:#00796b;font-size:10px;padding:2px 8px;border-radius:8px;font-weight:600;display:inline-block;margin-bottom:6px}
+        .card.animated{border:2px solid #ff9800}
+        .card.animated .badge{background:#fff3e0;color:#e65100}
+    </style>
+</head>
+<body>
+    <h1>Character Expressions</h1>
+    <p class="subtitle">All expressions available for Little Puddle games</p>
+
+    <h2>Original Expressions</h2>
+    <div class="grid" id="original"></div>
+
+    <h2>New Expressions</h2>
+    <div class="grid" id="new"></div>
+
+    <script>
+    const original = [
+        {name:'happy', use:'Correct answer, celebration'},
+        {name:'waving', use:'Welcome screen, greeting'},
+        {name:'excited', use:'Level up, big achievement'},
+        {name:'giggling', use:'Playful moments'},
+        {name:'encouraging', use:'After wrong answer'},
+        {name:'thinking', use:'Presenting a question'},
+        {name:'surprised', use:'Achievement, new record'},
+        {name:'hmm', use:'Multiple wrong answers'},
+        {name:'oops', use:'First wrong answer'},
+        {name:'oh-no', use:'Second wrong answer'},
+        {name:'sleeping', use:'Idle state, goodbye'},
+        {name:'streak-warm', use:'3+ streak'},
+        {name:'streak-fire', use:'5+ streak'},
+        {name:'streak-blazing', use:'10+ streak'},
+    ];
+    const newExprs = [
+        {name:'proud', use:'Completing a full set/level', animated:false},
+        {name:'clapping', use:'Celebrating a match', animated:true},
+        {name:'pointing', use:'Drawing attention to hints', animated:false},
+        {name:'curious', use:'Waiting for user input', animated:true},
+        {name:'determined', use:'After multiple wrongs, before retry', animated:false},
+        {name:'dancing', use:'Perfect score / 3-star finish', animated:true},
+        {name:'reading', use:'Studying a character or word', animated:false},
+        {name:'peeking', use:'Memory match — cards face down', animated:true},
+        {name:'yawning', use:'Extended idle (2+ min)', animated:false},
+        {name:'winking', use:'Hint given after misses', animated:true},
+        {name:'celebrating', use:'Level/set complete', animated:false},
+        {name:'confused', use:'Wrong answer on easy question', animated:false},
+    ];
+
+    function renderCards(list, containerId, isNew) {
+        const grid = document.getElementById(containerId);
+        list.forEach(item => {
+            const card = document.createElement('div');
+            card.className = 'card' + (isNew ? ' new' : '') + (item.animated ? ' animated' : '');
+            card.innerHTML = `
+                ${isNew ? `<span class="badge">${item.animated ? '✨ Animated' : 'NEW'}</span>` : ''}
+                <img src="character/${item.name}.png" alt="${item.name}" onerror="this.src='character/${item.name}.svg'; this.onerror=null">
+                <div class="name">${item.name}</div>
+                <div class="use">${item.use}</div>
+            `;
+            grid.appendChild(card);
+        });
+    }
+    renderCards(original, 'original', false);
+    renderCards(newExprs, 'new', true);
+    </script>
+</body>
+</html>

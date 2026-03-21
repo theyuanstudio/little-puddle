@@ -3,10 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="description" content="Spot the right number in this fun math game! Adaptive difficulty from 1-100 with bilingual English and Chinese support. Free for kids.">
+    <link rel="canonical" href="https://littlepuddle.kids/number-find.html">
+    <link rel="icon" href="favicon.ico">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Number Find - Little Puddle">
+    <meta property="og:description" content="Spot the right number! Adaptive difficulty from 1-100 with bilingual support.">
+    <meta property="og:url" content="https://littlepuddle.kids/number-find.html">
+    <meta property="og:image" content="https://littlepuddle.kids/assets/thumbnails/number-find.png">
+    <meta property="og:site_name" content="Little Puddle">
+    <meta name="twitter:card" content="summary_large_image">
     <title>Little Puddle - Find the Number</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Paytone+One&display=swap" rel="stylesheet">
     <style>
         * {
             margin: 0;
@@ -17,25 +25,24 @@
         }
 
         body {
-            font-family: 'Nunito', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
             background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 50%, #a5d6a7 100%);
             min-height: 100vh;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            overflow: auto;
+            overflow: hidden;
         }
 
         #game-container {
             position: relative;
             width: 100%;
-            max-width: 720px;
-            min-height: 560px;
+            max-width: 520px;
             background: #fffef8;
             border-radius: 24px;
             box-shadow: 0 8px 32px rgba(46, 125, 50, 0.15);
-            overflow: clip;
+            overflow: hidden;
             padding: 24px 20px;
             display: flex;
             flex-direction: column;
@@ -257,43 +264,6 @@
         .replay-btn{background:none;border:2px solid #a5d6a7;border-radius:16px;padding:8px 20px;font-size:16px;cursor:pointer;color:#2e7d32;font-weight:600;margin-top:8px;transition:all .2s}
         .replay-btn:active{transform:scale(1.1)}
 
-        /* Reveal effect — last card standing */
-        .choice-card.reveal {
-            animation: revealPulse 0.8s ease;
-            box-shadow: 0 0 0 4px #fff9c4, 0 0 24px rgba(255, 193, 7, 0.4);
-            border-color: #ffc107;
-            background: #fffde7;
-        }
-
-        @keyframes revealPulse {
-            0% { transform: scale(1); }
-            20% { transform: scale(1.12); }
-            40% { transform: scale(0.95); }
-            60% { transform: scale(1.08); }
-            80% { transform: scale(0.98); }
-            100% { transform: scale(1); }
-        }
-
-        .reveal-message {
-            position: absolute;
-            bottom: 16px;
-            left: 0; right: 0;
-            text-align: center;
-            font-size: 18px;
-            font-weight: 700;
-            color: #f57f17;
-            animation: revealFade 2s ease forwards;
-            z-index: 25;
-            pointer-events: none;
-        }
-
-        @keyframes revealFade {
-            0% { opacity: 0; transform: translateY(10px); }
-            15% { opacity: 1; transform: translateY(0); }
-            80% { opacity: 1; }
-            100% { opacity: 0; }
-        }
-
         /* Particles */
         .particle {
             position: absolute;
@@ -309,23 +279,18 @@
 
         /* Start screen */
         #start-screen {
-            position: fixed;
+            position: absolute;
             top: 0; left: 0; right: 0; bottom: 0;
-            background: url('assets/backgrounds/number-find.png') center/cover no-repeat, linear-gradient(180deg,#e8f4fd,#d0ebff,#b8dfff);
+            background: rgba(255, 255, 255, 0.97);
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
             gap: 16px;
-            z-index: 100;
-            overflow: auto;
-            padding: 20px;
+            z-index: 30;
         }
-        #start-screen>*{position:relative;z-index:1}
-        #start-screen::after{content:'';position:absolute;inset:0;background:rgba(255,255,255,0.4);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 
         #start-screen h1 {
-            font-family: 'Paytone One', sans-serif;
             color: #2e7d32;
             font-size: 32px;
         }
@@ -376,39 +341,21 @@
             color: white;
         }
 
-        .home-logo {
-            position: fixed;
-            top: 12px;
-            left: 16px;
-            z-index: 200;
-            text-decoration: none;
-            font-family: 'Paytone One', sans-serif;
-            font-size: 14px;
-            color: #2e7d32;
-            background: rgba(255,255,255,0.85);
-            padding: 6px 14px;
-            border-radius: 20px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-            transition: transform 0.2s, box-shadow 0.2s;
-            cursor: pointer;
-        }
-        .home-logo:hover { transform: scale(1.05); box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
-        .home-logo:active { transform: scale(0.95); }
-
         .start-label {
             font-size: 15px;
             color: #689f38;
             font-weight: 500;
         }
     </style>
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"WebApplication","name":"Number Find","url":"https://littlepuddle.kids/number-find.html","applicationCategory":"EducationalApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"audience":{"@type":"EducationalAudience","educationalRole":"student"},"inLanguage":["en","zh"],"description":"Spot the right number! Adaptive difficulty from 1-100 with bilingual support.","isPartOf":{"@type":"WebSite","name":"Little Puddle","url":"https://littlepuddle.kids"}}
+    </script>
 </head>
 <body>
-    <a class="home-logo" onclick="var s=document.getElementById('start-screen'); if(!s||s.style.display==='none'?confirm('Leave the game and go back to Little Puddle?'):true) window.location.href='index.html'"><img src="assets/logo-96.png" alt="" style="width:28px;height:28px;vertical-align:middle;margin-right:4px">Little Puddle</a>
     <div id="game-container">
         <!-- Start Screen -->
         <div id="start-screen">
-            <img src="assets/character/waving.png" alt="" style="width:80px;height:80px">
-            <h1>Number Garden</h1>
+            <h1>🌱 Number Garden</h1>
             <p class="subtitle">Find the right number!</p>
 
             <div class="start-label">Number Range</div>
@@ -426,14 +373,6 @@
                 <button class="range-btn" id="start-lang-both" onclick="toggleStartLang('both')">Both</button>
             </div>
 
-            <div class="start-label" style="margin-top:8px">Difficulty</div>
-            <div class="range-selector">
-                <button class="range-btn active" id="start-diff-0" onclick="toggleStartDiff(0)">Easy</button>
-                <button class="range-btn" id="start-diff-1" onclick="toggleStartDiff(1)">Medium</button>
-                <button class="range-btn" id="start-diff-2" onclick="toggleStartDiff(2)">Hard</button>
-                <button class="range-btn" id="start-diff-3" onclick="toggleStartDiff(3)">Expert</button>
-            </div>
-
             <div class="start-label" style="margin-top:8px">Mode</div>
             <div class="range-selector">
                 <button class="range-btn active" id="start-mode-see" onclick="toggleStartMode('see')">👀 See</button>
@@ -445,7 +384,7 @@
 
         <!-- Header -->
         <div class="header">
-            <div class="streak-display">🔥 <span id="streak">0</span> in a row</div>
+            <div class="streak-display">🔥 <span id="streak">0</span></div>
             <div class="difficulty-badge diff-easy" id="diff-badge">Easy</div>
         </div>
 
@@ -471,8 +410,10 @@
         <!-- Choices Grid -->
         <div class="choices-grid grid-4" id="choices-grid"></div>
 
-        <!-- Space for puddle character -->
-        <div style="height:60px"></div>
+        <!-- Sprout -->
+        <div class="sprout-area">
+            <div class="sprout-emoji" id="sprout">🌱</div>
+        </div>
 
         <!-- Celebration -->
         <div id="celebration-overlay">
@@ -481,7 +422,6 @@
     </div>
 
     <script src="audio-engine.js"></script>
-    <script src="puddle-character.js"></script>
     <script>
     // =========================================================================
     // Chinese number conversion
@@ -540,7 +480,6 @@
     let totalWrong = 0;
     let difficulty = 0; // 0=easy, 1=medium, 2=hard, 3=expert
     let answered = false;
-    let roundWrong = 0;
 
     const showArabic = () => document.getElementById('toggle-arabic').classList.contains('active');
     const showChinese = () => document.getElementById('toggle-chinese').classList.contains('active');
@@ -577,7 +516,6 @@
     // =========================================================================
     function generateRound() {
         answered = false;
-        roundWrong = 0;
         const cfg = DIFF_CONFIG[difficulty];
 
         // Pick target
@@ -623,13 +561,12 @@
 
     function onChoose(index) {
         if (answered) return;
-        const cards = document.querySelectorAll('.choice-card');
-        if (cards[index].classList.contains('disabled')) return;
         SproutAudio.init();
         playPop();
         answered = true;
 
         const chosen = choices[index];
+        const cards = document.querySelectorAll('.choice-card');
 
         if (chosen === targetNumber) {
             // Correct!
@@ -637,9 +574,10 @@
             streak++;
             totalCorrect++;
             playCorrect();
-            PuddleCharacter.correct();
             updateStreak();
             updateDifficulty();
+            growSprout();
+
             // In listen mode, briefly reveal the answer
             if (listenMode) {
                 const promptArea = document.querySelector('.prompt-area');
@@ -659,75 +597,48 @@
 
             setTimeout(() => generateRound(), 1200);
         } else {
-            // Wrong — disable this choice, let user try again
+            // Wrong
             cards[index].classList.add('wrong');
             cards[index].classList.add('disabled');
             streak = 0;
             totalWrong++;
-            PuddleCharacter.wrong();
-            roundWrong++;
-
-            // Play sound
-            try {
-                if (showAudio()) {
-                    if (roundWrong >= 3) SproutAudio.wrongBonk();
-                    else if (roundWrong >= 2) SproutAudio.wrongFunny();
-                    else SproutAudio.wrong();
-                }
-            } catch(e) { /* don't let audio break the game */ }
-
+            playWrong();
             updateStreak();
             updateDifficulty();
 
-            // Count remaining enabled choices
-            const remaining = document.querySelectorAll('.choice-card:not(.disabled)');
-            if (remaining.length <= 1) {
-                // Only 1 left — reveal with gentle nudge effect
-                answered = true;
-
-                // Replay audio prompt
-                if (showAudio()) setTimeout(() => speakTarget(), 500);
-
-                setTimeout(() => {
-                    remaining.forEach(c => c.classList.add('reveal'));
-                    // Show encouragement message
-                    const msg = document.createElement('div');
-                    msg.className = 'reveal-message';
-                    const encouragements = ['There it is!', 'That\'s the one!', 'Found it!', 'Right here!'];
-                    msg.textContent = '👆 ' + encouragements[Math.floor(Math.random() * encouragements.length)];
-                    document.getElementById('game-container').appendChild(msg);
-                    setTimeout(() => msg.remove(), 2200);
-                    if (listenMode) {
-                        const promptArea = document.querySelector('.prompt-area');
-                        promptArea.classList.remove('prompt-hidden');
-                        const li = document.getElementById('listen-icon');
-                        if (li) li.style.display = 'none';
+            // Highlight correct answer and replay audio in listen mode
+            setTimeout(() => {
+                for (let i = 0; i < choices.length; i++) {
+                    if (choices[i] === targetNumber) {
+                        cards[i].classList.add('correct');
                     }
-                }, 400);
-                setTimeout(() => generateRound(), 2500);
-            } else {
-                // More choices remain — allow another pick
-                answered = false;
-                // Replay audio prompt
-                if (showAudio()) setTimeout(() => speakTarget(), 500);
-            }
+                }
+                if (listenMode) {
+                    speakTarget();
+                    const promptArea = document.querySelector('.prompt-area');
+                    promptArea.classList.remove('prompt-hidden');
+                    const li = document.getElementById('listen-icon');
+                    if (li) li.style.display = 'none';
+                }
+            }, 600);
+
+            setTimeout(() => generateRound(), 2500);
         }
     }
 
     function updateDifficulty() {
-        // Start from user-selected floor, increase based on streak
-        let d = startDifficulty;
-        if (streak >= 12) d = Math.max(d, 3);
-        else if (streak >= 7) d = Math.max(d, 2);
-        else if (streak >= 3) d = Math.max(d, 1);
+        // Adapt based on streak
+        if (streak >= 12) difficulty = 3;
+        else if (streak >= 7) difficulty = 2;
+        else if (streak >= 3) difficulty = 1;
+        else difficulty = 0;
 
-        // Also factor in error rate — but never below user's chosen level
+        // Also factor in error rate
         const total = totalCorrect + totalWrong;
         if (total > 5) {
             const accuracy = totalCorrect / total;
-            if (accuracy < 0.5 && d > startDifficulty) d = Math.max(startDifficulty, d - 1);
+            if (accuracy < 0.5 && difficulty > 0) difficulty = Math.max(0, difficulty - 1);
         }
-        difficulty = d;
 
         const cfg = DIFF_CONFIG[difficulty];
         const badge = document.getElementById('diff-badge');
@@ -740,7 +651,11 @@
     }
 
     function growSprout() {
-        // Replaced by PuddleCharacter companion
+        const sprout = document.getElementById('sprout');
+        const phases = ['🌱', '🌿', '☘️', '🌻', '🌳', '🌲', '🎄', '💐', '🌸', '🏵️'];
+        const phase = Math.min(Math.floor(totalCorrect / 3), phases.length - 1);
+        sprout.textContent = phases[phase];
+        sprout.style.transform = `scale(${1 + phase * 0.08})`;
     }
 
     // =========================================================================
@@ -869,14 +784,6 @@
         document.getElementById('start-mode-listen').classList.toggle('active', mode === 'listen');
     }
 
-    let startDifficulty = 0;
-    function toggleStartDiff(level) {
-        startDifficulty = level;
-        for (let i = 0; i < 4; i++) {
-            document.getElementById('start-diff-' + i).classList.toggle('active', i === level);
-        }
-    }
-
     // =========================================================================
     // Start / Range
     // =========================================================================
@@ -911,7 +818,7 @@
         streak = 0;
         totalCorrect = 0;
         totalWrong = 0;
-        difficulty = startDifficulty;
+        difficulty = 0;
         updateStreak();
         updateDifficulty();
         generateRound();

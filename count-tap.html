@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="description" content="Count the objects on screen and tap the matching number! Builds counting skills and number sense. Free educational game for kids.">
+    <link rel="canonical" href="https://littlepuddle.kids/count-tap.html">
+    <link rel="icon" href="favicon.ico">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Count & Tap - Little Puddle">
+    <meta property="og:description" content="Count the objects, tap the matching number! Builds counting and number sense.">
+    <meta property="og:url" content="https://littlepuddle.kids/count-tap.html">
+    <meta property="og:image" content="https://littlepuddle.kids/assets/thumbnails/count-tap.png">
+    <meta property="og:site_name" content="Little Puddle">
+    <meta name="twitter:card" content="summary_large_image">
+    <title>Little Puddle - Count & Tap</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Paytone+One&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="puddle-ui.css">
+    <style>
+        .difficulty-badge {
+            font-size: 13px;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+
+        .diff-easy { background: var(--lp-light); color: var(--lp); }
+        .diff-medium { background: #fff9c4; color: #f57f17; }
+        .diff-hard { background: #ffccbc; color: #d84315; }
+        .diff-expert { background: #e1bee7; color: #7b1fa2; }
+
+        /* Pill-tabs: right-align in header */
+        .pill-tabs {
+            justify-content: flex-end;
+        }
+
+        /* Object display area */
+        .objects-area {
+            text-align: center;
+            padding: 16px 8px;
+            min-height: 140px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .objects-label {
+            font-size: 18px;
+            color: var(--lp-text);
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .objects-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 6px;
+            max-width: 360px;
+            margin: 0 auto;
+        }
+
+        .object-item {
+            font-size: 36px;
+            line-height: 1.2;
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            animation: objAppear 0.3s ease forwards;
+        }
+
+        @keyframes objAppear {
+            0% { opacity: 0; transform: scale(0.3); }
+            60% { opacity: 1; transform: scale(1.1); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        .sound-btn {
+            font-size: 28px;
+        }
+
+        /* Grid */
+        .choices-grid {
+            display: grid;
+            gap: 12px;
+            justify-content: center;
+        }
+
+        .grid-4 { grid-template-columns: repeat(2, 1fr); }
+        .grid-6 { grid-template-columns: repeat(3, 1fr); }
+        .grid-9 { grid-template-columns: repeat(3, 1fr); }
+        .grid-12 { grid-template-columns: repeat(4, 1fr); }
+
+        .choice-card {
+            padding: 16px 8px;
+            min-height: 72px;
+        }
+
+        .choice-card.correct {
+            transform: scale(1.08);
+        }
+
+        .choice-card.correct .choice-number {
+            color: white;
+        }
+
+        .choice-number {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--lp);
+            line-height: 1.1;
+        }
+
+        /* Sprout */
+        .sprout-area {
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            height: 60px;
+            position: relative;
+        }
+
+        @keyframes celebPop {
+            0% { transform: scale(0); opacity: 0; }
+            50% { transform: scale(1.3); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        /* Reveal effect — last card standing */
+        .choice-card.reveal {
+            animation: revealPulse 0.8s ease;
+            box-shadow: 0 0 0 4px #fff9c4, 0 0 24px rgba(255, 193, 7, 0.4);
+            border-color: #ffc107;
+            background: #fffde7;
+        }
+
+        @keyframes revealPulse {
+            0% { transform: scale(1); }
+            20% { transform: scale(1.12); }
+            40% { transform: scale(0.95); }
+            60% { transform: scale(1.08); }
+            80% { transform: scale(0.98); }
+            100% { transform: scale(1); }
+        }
+
+        .reveal-message {
+            position: absolute;
+            bottom: 16px;
+            left: 0; right: 0;
+            text-align: center;
+            font-size: 18px;
+            font-weight: 700;
+            color: #f57f17;
+            animation: revealFade 2s ease forwards;
+            z-index: 25;
+            pointer-events: none;
+        }
+
+        @keyframes revealFade {
+            0% { opacity: 0; transform: translateY(10px); }
+            15% { opacity: 1; transform: translateY(0); }
+            80% { opacity: 1; }
+            100% { opacity: 0; }
+        }
+
+        /* Start screen background */
+        #start-screen {
+            background: url('assets/thumbnails/count-tap.png') center/cover no-repeat, linear-gradient(180deg, #ede7f6, #d1c4e9, #b39ddb);
+        }
+    </style>
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"WebApplication","name":"Count & Tap","url":"https://littlepuddle.kids/count-tap.html","applicationCategory":"EducationalApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"audience":{"@type":"EducationalAudience","educationalRole":"student"},"inLanguage":"en","description":"Count the objects, tap the matching number! Builds counting and number sense.","isPartOf":{"@type":"WebSite","name":"Little Puddle","url":"https://littlepuddle.kids"}}
+    </script>
+</head>
+<body class="lp-purple">
+    <a class="home-logo" onclick="PuddleUtils.confirmExit()"><img src="assets/logo-96.png" alt="">Little Puddle</a>
+    <div id="game-container" class="game-container">
+        <!-- Start Screen -->
+        <div id="start-screen">
+            <img class="start-character" src="assets/character/waving.png" alt="">
+            <div class="start-card">
+                <h1>Count & Tap</h1>
+                <p class="subtitle">Count the objects, tap the number!</p>
+
+                <div class="start-label">Number Range</div>
+                <div class="start-options">
+                    <button class="start-opt active" data-max="5">1–5</button>
+                    <button class="start-opt" data-max="10">1–10</button>
+                    <button class="start-opt" data-max="20">1–20</button>
+                </div>
+
+                <div class="start-label" style="margin-top:8px">Difficulty</div>
+                <div class="start-options">
+                    <button class="start-opt active" id="start-diff-0" onclick="toggleStartDiff(0)">Easy</button>
+                    <button class="start-opt" id="start-diff-1" onclick="toggleStartDiff(1)">Medium</button>
+                    <button class="start-opt" id="start-diff-2" onclick="toggleStartDiff(2)">Hard</button>
+                    <button class="start-opt" id="start-diff-3" onclick="toggleStartDiff(3)">Expert</button>
+                </div>
+
+                <button class="btn" onclick="startGame()">Start</button>
+            </div>
+        </div>
+
+        <!-- Header -->
+        <div class="header">
+            <div class="difficulty-badge diff-easy" id="diff-badge">Easy</div>
+            <div class="pill-tabs">
+                <button class="pill-tab active" id="toggle-audio" onclick="toggleAudio()"><img src="assets/icons/speaker.png" alt="Audio" style="width:24px;height:24px;vertical-align:middle"></button>
+            </div>
+        </div>
+        <div class="streak-display" style="display:none">🔥 <span id="streak">0</span> in a row</div>
+
+        <!-- Objects Area -->
+        <div class="objects-area">
+            <div class="objects-label" id="objects-label">How many?</div>
+            <div class="objects-grid" id="objects-grid"></div>
+            <button class="sound-btn" id="sound-btn" onclick="speakPrompt()" style="margin-top:8px"><img src="assets/icons/speaker.png" alt="Play" style="width:24px;height:24px"></button>
+        </div>
+
+        <!-- Choices Grid -->
+        <div class="choices-grid grid-4" id="choices-grid"></div>
+
+    </div>
+
+    <script src="audio-engine.js"></script>
+    <script src="puddle-utils.js"></script>
+    <script src="puddle-ui.js"></script>
+    <script src="puddle-character.js"></script>
+    <script>
+    // =========================================================================
+    // Emoji pool
+    // =========================================================================
+    const EMOJI_POOL = [
+        { emoji: '🍎', name: 'apples' },
+        { emoji: '🍊', name: 'oranges' },
+        { emoji: '🍋', name: 'lemons' },
+        { emoji: '🍓', name: 'strawberries' },
+        { emoji: '🫐', name: 'blueberries' },
+        { emoji: '🍌', name: 'bananas' },
+        { emoji: '🐱', name: 'cats' },
+        { emoji: '🐶', name: 'dogs' },
+        { emoji: '🐸', name: 'frogs' },
+        { emoji: '🐝', name: 'bees' },
+        { emoji: '🦋', name: 'butterflies' },
+        { emoji: '🐞', name: 'ladybugs' },
+        { emoji: '🌸', name: 'flowers' },
+        { emoji: '🌻', name: 'sunflowers' },
+        { emoji: '🌺', name: 'flowers' },
+        { emoji: '⭐', name: 'stars' },
+        { emoji: '💎', name: 'gems' },
+        { emoji: '🎈', name: 'balloons' },
+        { emoji: '🍪', name: 'cookies' },
+        { emoji: '🧁', name: 'cupcakes' },
+        { emoji: '❤️', name: 'hearts' },
+        { emoji: '🐟', name: 'fish' },
+        { emoji: '🦆', name: 'ducks' },
+        { emoji: '🪲', name: 'beetles' },
+    ];
+
+    // =========================================================================
+    // State
+    // =========================================================================
+    (function(){
+        const saved = localStorage.getItem('ls-audio');
+        if (saved === 'off') {
+            document.addEventListener('DOMContentLoaded', () => {
+                const btn = document.getElementById('toggle-audio');
+                if (btn) btn.classList.remove('active');
+            });
+        }
+    })();
+
+    let rangeMax = 5;
+    let targetCount = 0;
+    let currentEmoji = null;
+    let choices = [];
+    let streak = 0;
+    let totalCorrect = 0;
+    let totalWrong = 0;
+    let difficulty = 0; // 0=easy, 1=medium, 2=hard, 3=expert
+    let startDifficulty = 0;
+    let answered = false;
+    let roundWrong = 0;
+
+    const showAudio = () => document.getElementById('toggle-audio').classList.contains('active');
+
+    // Difficulty settings
+    const DIFF_CONFIG = [
+        { name: 'Easy',   cls: 'diff-easy',   choices: 4,  maxObj: 5,  gridCls: 'grid-4'  },
+        { name: 'Medium', cls: 'diff-medium',  choices: 6,  maxObj: 10, gridCls: 'grid-6'  },
+        { name: 'Hard',   cls: 'diff-hard',    choices: 9,  maxObj: 15, gridCls: 'grid-9'  },
+        { name: 'Expert', cls: 'diff-expert',  choices: 12, maxObj: 20, gridCls: 'grid-12' },
+    ];
+
+    // Audio helpers — gated by audio toggle
+    function playCorrect() { if (showAudio()) SproutAudio.correct(); }
+    function playWrong()   { if (showAudio()) SproutAudio.wrong(); }
+    function playMilestone() { if (showAudio()) SproutAudio.levelUp(); }
+    function playPop()     { if (showAudio()) SproutAudio.pop(); }
+
+    function speakPrompt() {
+        if (!showAudio()) return;
+        SproutAudio.init();
+        const name = currentEmoji ? currentEmoji.name : 'objects';
+        SproutAudio.speak('How many ' + name + '?', 'en');
+    }
+
+    // =========================================================================
+    // Game Logic
+    // =========================================================================
+    function generateRound() {
+        answered = false;
+        roundWrong = 0;
+        const cfg = DIFF_CONFIG[difficulty];
+
+        // Pick a random emoji
+        currentEmoji = EMOJI_POOL[PuddleUtils.randInt(0, EMOJI_POOL.length - 1)];
+
+        // Pick target count within range and difficulty max
+        const maxCount = Math.min(rangeMax, cfg.maxObj);
+        targetCount = PuddleUtils.randInt(1, maxCount);
+
+        // Generate number choices
+        const numChoices = cfg.choices;
+        const choiceSet = new Set([targetCount]);
+
+        let attempts = 0;
+        while (choiceSet.size < numChoices && attempts < 200) {
+            attempts++;
+            let n;
+            if (Math.random() < 0.6) {
+                // Close distractors
+                const offset = PuddleUtils.randInt(1, 3);
+                n = targetCount + (Math.random() < 0.5 ? offset : -offset);
+            } else {
+                // Random in range
+                n = PuddleUtils.randInt(1, maxCount);
+            }
+            if (n >= 1 && n <= Math.max(maxCount, rangeMax) && n !== targetCount) {
+                choiceSet.add(n);
+            }
+        }
+
+        choices = PuddleUtils.shuffle([...choiceSet]);
+        renderRound();
+
+        // Auto-speak
+        if (showAudio()) {
+            setTimeout(() => speakPrompt(), 600);
+        }
+    }
+
+    function onChoose(index) {
+        if (answered) return;
+        const cards = document.querySelectorAll('.choice-card');
+        if (cards[index].classList.contains('disabled')) return;
+        PuddleUtils.markPlayed();
+        SproutAudio.init();
+        playPop();
+        answered = true;
+
+        const chosen = choices[index];
+
+        if (chosen === targetCount) {
+            // Correct!
+            cards[index].classList.add('correct');
+            streak++;
+            totalCorrect++;
+            playCorrect();
+            PuddleCharacter.correct();
+            updateStreak();
+            updateDifficulty();
+
+            // Milestone particles
+            if (streak > 0 && streak % 5 === 0) {
+                setTimeout(() => {
+                    playMilestone();
+                    spawnParticles();
+                }, 300);
+            }
+
+            setTimeout(() => generateRound(), 1200);
+        } else {
+            // Wrong — disable this choice, let user try again
+            cards[index].classList.add('wrong');
+            cards[index].classList.add('disabled');
+            streak = 0;
+            totalWrong++;
+            PuddleCharacter.wrong();
+            roundWrong++;
+
+            // Escalating wrong sounds
+            try {
+                if (showAudio()) {
+                    if (roundWrong >= 3) SproutAudio.wrongBonk();
+                    else if (roundWrong >= 2) SproutAudio.wrongFunny();
+                    else SproutAudio.wrong();
+                }
+            } catch(e) { /* don't let audio break the game */ }
+
+            updateStreak();
+            updateDifficulty();
+
+            // Count remaining enabled choices
+            const remaining = document.querySelectorAll('.choice-card:not(.disabled)');
+            if (remaining.length <= 1) {
+                // Only 1 left — reveal with gentle nudge effect
+                answered = true;
+
+                // Replay audio prompt
+                if (showAudio()) setTimeout(() => speakPrompt(), 500);
+
+                setTimeout(() => {
+                    remaining.forEach(c => c.classList.add('reveal'));
+                    // Show encouragement message
+                    const msg = document.createElement('div');
+                    msg.className = 'reveal-message';
+                    const encouragements = ['There it is!', 'That\'s the one!', 'Found it!', 'Right here!'];
+                    msg.textContent = encouragements[Math.floor(Math.random() * encouragements.length)];
+                    document.getElementById('game-container').appendChild(msg);
+                    setTimeout(() => msg.remove(), 2200);
+                }, 400);
+                setTimeout(() => generateRound(), 2500);
+            } else {
+                // More choices remain — allow another pick
+                answered = false;
+                // Replay audio prompt
+                if (showAudio()) setTimeout(() => speakPrompt(), 500);
+            }
+        }
+    }
+
+    function updateDifficulty() {
+        // Start from user-selected floor, increase based on streak
+        let d = startDifficulty;
+        if (streak >= 12) d = Math.max(d, 3);
+        else if (streak >= 7) d = Math.max(d, 2);
+        else if (streak >= 3) d = Math.max(d, 1);
+
+        // Also factor in error rate — but never below user's chosen level
+        const total = totalCorrect + totalWrong;
+        if (total > 5) {
+            const accuracy = totalCorrect / total;
+            if (accuracy < 0.5 && d > startDifficulty) d = Math.max(startDifficulty, d - 1);
+        }
+        difficulty = d;
+
+        const cfg = DIFF_CONFIG[difficulty];
+        const badge = document.getElementById('diff-badge');
+        badge.textContent = cfg.name;
+        badge.className = 'difficulty-badge ' + cfg.cls;
+    }
+
+    function updateStreak() {
+        document.getElementById('streak').textContent = streak;
+    }
+
+    // =========================================================================
+    // Rendering
+    // =========================================================================
+    function renderRound() {
+        const cfg = DIFF_CONFIG[difficulty];
+
+        // Objects label
+        const label = document.getElementById('objects-label');
+        label.textContent = 'How many ' + currentEmoji.name + '?';
+
+        // Render emoji objects with staggered animation
+        const objGrid = document.getElementById('objects-grid');
+        objGrid.innerHTML = '';
+        for (let i = 0; i < targetCount; i++) {
+            const span = document.createElement('span');
+            span.className = 'object-item';
+            span.textContent = currentEmoji.emoji;
+            span.style.animationDelay = (i * 0.08) + 's';
+            objGrid.appendChild(span);
+        }
+
+        // Choices grid
+        const grid = document.getElementById('choices-grid');
+        grid.className = 'choices-grid ' + cfg.gridCls;
+        grid.innerHTML = '';
+
+        choices.forEach((num, i) => {
+            const card = document.createElement('div');
+            card.className = 'choice-card';
+            card.onclick = () => onChoose(i);
+            card.innerHTML = '<div class="choice-number">' + num + '</div>';
+            grid.appendChild(card);
+        });
+    }
+
+    // =========================================================================
+    // Particles
+    // =========================================================================
+    function spawnParticles() {
+        const container = document.getElementById('game-container');
+        const emojis = ['⭐', '🌟', '✨', '🌸', '🍀', '🌻'];
+        for (let i = 0; i < 8; i++) {
+            const p = document.createElement('div');
+            p.className = 'particle';
+            p.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+            p.style.left = (30 + Math.random() * 60) + '%';
+            p.style.top = (30 + Math.random() * 40) + '%';
+            p.style.setProperty('--dx', (Math.random() - 0.5) * 200 + 'px');
+            p.style.setProperty('--dy', -(50 + Math.random() * 150) + 'px');
+            container.appendChild(p);
+            setTimeout(() => p.remove(), 1000);
+        }
+    }
+
+    // =========================================================================
+    // Toggles
+    // =========================================================================
+    function toggleAudio() {
+        const btn = document.getElementById('toggle-audio');
+        btn.classList.toggle('active');
+        const on = btn.classList.contains('active');
+        localStorage.setItem('ls-audio', on ? 'on' : 'off');
+        if (on) SproutAudio.init();
+    }
+
+    let startDifficultyTemp = 0;
+    function toggleStartDiff(level) {
+        startDifficulty = level;
+        for (let i = 0; i < 4; i++) {
+            document.getElementById('start-diff-' + i).classList.toggle('active', i === level);
+        }
+    }
+
+    // =========================================================================
+    // Start / Range
+    // =========================================================================
+    document.querySelectorAll('.start-opt[data-max]').forEach(btn => {
+        btn.onclick = () => {
+            document.querySelectorAll('.start-opt[data-max]').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            rangeMax = parseInt(btn.dataset.max);
+        };
+    });
+
+    function startGame() {
+        SproutAudio.init();
+        document.getElementById('start-screen').style.display = 'none';
+
+        streak = 0;
+        totalCorrect = 0;
+        totalWrong = 0;
+        difficulty = startDifficulty;
+        updateStreak();
+        updateDifficulty();
+        generateRound();
+    }
+
+    // =========================================================================
+    // Helpers
+    // =========================================================================
+    </script>
+</body>
+</html>

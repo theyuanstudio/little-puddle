@@ -21,6 +21,8 @@
         .card h3{font-family:'Paytone One',sans-serif;font-size:16px;color:#333;margin:10px 0 4px;font-weight:400}
         .card .use{font-size:12px;color:#6EC5FF;font-weight:600}
         .card .desc{font-size:12px;color:#999;margin-top:4px}
+        .card.new{border:2px solid #4db6ac}
+        .card.new::before{content:'NEW';display:inline-block;background:#e0f2f1;color:#00796b;font-size:10px;padding:2px 8px;border-radius:8px;font-weight:700;margin-bottom:6px}
 
         /* Animation Demos */
         .anim-section{max-width:900px;margin:0 auto 48px}
@@ -28,7 +30,9 @@
         .anim-card{background:white;border-radius:20px;padding:24px 16px;text-align:center;box-shadow:0 4px 20px rgba(110,197,255,0.12)}
         .anim-card img{width:96px;height:96px}
         .anim-card h3{font-family:'Paytone One',sans-serif;font-size:14px;color:#333;margin:12px 0 2px;font-weight:400}
-        .anim-card .trigger{font-size:11px;color:#6EC5FF;font-weight:600}
+        .anim-card .trigger{font-size:11px;color:#3a8abf;font-weight:600}
+        .anim-card.new{border:2px solid #4db6ac}
+        .anim-card.new::before{content:'NEW';display:inline-block;background:#e0f2f1;color:#00796b;font-size:9px;padding:1px 6px;border-radius:6px;font-weight:700;margin-bottom:4px}
 
         /* Animations */
         .anim-float{animation:float 3s ease-in-out infinite}
@@ -55,30 +59,6 @@
         .anim-sleepy{animation:sleepy 3s ease-in-out infinite}
         @keyframes sleepy{0%,100%{transform:rotate(0) translateY(0)}25%{transform:rotate(-3deg) translateY(2px)}75%{transform:rotate(3deg) translateY(2px)}}
 
-        /* Integration Preview */
-        .integration{max-width:900px;margin:0 auto 48px}
-        .int-demo{background:white;border-radius:20px;padding:32px;box-shadow:0 4px 20px rgba(110,197,255,0.12);display:flex;flex-direction:column;align-items:center;gap:16px}
-        .int-demo .character{position:relative;width:128px;height:128px}
-        .int-demo .character img{width:100%;height:100%;transition:opacity 0.3s}
-        .int-demo .character img.hidden{opacity:0;position:absolute;top:0;left:0}
-        .int-demo .character img.visible{opacity:1;position:absolute;top:0;left:0}
-        .int-buttons{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
-        .int-buttons button{
-            padding:8px 16px;border-radius:12px;border:2px solid #6EC5FF;
-            font-size:13px;font-weight:600;cursor:pointer;background:#e8f4fd;color:#1a6fb5;
-            font-family:'Nunito',sans-serif;transition:all .2s
-        }
-        .int-buttons button:hover{background:#6EC5FF;color:white}
-        .int-buttons button.active{background:#1a6fb5;color:white;border-color:#1a6fb5}
-        .speech-bubble{
-            background:#f0f8ff;border:2px solid #6EC5FF;border-radius:16px;padding:12px 20px;
-            font-size:14px;color:#1a6fb5;font-weight:600;position:relative;min-height:44px;
-            text-align:center;transition:all .3s
-        }
-        .speech-bubble::after{
-            content:'';position:absolute;top:-10px;left:50%;margin-left:-8px;
-            border:8px solid transparent;border-bottom-color:#6EC5FF
-        }
     </style>
 </head>
 <body>
@@ -145,97 +125,220 @@
     </div>
 </div>
 
+<h2>New Expressions</h2>
+<div class="grid">
+    <div class="card new">
+        <img src="character/proud.png" alt="Proud">
+        <h3>Proud</h3>
+        <div class="use">Set / Level Complete</div>
+        <div class="desc">Completing a full set of characters or level</div>
+    </div>
+    <div class="card new">
+        <img src="character/clapping.png" alt="Clapping">
+        <h3>Clapping</h3>
+        <div class="use">Match / Correct</div>
+        <div class="desc">Celebrating a match or correct answer</div>
+    </div>
+    <div class="card new">
+        <img src="character/pointing.png" alt="Pointing">
+        <h3>Pointing</h3>
+        <div class="use">Hint / Guide</div>
+        <div class="desc">Drawing attention to a hint or UI element</div>
+    </div>
+    <div class="card new">
+        <img src="character/curious.png" alt="Curious">
+        <h3>Curious</h3>
+        <div class="use">Waiting / Idle</div>
+        <div class="desc">Waiting for user input, board loaded</div>
+    </div>
+    <div class="card new">
+        <img src="character/determined.png" alt="Determined">
+        <h3>Determined</h3>
+        <div class="use">Retry / Persistence</div>
+        <div class="desc">After multiple wrongs, encourages retry</div>
+    </div>
+    <div class="card new">
+        <img src="character/dancing.png" alt="Dancing">
+        <h3>Dancing</h3>
+        <div class="use">Perfect Score</div>
+        <div class="desc">3-star finish, perfect round</div>
+    </div>
+    <div class="card new">
+        <img src="character/reading.png" alt="Reading">
+        <h3>Reading</h3>
+        <div class="use">Study / Learn</div>
+        <div class="desc">Studying a character, Show Me animation</div>
+    </div>
+    <div class="card new">
+        <img src="character/peeking.png" alt="Peeking">
+        <h3>Peeking</h3>
+        <div class="use">Memory Match</div>
+        <div class="desc">Cards face down, new round start</div>
+    </div>
+    <div class="card new">
+        <img src="character/yawning.png" alt="Yawning">
+        <h3>Yawning</h3>
+        <div class="use">Extended Idle</div>
+        <div class="desc">2+ minutes with no input, gentle nudge</div>
+    </div>
+    <div class="card new">
+        <img src="character/winking.png" alt="Winking">
+        <h3>Winking</h3>
+        <div class="use">Hint Given</div>
+        <div class="desc">After hint shown, playful encouragement</div>
+    </div>
+    <div class="card new">
+        <img src="character/celebrating.png" alt="Celebrating">
+        <h3>Celebrating</h3>
+        <div class="use">Big Win</div>
+        <div class="desc">All levels done, game complete</div>
+    </div>
+    <div class="card new">
+        <img src="character/confused.png" alt="Confused">
+        <h3>Confused</h3>
+        <div class="use">Easy Miss</div>
+        <div class="desc">Wrong answer on an easy question</div>
+    </div>
+</div>
+
 <!-- ANIMATIONS -->
-<h2>CSS Animations</h2>
+<h2>Animations</h2>
 <div class="anim-section">
     <div class="anim-grid">
+        <!-- Original -->
         <div class="anim-card">
-            <img class="anim-float" src="character/waving.png" alt="Float">
-            <h3>Float</h3>
-            <div class="trigger">Idle on homepage</div>
+            <img class="anim-float" src="character/waving.png" alt="">
+            <h3>Waving</h3>
+            <div class="trigger">Float — Welcome / greeting</div>
         </div>
         <div class="anim-card">
-            <img class="anim-bounce" src="character/happy.png" alt="Bounce">
-            <h3>Bounce</h3>
-            <div class="trigger">Correct answer</div>
+            <img class="anim-bounce" src="character/happy.png" alt="">
+            <h3>Happy</h3>
+            <div class="trigger">Bounce — Correct answer</div>
         </div>
         <div class="anim-card">
-            <img class="anim-wiggle" src="character/giggling.png" alt="Wiggle">
-            <h3>Wiggle</h3>
-            <div class="trigger">Tap / hover</div>
+            <img class="anim-float" src="character/thinking.png" alt="">
+            <h3>Thinking</h3>
+            <div class="trigger">Float — Question time</div>
         </div>
         <div class="anim-card">
-            <img class="anim-pop" src="character/surprised.png" alt="Pop-in">
-            <h3>Pop In</h3>
-            <div class="trigger">Character appears</div>
+            <img class="anim-pop" src="character/surprised.png" alt="">
+            <h3>Surprised</h3>
+            <div class="trigger">Pop — Achievement / streak</div>
         </div>
         <div class="anim-card">
-            <img class="anim-pulse" src="character/excited.png" alt="Pulse Glow">
-            <h3>Pulse Glow</h3>
-            <div class="trigger">Streak active</div>
+            <img class="anim-shake" src="character/encouraging.png" alt="">
+            <h3>Encouraging</h3>
+            <div class="trigger">Shake — Wrong answer</div>
         </div>
         <div class="anim-card">
-            <img class="anim-shake" src="character/encouraging.png" alt="Shake">
-            <h3>Shake</h3>
-            <div class="trigger">Wrong answer</div>
+            <img class="anim-spin" src="character/excited.png" alt="">
+            <h3>Excited</h3>
+            <div class="trigger">Spin — Level up</div>
         </div>
         <div class="anim-card">
-            <img class="anim-spin" src="character/excited.png" alt="Spin">
-            <h3>Spin</h3>
-            <div class="trigger">Level up</div>
+            <img class="anim-wiggle" src="character/giggling.png" alt="">
+            <h3>Giggling</h3>
+            <div class="trigger">Wiggle — Funny moments</div>
         </div>
         <div class="anim-card">
-            <img class="anim-sleepy" src="character/sleeping.png" alt="Sleepy">
-            <h3>Sway</h3>
-            <div class="trigger">Idle / sleeping</div>
+            <img class="anim-sleepy" src="character/sleeping.png" alt="">
+            <h3>Sleeping</h3>
+            <div class="trigger">Sway — Idle / goodbye</div>
+        </div>
+        <div class="anim-card">
+            <img class="anim-shake" src="character/oops.png" alt="">
+            <h3>Oops</h3>
+            <div class="trigger">Shake — First wrong</div>
+        </div>
+        <div class="anim-card">
+            <img class="anim-shake" src="character/oh-no.png" alt="">
+            <h3>Oh No</h3>
+            <div class="trigger">Shake — Second wrong</div>
+        </div>
+        <div class="anim-card">
+            <img class="anim-wiggle" src="character/hmm.png" alt="">
+            <h3>Hmm</h3>
+            <div class="trigger">Wiggle — Multiple wrongs</div>
+        </div>
+        <div class="anim-card">
+            <img class="anim-bounce" src="character/streak-warm.png" alt="">
+            <h3>Streak Warm</h3>
+            <div class="trigger">Bounce — 3+ streak</div>
+        </div>
+        <div class="anim-card">
+            <img class="anim-pop" src="character/streak-fire.png" alt="">
+            <h3>Streak Fire</h3>
+            <div class="trigger">Pop — 5+ streak</div>
+        </div>
+        <div class="anim-card">
+            <img class="anim-spin" src="character/streak-blazing.png" alt="">
+            <h3>Streak Blazing</h3>
+            <div class="trigger">Spin — 10+ streak</div>
+        </div>
+        <!-- New -->
+        <div class="anim-card new">
+            <img class="anim-pulse" src="character/proud.png" alt="">
+            <h3>Proud</h3>
+            <div class="trigger">Pulse — Set complete</div>
+        </div>
+        <div class="anim-card new">
+            <img class="anim-bounce" src="character/clapping.png" alt="">
+            <h3>Clapping</h3>
+            <div class="trigger">Bounce — Match found</div>
+        </div>
+        <div class="anim-card new">
+            <img class="anim-bounce" src="character/pointing.png" alt="">
+            <h3>Pointing</h3>
+            <div class="trigger">Bounce — Hint / guide</div>
+        </div>
+        <div class="anim-card new">
+            <img class="anim-float" src="character/curious.png" alt="">
+            <h3>Curious</h3>
+            <div class="trigger">Float — Waiting for input</div>
+        </div>
+        <div class="anim-card new">
+            <img class="anim-pulse" src="character/determined.png" alt="">
+            <h3>Determined</h3>
+            <div class="trigger">Pulse — Retry persistence</div>
+        </div>
+        <div class="anim-card new">
+            <img class="anim-wiggle" src="character/dancing.png" alt="">
+            <h3>Dancing</h3>
+            <div class="trigger">Wiggle — Perfect score</div>
+        </div>
+        <div class="anim-card new">
+            <img class="anim-float" src="character/reading.png" alt="">
+            <h3>Reading</h3>
+            <div class="trigger">Float — Studying</div>
+        </div>
+        <div class="anim-card new">
+            <img class="anim-float" src="character/peeking.png" alt="">
+            <h3>Peeking</h3>
+            <div class="trigger">Float — Cards face down</div>
+        </div>
+        <div class="anim-card new">
+            <img class="anim-sleepy" src="character/yawning.png" alt="">
+            <h3>Yawning</h3>
+            <div class="trigger">Sway — Extended idle</div>
+        </div>
+        <div class="anim-card new">
+            <img class="anim-pop" src="character/winking.png" alt="">
+            <h3>Winking</h3>
+            <div class="trigger">Pop — Hint given</div>
+        </div>
+        <div class="anim-card new">
+            <img class="anim-spin" src="character/celebrating.png" alt="">
+            <h3>Celebrating</h3>
+            <div class="trigger">Spin — Game complete</div>
+        </div>
+        <div class="anim-card new">
+            <img class="anim-shake" src="character/confused.png" alt="">
+            <h3>Confused</h3>
+            <div class="trigger">Shake — Easy miss</div>
         </div>
     </div>
 </div>
-
-<!-- INTERACTIVE DEMO -->
-<h2>Interactive Demo</h2>
-<div class="integration">
-    <div class="int-demo">
-        <div class="character" id="character">
-            <img src="character/waving.png" class="visible" id="char-img">
-        </div>
-        <div class="speech-bubble" id="speech">Hi there! Tap a mood below!</div>
-        <div class="int-buttons" id="buttons">
-            <button onclick="setMood('waving','Hi there! Ready to learn?','anim-float')" class="active">Waving</button>
-            <button onclick="setMood('happy','Great job! You got it right!','anim-bounce')">Correct!</button>
-            <button onclick="setMood('thinking','Hmm, which one is it?','anim-float')">Thinking</button>
-            <button onclick="setMood('encouraging','Almost! Try again!','anim-shake')">Wrong</button>
-            <button onclick="setMood('surprised','Wow! 5 in a row!','anim-pop')">Streak!</button>
-            <button onclick="setMood('excited','You did it! Amazing!','anim-spin')">Level Up</button>
-            <button onclick="setMood('giggling','Hehe, that was silly!','anim-wiggle')">Funny</button>
-            <button onclick="setMood('sleeping','Zzz... see you next time!','anim-sleepy')">Bye</button>
-        </div>
-    </div>
-</div>
-
-<script>
-function setMood(name, text, anim) {
-    const img = document.getElementById('char-img');
-    const speech = document.getElementById('speech');
-
-    // Remove all animation classes
-    img.className = '';
-
-    // Swap image
-    img.src = name === 'default' ? 'logo-c-puddle-face.png' : `character/${name}.png`;
-
-    // Force reflow then add animation
-    void img.offsetWidth;
-    img.className = 'visible ' + anim;
-
-    // Update speech
-    speech.textContent = text;
-
-    // Update active button
-    document.querySelectorAll('#buttons button').forEach(b => b.classList.remove('active'));
-    event.target.classList.add('active');
-}
-</script>
 
 </body>
 </html>

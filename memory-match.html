@@ -3,14 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="description" content="Flip cards to find matching pairs! Match emoji to Chinese and English words. Grid sizes from 2x2 to 4x4. Free bilingual memory game for kids.">
+    <link rel="canonical" href="https://littlepuddle.kids/memory-match.html">
+    <link rel="icon" href="favicon.ico">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Memory Match - Little Puddle">
+    <meta property="og:description" content="Flip cards to find matching pairs! Match emoji to Chinese words.">
+    <meta property="og:url" content="https://littlepuddle.kids/memory-match.html">
+    <meta property="og:image" content="https://littlepuddle.kids/assets/thumbnails/memory-match.png">
+    <meta property="og:site_name" content="Little Puddle">
+    <meta name="twitter:card" content="summary_large_image">
     <title>Little Puddle - Memory Match</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Paytone+One&display=swap" rel="stylesheet">
     <style>
         *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-        body{font-family:'Nunito',-apple-system,BlinkMacSystemFont,sans-serif;background:linear-gradient(135deg,#e8f5e9 0%,#c8e6c9 50%,#a5d6a7 100%);min-height:100vh;display:flex;align-items:center;justify-content:center;overflow:auto}
-        #game{position:relative;width:100%;max-width:720px;min-height:560px;background:#fffef8;border-radius:24px;box-shadow:0 8px 32px rgba(46,125,50,0.15);overflow:visible;padding:24px 20px;display:flex;flex-direction:column;gap:12px}
+        body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:linear-gradient(135deg,#e8f5e9 0%,#c8e6c9 50%,#a5d6a7 100%);min-height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden}
+        #game{position:relative;width:100%;max-width:520px;background:#fffef8;border-radius:24px;box-shadow:0 8px 32px rgba(46,125,50,0.15);overflow:hidden;padding:24px 20px;display:flex;flex-direction:column;gap:12px}
 
         .header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
         .stats{display:flex;gap:16px;font-size:15px;color:#2e7d32;font-weight:600}
@@ -24,7 +32,7 @@
         .card.matched{transform:rotateY(180deg)}
         .card-face{position:absolute;inset:0;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;backface-visibility:hidden}
         .card-back{background:linear-gradient(135deg,#66bb6a,#43a047);border:3px solid #2e7d32;display:flex;align-items:center;justify-content:center}
-        .card-back::after{content:'';display:block;width:36px;height:36px;background:url('assets/logo-96.png') center/contain no-repeat}
+        .card-back::after{content:'🌱';font-size:36px}
         .card-front{background:#e8f5e9;border:3px solid #a5d6a7;transform:rotateY(180deg)}
         .card.matched .card-front{background:#c8e6c9;border-color:#66bb6a}
         .card-emoji{font-size:48px}
@@ -35,10 +43,8 @@
         .size-btn{background:#e8f5e9;border:2px solid #a5d6a7;padding:5px 12px;border-radius:14px;font-size:12px;cursor:pointer;color:#2e7d32;font-weight:600;transition:all .2s}
         .size-btn.active{background:#4caf50;border-color:#2e7d32;color:white}
 
-        #start-screen{position:fixed;top:0;left:0;right:0;bottom:0;background:url('assets/backgrounds/memory-match.png') center/cover no-repeat, linear-gradient(180deg,#e8f4fd,#d0ebff,#b8dfff);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;z-index:100;overflow:auto;padding:20px}
-        #start-screen>*{position:relative;z-index:1}
-        #start-screen::after{content:'';position:absolute;inset:0;background:rgba(255,255,255,0.4);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-        h1{font-family:'Paytone One',sans-serif;color:#2e7d32;font-size:28px}
+        #start-screen{position:absolute;top:0;left:0;right:0;bottom:0;background:rgba(255,255,255,.97);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;z-index:10}
+        h1{color:#2e7d32;font-size:28px}
         .subtitle{color:#4caf50;font-size:16px}
         .btn{background:linear-gradient(135deg,#66bb6a,#4caf50);color:white;border:none;padding:18px 44px;font-size:22px;border-radius:16px;cursor:pointer;font-weight:600;box-shadow:0 4px 16px rgba(76,175,80,0.3)}
 
@@ -51,13 +57,12 @@
         .win-emoji{font-size:64px}
         .win-text{font-size:22px;color:#2e7d32;font-weight:700}
         .win-stats{font-size:15px;color:#4caf50}
-        .home-logo{position:fixed;top:12px;left:16px;z-index:200;text-decoration:none;font-family:'Paytone One',sans-serif;font-size:14px;color:#2e7d32;background:rgba(255,255,255,0.85);padding:6px 14px;border-radius:20px;box-shadow:0 2px 8px rgba(0,0,0,0.1);transition:transform .2s,box-shadow .2s;cursor:pointer}
-        .home-logo:hover{transform:scale(1.05);box-shadow:0 4px 12px rgba(0,0,0,0.15)}
-        .home-logo:active{transform:scale(0.95)}
     </style>
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"WebApplication","name":"Memory Match","url":"https://littlepuddle.kids/memory-match.html","applicationCategory":"EducationalApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"audience":{"@type":"EducationalAudience","educationalRole":"student"},"inLanguage":["en","zh"],"description":"Flip cards to find matching pairs! Match emoji to Chinese words.","isPartOf":{"@type":"WebSite","name":"Little Puddle","url":"https://littlepuddle.kids"}}
+    </script>
 </head>
 <body>
-<a class="home-logo" onclick="var s=document.getElementById('start-screen'); if(!s||s.style.display==='none'?confirm('Leave the game and go back to Little Puddle?'):true) window.location.href='index.html'"><img src="assets/logo-96.png" alt="" style="width:28px;height:28px;vertical-align:middle;margin-right:4px">Little Puddle</a>
 <div id="game">
     <div id="start-screen">
         <h1>🧠 Memory Match</h1>
@@ -98,7 +103,6 @@
 </div>
 
 <script src="audio-engine.js"></script>
-<script src="puddle-character.js"></script>
 <script>
 const DECKS = {
     animals: [
@@ -230,7 +234,6 @@ function flipCard(i,el){
                 matched++;
                 updateStats();
                 SproutAudio.match();
-                PuddleCharacter.correct();
                 document.getElementById('feedback').textContent='🎉 Match!';
                 spawnParticles();
                 SproutAudio.speak(item.cn, 'zh-CN');
@@ -243,7 +246,6 @@ function flipCard(i,el){
         } else {
             setTimeout(()=>{
                 SproutAudio.wrong();
-                PuddleCharacter.wrong();
                 document.getElementById('feedback').textContent='Try again!';
                 a.el.classList.remove('flipped');
                 b.el.classList.remove('flipped');

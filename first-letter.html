@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="description" content="See a picture, tap the letter it starts with! Connects letters to real words and builds phonics awareness. Free educational game for kids.">
+    <link rel="canonical" href="https://littlepuddle.kids/first-letter.html">
+    <link rel="icon" href="favicon.ico">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="First Letter - Little Puddle">
+    <meta property="og:description" content="See a picture, tap the letter it starts with! Connects letters to real words.">
+    <meta property="og:url" content="https://littlepuddle.kids/first-letter.html">
+    <meta property="og:image" content="https://littlepuddle.kids/assets/thumbnails/first-letter.png">
+    <meta property="og:site_name" content="Little Puddle">
+    <meta name="twitter:card" content="summary_large_image">
+    <title>Little Puddle - First Letter</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Paytone+One&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="puddle-ui.css">
+    <style>
+        .difficulty-badge {
+            font-size: 13px;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+
+        .diff-easy { background: var(--lp-light); color: var(--lp); }
+        .diff-medium { background: #fff9c4; color: #f57f17; }
+        .diff-hard { background: #ffccbc; color: #d84315; }
+        .diff-expert { background: #e1bee7; color: #7b1fa2; }
+
+        /* Pill-tabs: right-align in header */
+        .pill-tabs {
+            justify-content: flex-end;
+        }
+
+        /* Prompt */
+        .prompt-area {
+            text-align: center;
+            padding: 16px 0;
+            min-height: 140px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .prompt-label {
+            font-size: 18px;
+            color: var(--lp-text);
+            margin-bottom: 8px;
+        }
+
+        .prompt-emoji {
+            font-size: 72px;
+            line-height: 1.1;
+            transition: transform 0.2s;
+        }
+
+        .prompt-word {
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--lp-dark);
+            margin-top: 4px;
+        }
+
+        .prompt-word .first-letter {
+            color: var(--lp-btn2);
+            text-decoration: underline;
+            text-decoration-thickness: 3px;
+            text-underline-offset: 4px;
+        }
+
+        /* Sound button */
+        .sound-btn {
+            font-size: 28px;
+        }
+
+        /* Grid */
+        .choices-grid {
+            display: grid;
+            gap: 12px;
+            justify-content: center;
+        }
+
+        .grid-4 { grid-template-columns: repeat(2, 1fr); }
+        .grid-6 { grid-template-columns: repeat(3, 1fr); }
+        .grid-9 { grid-template-columns: repeat(3, 1fr); }
+        .grid-12 { grid-template-columns: repeat(4, 1fr); }
+
+        .choice-card {
+            padding: 16px 8px;
+            min-height: 72px;
+        }
+
+        .choice-card.correct {
+            transform: scale(1.08);
+        }
+
+        .choice-card.correct .choice-letter {
+            color: white;
+        }
+
+        .choice-letter {
+            font-size: 36px;
+            font-weight: 700;
+            color: var(--lp);
+            line-height: 1.1;
+            font-family: 'Paytone One', sans-serif;
+        }
+
+        /* Sprout */
+        .sprout-area {
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            height: 60px;
+            position: relative;
+        }
+
+        .sprout-emoji {
+            font-size: 40px;
+            transition: all 0.5s ease;
+        }
+
+        @keyframes celebPop {
+            0% { transform: scale(0); opacity: 0; }
+            50% { transform: scale(1.3); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        /* Reveal effect — last card standing */
+        .choice-card.reveal {
+            animation: revealPulse 0.8s ease;
+            box-shadow: 0 0 0 4px #fff9c4, 0 0 24px rgba(255, 193, 7, 0.4);
+            border-color: #ffc107;
+            background: #fffde7;
+        }
+
+        @keyframes revealPulse {
+            0% { transform: scale(1); }
+            20% { transform: scale(1.12); }
+            40% { transform: scale(0.95); }
+            60% { transform: scale(1.08); }
+            80% { transform: scale(0.98); }
+            100% { transform: scale(1); }
+        }
+
+        .reveal-message {
+            position: absolute;
+            bottom: 16px;
+            left: 0; right: 0;
+            text-align: center;
+            font-size: 18px;
+            font-weight: 700;
+            color: #f57f17;
+            animation: revealFade 2s ease forwards;
+            z-index: 25;
+            pointer-events: none;
+        }
+
+        @keyframes revealFade {
+            0% { opacity: 0; transform: translateY(10px); }
+            15% { opacity: 1; transform: translateY(0); }
+            80% { opacity: 1; }
+            100% { opacity: 0; }
+        }
+
+        /* Start screen background */
+        #start-screen {
+            background: url('assets/thumbnails/first-letter.png') center/cover no-repeat,
+                        linear-gradient(180deg, #e8f5e9, #c8e6c9, #a5d6a7);
+        }
+    </style>
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"WebApplication","name":"First Letter","url":"https://littlepuddle.kids/first-letter.html","applicationCategory":"EducationalApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"audience":{"@type":"EducationalAudience","educationalRole":"student"},"inLanguage":"en","description":"See a picture, tap the letter it starts with! Connects letters to real words.","isPartOf":{"@type":"WebSite","name":"Little Puddle","url":"https://littlepuddle.kids"}}
+    </script>
+</head>
+<body class="lp-green">
+    <a class="home-logo" onclick="PuddleUtils.confirmExit()"><img src="assets/logo-96.png" alt="">Little Puddle</a>
+    <div id="game-container" class="game-container">
+        <!-- Start Screen -->
+        <div id="start-screen">
+            <img class="start-character" src="assets/character/waving.png" alt="">
+            <div class="start-card">
+                <h1>First Letter</h1>
+                <p class="subtitle">What letter does it start with?</p>
+
+                <div class="start-label">Difficulty</div>
+                <div class="start-options">
+                    <button class="start-opt active" id="start-diff-0" onclick="toggleStartDiff(0)">Easy</button>
+                    <button class="start-opt" id="start-diff-1" onclick="toggleStartDiff(1)">Medium</button>
+                    <button class="start-opt" id="start-diff-2" onclick="toggleStartDiff(2)">Hard</button>
+                    <button class="start-opt" id="start-diff-3" onclick="toggleStartDiff(3)">Expert</button>
+                </div>
+
+                <button class="btn" onclick="startGame()">Start</button>
+            </div>
+        </div>
+
+        <!-- Header -->
+        <div class="header">
+            <div class="difficulty-badge diff-easy" id="diff-badge">Easy</div>
+            <div class="pill-tabs">
+                <button class="pill-tab active" id="toggle-audio" onclick="toggleAudio()"><img src="assets/icons/speaker.png" alt="Audio" style="width:24px;height:24px;vertical-align:middle"></button>
+            </div>
+        </div>
+        <div class="streak-display" style="display:none">&#x1f525; <span id="streak">0</span> in a row</div>
+
+        <!-- Prompt -->
+        <div class="prompt-area">
+            <div class="prompt-label">What letter does it start with?</div>
+            <div class="prompt-emoji" id="prompt-emoji"></div>
+            <div>
+                <span class="prompt-word" id="prompt-word"></span>
+                <button class="sound-btn" id="sound-btn" onclick="speakWord()"><img src="assets/icons/speaker.png" alt="Play" style="width:24px;height:24px"></button>
+            </div>
+        </div>
+
+        <!-- Choices Grid -->
+        <div class="choices-grid grid-4" id="choices-grid"></div>
+
+    </div>
+
+    <script src="audio-engine.js"></script>
+    <script src="puddle-utils.js"></script>
+    <script src="puddle-ui.js"></script>
+    <script src="puddle-character.js"></script>
+    <script>
+    // =========================================================================
+    // Word Bank — 60+ words covering all 26 letters (2+ each)
+    // =========================================================================
+    const WORD_BANK = [
+        // A
+        { emoji: '\u{1F34E}', word: 'Apple', letter: 'A' },
+        { emoji: '\u{1F6E9}\uFE0F', word: 'Airplane', letter: 'A' },
+        { emoji: '\u{1F41C}', word: 'Ant', letter: 'A' },
+        // B
+        { emoji: '\u{1F43B}', word: 'Bear', letter: 'B' },
+        { emoji: '\u{1F34C}', word: 'Banana', letter: 'B' },
+        { emoji: '\u{1F426}', word: 'Bird', letter: 'B' },
+        // C
+        { emoji: '\u{1F431}', word: 'Cat', letter: 'C' },
+        { emoji: '\u{1F382}', word: 'Cake', letter: 'C' },
+        { emoji: '\u{1F955}', word: 'Carrot', letter: 'C' },
+        // D
+        { emoji: '\u{1F415}', word: 'Dog', letter: 'D' },
+        { emoji: '\u{1F995}', word: 'Dinosaur', letter: 'D' },
+        { emoji: '\u{1F6AA}', word: 'Door', letter: 'D' },
+        // E
+        { emoji: '\u{1F95A}', word: 'Egg', letter: 'E' },
+        { emoji: '\u{1F418}', word: 'Elephant', letter: 'E' },
+        { emoji: '\u{1F441}\uFE0F', word: 'Eye', letter: 'E' },
+        // F
+        { emoji: '\u{1F438}', word: 'Frog', letter: 'F' },
+        { emoji: '\u{1F41F}', word: 'Fish', letter: 'F' },
+        { emoji: '\u{1F3F3}\uFE0F', word: 'Flag', letter: 'F' },
+        // G
+        { emoji: '\u{1F347}', word: 'Grape', letter: 'G' },
+        { emoji: '\u{1F952}', word: 'Gorilla', letter: 'G' },
+        { emoji: '\u{1F381}', word: 'Gift', letter: 'G' },
+        // H
+        { emoji: '\u{1F3E0}', word: 'House', letter: 'H' },
+        { emoji: '\u{1F434}', word: 'Horse', letter: 'H' },
+        { emoji: '\u{2764}\uFE0F', word: 'Heart', letter: 'H' },
+        // I
+        { emoji: '\u{1F366}', word: 'Ice Cream', letter: 'I' },
+        { emoji: '\u{1F3DD}\uFE0F', word: 'Island', letter: 'I' },
+        // J
+        { emoji: '\u{1F9C3}', word: 'Juice', letter: 'J' },
+        { emoji: '\u{1FA90}', word: 'Jellyfish', letter: 'J' },
+        // K
+        { emoji: '\u{1FA81}', word: 'Kite', letter: 'K' },
+        { emoji: '\u{1F451}', word: 'King', letter: 'K' },
+        { emoji: '\u{1F428}', word: 'Koala', letter: 'K' },
+        // L
+        { emoji: '\u{1F981}', word: 'Lion', letter: 'L' },
+        { emoji: '\u{1F34B}', word: 'Lemon', letter: 'L' },
+        { emoji: '\u{1F4A1}', word: 'Light', letter: 'L' },
+        // M
+        { emoji: '\u{1F319}', word: 'Moon', letter: 'M' },
+        { emoji: '\u{1F435}', word: 'Monkey', letter: 'M' },
+        { emoji: '\u{1F344}', word: 'Mushroom', letter: 'M' },
+        // N
+        { emoji: '\u{1F95C}', word: 'Nut', letter: 'N' },
+        { emoji: '\u{1F4D3}', word: 'Notebook', letter: 'N' },
+        // O
+        { emoji: '\u{1F419}', word: 'Octopus', letter: 'O' },
+        { emoji: '\u{1F34A}', word: 'Orange', letter: 'O' },
+        { emoji: '\u{1F989}', word: 'Owl', letter: 'O' },
+        // P
+        { emoji: '\u{1F437}', word: 'Pig', letter: 'P' },
+        { emoji: '\u{1F427}', word: 'Penguin', letter: 'P' },
+        { emoji: '\u{1F351}', word: 'Peach', letter: 'P' },
+        // Q
+        { emoji: '\u{1F478}', word: 'Queen', letter: 'Q' },
+        { emoji: '\u{2753}', word: 'Question', letter: 'Q' },
+        // R
+        { emoji: '\u{1F308}', word: 'Rainbow', letter: 'R' },
+        { emoji: '\u{1F430}', word: 'Rabbit', letter: 'R' },
+        { emoji: '\u{1F680}', word: 'Rocket', letter: 'R' },
+        // S
+        { emoji: '\u{2B50}', word: 'Star', letter: 'S' },
+        { emoji: '\u{1F40D}', word: 'Snake', letter: 'S' },
+        { emoji: '\u{2600}\uFE0F', word: 'Sun', letter: 'S' },
+        // T
+        { emoji: '\u{1F422}', word: 'Turtle', letter: 'T' },
+        { emoji: '\u{1F333}', word: 'Tree', letter: 'T' },
+        { emoji: '\u{1F68E}', word: 'Train', letter: 'T' },
+        // U
+        { emoji: '\u{2602}\uFE0F', word: 'Umbrella', letter: 'U' },
+        { emoji: '\u{1F984}', word: 'Unicorn', letter: 'U' },
+        // V
+        { emoji: '\u{1F3BB}', word: 'Violin', letter: 'V' },
+        { emoji: '\u{1F30B}', word: 'Volcano', letter: 'V' },
+        // W
+        { emoji: '\u{1F40B}', word: 'Whale', letter: 'W' },
+        { emoji: '\u{1F3C9}', word: 'Watermelon', letter: 'W' },
+        { emoji: '\u{1F41B}', word: 'Worm', letter: 'W' },
+        // X
+        { emoji: '\u{1F52C}', word: 'X-ray', letter: 'X' },
+        { emoji: '\u{1FA87}', word: 'Xylophone', letter: 'X' },
+        // Y
+        { emoji: '\u{1F9F6}', word: 'Yarn', letter: 'Y' },
+        { emoji: '\u{1F60B}', word: 'Yum', letter: 'Y' },
+        // Z
+        { emoji: '\u{1F993}', word: 'Zebra', letter: 'Z' },
+        { emoji: '\u{26A1}', word: 'Zap', letter: 'Z' },
+    ];
+
+    // Confusable letter groups (phonetically similar)
+    const CONFUSABLE_GROUPS = {
+        'A': ['E','O','U','I'],
+        'B': ['D','P','G','V'],
+        'C': ['K','S','G','Z'],
+        'D': ['B','T','G','P'],
+        'E': ['A','I','U','O'],
+        'F': ['V','S','P','H'],
+        'G': ['J','K','C','D'],
+        'H': ['A','N','M','J'],
+        'I': ['E','Y','A','U'],
+        'J': ['G','Y','H','D'],
+        'K': ['C','G','Q','T'],
+        'L': ['R','N','M','W'],
+        'M': ['N','W','L','B'],
+        'N': ['M','L','R','D'],
+        'O': ['U','A','E','Q'],
+        'P': ['B','D','T','G'],
+        'Q': ['K','C','G','O'],
+        'R': ['L','W','N','V'],
+        'S': ['Z','C','F','X'],
+        'T': ['D','P','K','B'],
+        'U': ['O','V','W','A'],
+        'V': ['W','F','B','U'],
+        'W': ['V','M','U','R'],
+        'X': ['S','Z','K','C'],
+        'Y': ['I','J','E','U'],
+        'Z': ['S','X','C','G'],
+    };
+
+    const ALL_LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+
+    // =========================================================================
+    // State
+    // =========================================================================
+    (function(){
+        const saved = localStorage.getItem('ls-audio');
+        if (saved === 'off') {
+            document.addEventListener('DOMContentLoaded', () => {
+                const btn = document.getElementById('toggle-audio');
+                if (btn) btn.classList.remove('active');
+            });
+        }
+    })();
+
+    let currentWord = null;
+    let choices = [];
+    let streak = 0;
+    let totalCorrect = 0;
+    let totalWrong = 0;
+    let difficulty = 0;
+    let answered = false;
+    let roundWrong = 0;
+    let startDifficulty = 0;
+    let usedIndices = [];
+
+    const showAudio = () => document.getElementById('toggle-audio').classList.contains('active');
+
+    // Difficulty settings
+    const DIFF_CONFIG = [
+        { name: 'Easy',   cls: 'diff-easy',   choices: 4,  gridCls: 'grid-4'  },
+        { name: 'Medium', cls: 'diff-medium',  choices: 6,  gridCls: 'grid-6'  },
+        { name: 'Hard',   cls: 'diff-hard',    choices: 9,  gridCls: 'grid-9'  },
+        { name: 'Expert', cls: 'diff-expert',  choices: 12, gridCls: 'grid-12' },
+    ];
+
+    // Audio helpers
+    function playCorrect() { if (showAudio()) SproutAudio.correct(); }
+    function playWrong() { if (showAudio()) SproutAudio.wrong(); }
+    function playMilestone() { if (showAudio()) SproutAudio.levelUp(); }
+    function playPop() { if (showAudio()) SproutAudio.pop(); }
+
+    function speakWord() {
+        if (!showAudio() || !currentWord) return;
+        SproutAudio.init();
+        SproutAudio.speak(currentWord.word, 'en');
+    }
+
+    // =========================================================================
+    // Game Logic
+    // =========================================================================
+    function pickWord() {
+        // Avoid repeating recently shown words
+        if (usedIndices.length >= WORD_BANK.length - 5) {
+            usedIndices = [];
+        }
+        let idx;
+        let attempts = 0;
+        do {
+            idx = PuddleUtils.randInt(0, WORD_BANK.length - 1);
+            attempts++;
+        } while (usedIndices.includes(idx) && attempts < 100);
+        usedIndices.push(idx);
+        return WORD_BANK[idx];
+    }
+
+    function generateDistractors(correctLetter, numChoices) {
+        const distractorSet = new Set([correctLetter]);
+
+        // First pull from confusable letters
+        const confusables = CONFUSABLE_GROUPS[correctLetter] || [];
+        const shuffledConfusables = PuddleUtils.shuffle([...confusables]);
+        for (const letter of shuffledConfusables) {
+            if (distractorSet.size >= numChoices) break;
+            distractorSet.add(letter);
+        }
+
+        // Fill remaining with random letters
+        const shuffledAll = PuddleUtils.shuffle([...ALL_LETTERS]);
+        for (const letter of shuffledAll) {
+            if (distractorSet.size >= numChoices) break;
+            distractorSet.add(letter);
+        }
+
+        return PuddleUtils.shuffle([...distractorSet]);
+    }
+
+    function generateRound() {
+        answered = false;
+        roundWrong = 0;
+        const cfg = DIFF_CONFIG[difficulty];
+
+        currentWord = pickWord();
+        choices = generateDistractors(currentWord.letter, cfg.choices);
+        renderRound();
+
+        // Auto-speak
+        if (showAudio()) {
+            setTimeout(() => speakWord(), 400);
+        }
+    }
+
+    function onChoose(index) {
+        if (answered) return;
+        const cards = document.querySelectorAll('.choice-card');
+        if (cards[index].classList.contains('disabled')) return;
+        PuddleUtils.markPlayed();
+        SproutAudio.init();
+        playPop();
+        answered = true;
+
+        const chosen = choices[index];
+
+        if (chosen === currentWord.letter) {
+            // Correct!
+            cards[index].classList.add('correct');
+            streak++;
+            totalCorrect++;
+            playCorrect();
+            PuddleCharacter.correct();
+            updateStreak();
+            updateDifficulty();
+
+            // Milestone particles
+            if (streak > 0 && streak % 5 === 0) {
+                setTimeout(() => {
+                    playMilestone();
+                    spawnParticles();
+                }, 300);
+            }
+
+            setTimeout(() => generateRound(), 1200);
+        } else {
+            // Wrong — disable this choice, let user try again
+            cards[index].classList.add('wrong');
+            cards[index].classList.add('disabled');
+            streak = 0;
+            totalWrong++;
+            PuddleCharacter.wrong();
+            roundWrong++;
+
+            // Escalating wrong sounds
+            try {
+                if (showAudio()) {
+                    if (roundWrong >= 3) SproutAudio.wrongBonk();
+                    else if (roundWrong >= 2) SproutAudio.wrongFunny();
+                    else SproutAudio.wrong();
+                }
+            } catch(e) { /* don't let audio break the game */ }
+
+            updateStreak();
+            updateDifficulty();
+
+            // Count remaining enabled choices
+            const remaining = document.querySelectorAll('.choice-card:not(.disabled)');
+            if (remaining.length <= 1) {
+                // Only 1 left — reveal with gentle nudge effect
+                answered = true;
+
+                // Replay audio prompt
+                if (showAudio()) setTimeout(() => speakWord(), 500);
+
+                setTimeout(() => {
+                    remaining.forEach(c => c.classList.add('reveal'));
+                    // Show encouragement message
+                    const msg = document.createElement('div');
+                    msg.className = 'reveal-message';
+                    const encouragements = ['There it is!', 'That\'s the one!', 'Found it!', 'Right here!'];
+                    msg.textContent = '\u{1F446} ' + encouragements[Math.floor(Math.random() * encouragements.length)];
+                    document.getElementById('game-container').appendChild(msg);
+                    setTimeout(() => msg.remove(), 2200);
+                }, 400);
+                setTimeout(() => generateRound(), 2500);
+            } else {
+                // More choices remain — allow another pick
+                answered = false;
+                // Replay audio prompt
+                if (showAudio()) setTimeout(() => speakWord(), 500);
+            }
+        }
+    }
+
+    function updateDifficulty() {
+        let d = startDifficulty;
+        if (streak >= 12) d = Math.max(d, 3);
+        else if (streak >= 7) d = Math.max(d, 2);
+        else if (streak >= 3) d = Math.max(d, 1);
+
+        // Factor in error rate — never below user's chosen level
+        const total = totalCorrect + totalWrong;
+        if (total > 5) {
+            const accuracy = totalCorrect / total;
+            if (accuracy < 0.5 && d > startDifficulty) d = Math.max(startDifficulty, d - 1);
+        }
+        difficulty = d;
+
+        const cfg = DIFF_CONFIG[difficulty];
+        const badge = document.getElementById('diff-badge');
+        badge.textContent = cfg.name;
+        badge.className = 'difficulty-badge ' + cfg.cls;
+    }
+
+    function updateStreak() {
+        document.getElementById('streak').textContent = streak;
+    }
+
+    // =========================================================================
+    // Rendering
+    // =========================================================================
+    function renderRound() {
+        const cfg = DIFF_CONFIG[difficulty];
+
+        // Prompt
+        document.getElementById('prompt-emoji').textContent = currentWord.emoji;
+        const wordEl = document.getElementById('prompt-word');
+        const firstLetter = currentWord.word.charAt(0);
+        const restOfWord = currentWord.word.slice(1);
+        wordEl.innerHTML = '<span class="first-letter">' + firstLetter + '</span>' + restOfWord;
+
+        // Grid
+        const grid = document.getElementById('choices-grid');
+        grid.className = 'choices-grid ' + cfg.gridCls;
+        grid.innerHTML = '';
+
+        choices.forEach((letter, i) => {
+            const card = document.createElement('div');
+            card.className = 'choice-card';
+            card.onclick = () => onChoose(i);
+            card.innerHTML = '<div class="choice-letter">' + letter + '</div>';
+            grid.appendChild(card);
+        });
+    }
+
+    // =========================================================================
+    // Particles
+    // =========================================================================
+    function spawnParticles() {
+        const container = document.getElementById('game-container');
+        const emojis = ['\u{2B50}', '\u{1F31F}', '\u{2728}', '\u{1F338}', '\u{1F340}', '\u{1F33B}'];
+        for (let i = 0; i < 8; i++) {
+            const p = document.createElement('div');
+            p.className = 'particle';
+            p.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+            p.style.left = (30 + Math.random() * 60) + '%';
+            p.style.top = (30 + Math.random() * 40) + '%';
+            p.style.setProperty('--dx', (Math.random() - 0.5) * 200 + 'px');
+            p.style.setProperty('--dy', -(50 + Math.random() * 150) + 'px');
+            container.appendChild(p);
+            setTimeout(() => p.remove(), 1000);
+        }
+    }
+
+    // =========================================================================
+    // Toggles
+    // =========================================================================
+    function toggleAudio() {
+        const btn = document.getElementById('toggle-audio');
+        btn.classList.toggle('active');
+        const on = btn.classList.contains('active');
+        localStorage.setItem('ls-audio', on ? 'on' : 'off');
+        if (on) SproutAudio.init();
+    }
+
+    function toggleStartDiff(level) {
+        startDifficulty = level;
+        for (let i = 0; i < 4; i++) {
+            document.getElementById('start-diff-' + i).classList.toggle('active', i === level);
+        }
+    }
+
+    // =========================================================================
+    // Start
+    // =========================================================================
+    function startGame() {
+        SproutAudio.init();
+        document.getElementById('start-screen').style.display = 'none';
+
+        streak = 0;
+        totalCorrect = 0;
+        totalWrong = 0;
+        usedIndices = [];
+        difficulty = startDifficulty;
+        updateStreak();
+        updateDifficulty();
+        generateRound();
+    }
+    </script>
+</body>
+</html>

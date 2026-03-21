@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Little Puddle — Style Guide</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Paytone+One&display=swap" rel="stylesheet">
+    <style>
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body { font-family:'Nunito',sans-serif; background:#f8f9fa; color:#333; padding:32px 24px; max-width:960px; margin:0 auto; }
+
+        h1 { font-family:'Paytone One',sans-serif; font-size:32px; color:#1a6fb5; margin-bottom:8px; }
+        h2 { font-family:'Paytone One',sans-serif; font-size:22px; color:#555; margin:40px 0 16px; border-bottom:2px solid #e0e0e0; padding-bottom:8px; }
+        h3 { font-size:16px; font-weight:700; color:#666; margin:24px 0 10px; }
+        p { line-height:1.6; margin-bottom:12px; color:#555; }
+        code { background:#eef; padding:2px 6px; border-radius:4px; font-size:13px; }
+
+        .subtitle { color:#999; font-size:15px; margin-bottom:32px; }
+
+        /* Color theme grid */
+        .theme-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(280px,1fr)); gap:20px; }
+        .theme-card { background:white; border-radius:16px; overflow:hidden; box-shadow:0 2px 12px rgba(0,0,0,0.08); }
+        .theme-header { padding:16px 20px; color:white; font-weight:700; font-size:15px; display:flex; justify-content:space-between; align-items:center; }
+        .theme-header .class-name { font-family:monospace; font-size:13px; opacity:0.85; }
+        .theme-body { padding:16px 20px; }
+        .swatch-row { display:flex; gap:8px; margin-bottom:12px; flex-wrap:wrap; }
+        .swatch { display:flex; flex-direction:column; align-items:center; gap:4px; }
+        .swatch-color { width:48px; height:48px; border-radius:10px; border:2px solid rgba(0,0,0,0.08); }
+        .swatch-label { font-size:10px; color:#888; font-weight:600; }
+        .swatch-hex { font-size:10px; color:#aaa; font-family:monospace; }
+        .theme-game { font-size:12px; color:#999; margin-top:8px; }
+
+        /* Type scale */
+        .type-table { width:100%; border-collapse:collapse; margin:12px 0; }
+        .type-table th { text-align:left; padding:8px 12px; background:#f0f0f0; font-size:12px; color:#888; font-weight:600; }
+        .type-table td { padding:10px 12px; border-bottom:1px solid #f0f0f0; vertical-align:middle; }
+        .type-sample { white-space:nowrap; }
+        .type-meta { font-size:12px; color:#999; font-family:monospace; }
+
+        /* Variable reference */
+        .var-table { width:100%; border-collapse:collapse; margin:12px 0; }
+        .var-table th { text-align:left; padding:8px 12px; background:#f0f0f0; font-size:12px; color:#888; font-weight:600; }
+        .var-table td { padding:8px 12px; border-bottom:1px solid #f0f0f0; font-size:14px; }
+        .var-name { font-family:monospace; font-size:13px; color:#5e35b1; }
+        .var-usage { font-size:12px; color:#888; }
+
+        /* Feedback colors */
+        .feedback-row { display:flex; gap:16px; margin:12px 0; flex-wrap:wrap; }
+        .feedback-chip { padding:10px 20px; border-radius:12px; font-weight:600; font-size:14px; }
+
+        /* Component samples */
+        .component-row { display:flex; gap:12px; align-items:center; flex-wrap:wrap; margin:12px 0; }
+    </style>
+</head>
+<body>
+
+<h1>Little Puddle Style Guide</h1>
+<p class="subtitle">Color system, type scale, and component tokens for all game pages.</p>
+
+<!-- ==================== COLORS ==================== -->
+<h2>Color Themes</h2>
+<p>Each game applies a theme via a body class (e.g. <code>&lt;body class="lp-purple"&gt;</code>). All UI components reference CSS custom properties, so switching theme automatically recolors everything.</p>
+
+<div class="theme-grid">
+
+    <!-- Gold -->
+    <div class="theme-card">
+        <div class="theme-header" style="background:linear-gradient(135deg,#ffd54f,#ffb300)">
+            Gold <span class="class-name">.lp-gold</span>
+        </div>
+        <div class="theme-body">
+            <div class="swatch-row">
+                <div class="swatch"><div class="swatch-color" style="background:#b8860b"></div><div class="swatch-label">--lp</div><div class="swatch-hex">#b8860b</div></div>
+                <div class="swatch"><div class="swatch-color" style="background:#8b6508"></div><div class="swatch-label">--lp-dark</div><div class="swatch-hex">#8b6508</div></div>
+                <div class="swatch"><div class="swatch-color" style="background:#fff8e1"></div><div class="swatch-label">--lp-light</div><div class="swatch-hex">#fff8e1</div></div>
+                <div class="swatch"><div class="swatch-color" style="background:#ffe082"></div><div class="swatch-label">--lp-mid</div><div class="swatch-hex">#ffe082</div></div>
+                <div class="swatch"><div class="swatch-color" style="background:#ffd54f"></div><div class="swatch-label">--lp-btn</div><div class="swatch-hex">#ffd54f</div></div>
+                <div class="swatch"><div class="swatch-color" style="background:#ffb300"></div><div class="swatch-label">--lp-btn2</div><div class="swatch-hex">#ffb300</div></div>
+                <div class="swatch"><div class="swatch-color" style="background:#c49000"></div><div class="swatch-label">--lp-text</div><div class="swatch-hex">#c49000</div></div>
+            </div>
+            <div class="theme-game">Used by: <strong>Character Tracing</strong></div>
+        </div>
+    </div>
+
+    <!-- Purple -->
+    <div class="theme-card">
+        <div class="theme-header" style="background:linear-gradient(135deg,#b39ddb,#7e57c2)">
+            Purple <span class="class-name">.lp-purple</span>
+        </div>
+        <div class="theme-body">
+            <div class="swatch-row">
+                <div class="swatch"><div class="swatch-color" style="background:#5e35b1"></div><div class="swatch-label">--lp</div><div class="swatch-hex">#5e35b1</div></div>
+                <div class="swatch"><div class="swatch-color" style="background:#4527a0"></div><div class="swatch-label">--lp-dark</div><div class="swatch-hex">#4527a0</div></div>
+                <div class="swatch"><div class="swatch-color" style="background:#ede7f6"></div><div class="swatch-label">--lp-light</div><div class="swatch-hex">#ede7f6</div></div>
+                <div class="swatch"><div class="swatch-color" style="background:#d1c4e9"></div><div class="swatch-label">--lp-mid</div><div class="swatch-hex">#d1c4e9</div></div>
+                <div class="swatch"><div class="swatch-color" style="background:#b39ddb"></div><div class="swatch-label">--lp-btn</div><div class="swatch-hex">#b39ddb</div></div>
+                <div class="swatch"><div class="swatch-color" style="background:#7e57c2"></div><div class="swatch-label">--lp-btn2</div><div class="swatch-hex">#7e57c2</div></div>
+                <div class="swatch"><div class="swatch-color" style="background:#7e57c2"></div><div class="swatch-label">--lp-text</div><div class="swatch-hex">#7e57c2</div></div>
+            </div>
+            <div class="theme-game">Used by: <strong>Number Find</strong></div>
+        </div>
+    </div>
+
+    <!-- Blue -->
+    <div class="theme-card">
+        <div class="theme-header" style="background:linear-gradient(135deg,#42a5f5,#1e88e5)">
+            Blue <span class="class-name">.lp-blue</span>
+        </div>
+        <div class="theme-body">
+            <div class="swatch-row">
+                <div class="swatch"><div class="swatch-color" style="background:#1565c0"></div><div class="swatch-label">--lp</div><div class="swatch-hex">#1565c0</div></div>
+                <div class="swatch"><div class="swatch-color" style="background:#0d47a1"></div><div class="swatch-label">--lp-dark</div><div class="swatch-hex">#0d47a1</div></div>
+                <div class="swatch"><div class="swatch-color" style="background:#e3f2fd"></div><div class="swatch-label">--lp-light</div><div class="swatch-hex">#e3f2fd</div></div>
+                <div class="swatch"><div class="swatch-color" style="background:#90caf9"></div><div class="swatch-label">--lp-mid</div><div class="swatch-hex">#90caf9</div></div>
+                <div class="swatch"><div class="swatch-color" style="background:#42a5f5"></div><div class="swatch-label">--lp-btn</div><div class="swatch-hex">#42a5f5</div></div>
+                <div class="swatch"><div class="swatch-color" style="background:#1e88e5"></div><div class="swatch-label">--lp-btn2</div><div class="swatch-hex">#1e88e5</div></div>
+                <div class="swatch"><div class="swatch-color" style="background:#42a5f5"></div><div class="swatch-label">--lp-text</div><div class="swatch-hex">#42a5f5</div></div>
+            </div>
+            <div class="theme-game">Used by: <strong>Letter Tracing</strong>, <strong>Pattern Puzzle</strong></div>
+        </div>
+    </div>
+
+    <!-- Pink -->
+    <div class="theme-card">
+        <div class="theme-header" style="background:linear-gradient(135deg,#f48fb1,#e91e63)">
+            Pink <span class="class-name">.lp-pink</span>
+        </div>
+        <div class="theme-body">
+            <div class="swatch-row">
+                <div class="swatch"><div class="swatch-color" style="background:#880e4f"></div><div class="swatch-label">--lp</div><div class="swatch-hex">#880e4f</div></div>
+                <div class="swatch"><div class="swatch-color" style="background:#560027"></div><div class="swatch-label">--lp-dark</div><div class="swatch-hex">#560027</div></div>
+                <div class="swatch"><div class="swatch-color" style="background:#fce4ec"></div><div class="swatch-label">--lp-light</div><div class="swatch-hex">#fce4ec</div></div>
+                <div class="swatch"><div class="swatch-color" style="background:#f8bbd0"></div><div class="swatch-label">--lp-mid</div><div class="swatch-hex">#f8bbd0</div></div>
+                <div class="swatch"><div class="swatch-color" style="background:#f48fb1"></div><div class="swatch-label">--lp-btn</div><div class="swatch-hex">#f48fb1</div></div>
+                <div class="swatch"><div class="swatch-color" style="background:#e91e63"></div><div class="swatch-label">--lp-btn2</div><div class="swatch-hex">#e91e63</div></div>
+                <div class="swatch"><div class="swatch-color" style="background:#ad1457"></div><div class="swatch-label">--lp-text</div><div class="swatch-hex">#ad1457</div></div>
+            </div>
+            <div class="theme-game">Used by: <strong>Chinese Radicals</strong></div>
+        </div>
+    </div>
+
+    <!-- Orange -->
+    <div class="theme-card">
+        <div class="theme-header" style="background:linear-gradient(135deg,#ffb74d,#ff9800)">
+            Orange <span class="class-name">.lp-orange</span>
+        </div>
+        <div class="theme-body">
+            <div class="swatch-row">
+                <div class="swatch"><div class="swatch-color" style="background:#e65100"></div><div class="swatch-label">--lp</div><div class="swatch-hex">#e65100</div></div>
+                <div class="swatch"><div class="swatch-color" style="background:#bf360c"></div><div class="swatch-label">--lp-dark</div><div class="swatch-hex">#bf360c</div></div>
+                <div class="swatch"><div class="swatch-color" style="background:#fff3e0"></div><div class="swatch-label">--lp-light</div><div class="swatch-hex">#fff3e0</div></div>
+                <div class="swatch"><div class="swatch-color" style="background:#ffe0b2"></div><div class="swatch-label">--lp-mid</div><div class="swatch-hex">#ffe0b2</div></div>
+                <div class="swatch"><div class="swatch-color" style="background:#ffb74d"></div><div class="swatch-label">--lp-btn</div><div class="swatch-hex">#ffb74d</div></div>
+                <div class="swatch"><div class="swatch-color" style="background:#ff9800"></div><div class="swatch-label">--lp-btn2</div><div class="swatch-hex">#ff9800</div></div>
+                <div class="swatch"><div class="swatch-color" style="background:#ff9800"></div><div class="swatch-label">--lp-text</div><div class="swatch-hex">#ff9800</div></div>
+            </div>
+            <div class="theme-game">Used by: <strong>Word World</strong></div>
+        </div>
+    </div>
+
+    <!-- Teal -->
+    <div class="theme-card">
+        <div class="theme-header" style="background:linear-gradient(135deg,#4db6ac,#26a69a)">
+            Teal <span class="class-name">.lp-teal</span>
+        </div>
+        <div class="theme-body">
+            <div class="swatch-row">
+                <div class="swatch"><div class="swatch-color" style="background:#00796b"></div><div class="swatch-label">--lp</div><div class="swatch-hex">#00796b</div></div>
+                <div class="swatch"><div class="swatch-color" style="background:#004d40"></div><div class="swatch-label">--lp-dark</div><div class="swatch-hex">#004d40</div></div>
+                <div class="swatch"><div class="swatch-color" style="background:#e0f2f1"></div><div class="swatch-label">--lp-light</div><div class="swatch-hex">#e0f2f1</div></div>
+                <div class="swatch"><div class="swatch-color" style="background:#b2dfdb"></div><div class="swatch-label">--lp-mid</div><div class="swatch-hex">#b2dfdb</div></div>
+                <div class="swatch"><div class="swatch-color" style="background:#4db6ac"></div><div class="swatch-label">--lp-btn</div><div class="swatch-hex">#4db6ac</div></div>
+                <div class="swatch"><div class="swatch-color" style="background:#26a69a"></div><div class="swatch-label">--lp-btn2</div><div class="swatch-hex">#26a69a</div></div>
+                <div class="swatch"><div class="swatch-color" style="background:#26a69a"></div><div class="swatch-label">--lp-text</div><div class="swatch-hex">#26a69a</div></div>
+            </div>
+            <div class="theme-game">Used by: <strong>Memory Match</strong></div>
+        </div>
+    </div>
+
+</div>
+
+<!-- ==================== CSS VARIABLE REFERENCE ==================== -->
+<h2>CSS Variable Reference</h2>
+<p>All theme-aware components use these variables. Always use <code>var(--lp-*)</code> instead of hardcoded hex values.</p>
+
+<table class="var-table">
+    <tr><th>Variable</th><th>Role</th><th>Usage</th></tr>
+    <tr><td class="var-name">--lp</td><td>Primary / heading color</td><td class="var-usage">Headings, labels, logo text, primary icons</td></tr>
+    <tr><td class="var-name">--lp-dark</td><td>Darkest accent</td><td class="var-usage">Hero numbers, character hints, emphasis text</td></tr>
+    <tr><td class="var-name">--lp-light</td><td>Lightest tint</td><td class="var-usage">Card backgrounds, pill-tab default bg, input bg</td></tr>
+    <tr><td class="var-name">--lp-mid</td><td>Mid-tone border/divider</td><td class="var-usage">Card borders, audio toggle border, dividers</td></tr>
+    <tr><td class="var-name">--lp-btn</td><td>Button gradient start</td><td class="var-usage">Primary button light stop, nav button light stop</td></tr>
+    <tr><td class="var-name">--lp-btn2</td><td>Button gradient end</td><td class="var-usage">Primary button dark stop, active pill-tab bg</td></tr>
+    <tr><td class="var-name">--lp-text</td><td>Secondary text</td><td class="var-usage">Subtitles, descriptions, secondary labels</td></tr>
+    <tr><td class="var-name">--lp-shadow</td><td>Box shadow color</td><td class="var-usage">Game container shadow, card shadow</td></tr>
+</table>
+
+<!-- ==================== FEEDBACK / STATUS COLORS ==================== -->
+<h2>Feedback &amp; Status Colors</h2>
+<p>These are <strong>theme-independent</strong> and stay consistent across all games for clear UX signals.</p>
+
+<div class="feedback-row">
+    <div class="feedback-chip" style="background:#4caf50;color:white;border:3px solid #2e7d32">Correct — #4caf50 / #2e7d32</div>
+    <div class="feedback-chip" style="background:#ffcdd2;color:#c62828;border:3px solid #ef5350">Wrong — #ffcdd2 / #ef5350</div>
+    <div class="feedback-chip" style="background:#c8e6c9;color:#2e7d32;border:3px solid #66bb6a">Matched/Done — #c8e6c9</div>
+    <div class="feedback-chip" style="background:#fff9c4;color:#f57f17;border:3px dashed #fbc02d">Blank/Pending — #fff9c4</div>
+</div>
+
+<h3>Difficulty Badges (theme-independent)</h3>
+<div class="feedback-row">
+    <div class="feedback-chip" style="background:#c8e6c9;color:#2e7d32">Easy</div>
+    <div class="feedback-chip" style="background:#fff9c4;color:#f57f17">Medium</div>
+    <div class="feedback-chip" style="background:#ffccbc;color:#d84315">Hard</div>
+    <div class="feedback-chip" style="background:#e1bee7;color:#7b1fa2">Expert</div>
+</div>
+
+<!-- ==================== TYPE SCALE ==================== -->
+<h2>Type Scale</h2>
+<p>Two font families: <strong>Paytone One</strong> for display/headings, <strong>Nunito</strong> for body/UI text.</p>
+
+<table class="type-table">
+    <tr><th>Element</th><th>Sample</th><th>Spec</th></tr>
+    <tr>
+        <td>Hub title</td>
+        <td class="type-sample" style="font-family:'Paytone One';font-size:32px;color:#1a6fb5">Little Puddle</td>
+        <td class="type-meta">Paytone One / 32px / --title-color</td>
+    </tr>
+    <tr>
+        <td>Start screen h1</td>
+        <td class="type-sample" style="font-family:'Paytone One';font-size:28px;color:#5e35b1">Pattern Puzzle</td>
+        <td class="type-meta">Paytone One / 28px / var(--lp)<br>24px on mobile</td>
+    </tr>
+    <tr>
+        <td>Card title (hub)</td>
+        <td class="type-sample" style="font-family:'Paytone One';font-size:20px;color:#333">Memory Match</td>
+        <td class="type-meta">Paytone One / 20px / #333</td>
+    </tr>
+    <tr>
+        <td>Button / .btn</td>
+        <td class="type-sample" style="font-family:'Nunito';font-size:22px;font-weight:600;color:#e65100">Start</td>
+        <td class="type-meta">Nunito 600 / 22px / white on gradient<br>20px on mobile</td>
+    </tr>
+    <tr>
+        <td>Nav button</td>
+        <td class="type-sample" style="font-family:'Nunito';font-size:18px;font-weight:600;color:#1565c0">Next</td>
+        <td class="type-meta">Nunito 600 / 18px / white on gradient<br>16px on mobile</td>
+    </tr>
+    <tr>
+        <td>Score / stats</td>
+        <td class="type-sample" style="font-family:'Nunito';font-size:16px;font-weight:600;color:#00796b">Score: 12</td>
+        <td class="type-meta">Nunito 600 / 16px / var(--lp)</td>
+    </tr>
+    <tr>
+        <td>Prompt</td>
+        <td class="type-sample" style="font-family:'Nunito';font-size:16px;font-weight:600;color:#880e4f">What comes next?</td>
+        <td class="type-meta">Nunito 600 / 16px / var(--lp)</td>
+    </tr>
+    <tr>
+        <td>Subtitle</td>
+        <td class="type-sample" style="font-family:'Nunito';font-size:16px;color:#7e57c2">Find the matching pairs!</td>
+        <td class="type-meta">Nunito 400 / 16px / var(--lp-text)</td>
+    </tr>
+    <tr>
+        <td>Hub subtitle</td>
+        <td class="type-sample" style="font-family:'Nunito';font-size:15px;color:#6EC5FF">Learning Garden</td>
+        <td class="type-meta">Nunito 400 / 15px / --subtitle-color</td>
+    </tr>
+    <tr>
+        <td>Pill tab</td>
+        <td class="type-sample" style="font-family:'Nunito';font-size:13px;font-weight:600;color:#b8860b">Easy</td>
+        <td class="type-meta">Nunito 600 / 13px / var(--lp)<br>12px on mobile</td>
+    </tr>
+    <tr>
+        <td>Card description</td>
+        <td class="type-sample" style="font-family:'Nunito';font-size:13px;color:#777">Trace Chinese characters stroke by stroke.</td>
+        <td class="type-meta">Nunito 400 / 13px / #777</td>
+    </tr>
+    <tr>
+        <td>Badge / tag</td>
+        <td class="type-sample" style="font-family:'Nunito';font-size:13px;font-weight:600;color:#5e35b1">Basic</td>
+        <td class="type-meta">Nunito 600 / 13px / var(--lp)</td>
+    </tr>
+    <tr>
+        <td>Tags (hub)</td>
+        <td class="type-sample" style="font-family:'Nunito';font-size:11px;font-weight:600;color:#d44">Chinese</td>
+        <td class="type-meta">Nunito 600 / 11px / tag color</td>
+    </tr>
+    <tr>
+        <td>Home logo</td>
+        <td class="type-sample" style="font-family:'Paytone One';font-size:14px;color:#b8860b">Little Puddle</td>
+        <td class="type-meta">Paytone One / 14px / var(--lp)</td>
+    </tr>
+    <tr>
+        <td>Feedback emoji</td>
+        <td class="type-sample" style="font-size:26px">Correct!</td>
+        <td class="type-meta">System / 26px / default</td>
+    </tr>
+</table>
+
+<!-- ==================== GAME-SPECIFIC SIZES ==================== -->
+<h3>Game-Specific Large Text</h3>
+<table class="type-table">
+    <tr><th>Element</th><th>Sample</th><th>Spec</th></tr>
+    <tr>
+        <td>Prompt number (Number Find)</td>
+        <td class="type-sample" style="font-size:64px;font-weight:800;color:#4527a0">42</td>
+        <td class="type-meta">System / 64px / 800 / var(--lp-dark)</td>
+    </tr>
+    <tr>
+        <td>Target radical (Radicals)</td>
+        <td class="type-sample" style="font-size:56px;font-weight:800;color:#880e4f">口</td>
+        <td class="type-meta">System / 56px / 800 / var(--lp)</td>
+    </tr>
+    <tr>
+        <td>Character hint (Char Trace)</td>
+        <td class="type-sample" style="font-size:44px;font-weight:700;color:#8b6508">一</td>
+        <td class="type-meta">System / 44px / bold / var(--lp-dark)</td>
+    </tr>
+    <tr>
+        <td>Choice number</td>
+        <td class="type-sample" style="font-size:32px;font-weight:700;color:#5e35b1">7</td>
+        <td class="type-meta">System / 32px / 700 / var(--lp)</td>
+    </tr>
+    <tr>
+        <td>Combo character (Radicals)</td>
+        <td class="type-sample" style="font-size:28px;color:#880e4f">明</td>
+        <td class="type-meta">System / 28px / var(--lp)</td>
+    </tr>
+    <tr>
+        <td>Card emoji (Memory)</td>
+        <td class="type-sample" style="font-size:48px">&#x1f431;</td>
+        <td class="type-meta">Emoji / 48px</td>
+    </tr>
+</table>
+
+<!-- ==================== SPACING ==================== -->
+<h2>Spacing &amp; Layout</h2>
+<table class="var-table">
+    <tr><th>Token</th><th>Value</th><th>Usage</th></tr>
+    <tr><td>Container max-width</td><td>720px</td><td>Game container, keeps content readable</td></tr>
+    <tr><td>Container padding</td><td>24px 20px (16px 14px mobile)</td><td>Inner padding of game area</td></tr>
+    <tr><td>Container gap</td><td>14px</td><td>Vertical spacing between sections</td></tr>
+    <tr><td>Container border-radius</td><td>24px (16px mobile)</td><td>Rounded corners</td></tr>
+    <tr><td>Card border-radius</td><td>16px</td><td>Choice cards, generic cards</td></tr>
+    <tr><td>Button border-radius</td><td>16px (.btn) / 14px (.nav-btn)</td><td>Primary and nav buttons</td></tr>
+    <tr><td>Pill border-radius</td><td>20px</td><td>Pill tabs, badges, home logo</td></tr>
+    <tr><td>Pill tab size</td><td>14px / 8px 16px / min-h 36px (14px / 7px 14px / min-h 34px mobile)</td><td>Touch-friendly minimum 34px height</td></tr>
+    <tr><td>Button padding</td><td>18px 44px (14px 36px mobile)</td><td>Primary start button</td></tr>
+    <tr><td>Nav button padding</td><td>12px 28px (10px 20px mobile)</td><td>Prev/next/clear buttons</td></tr>
+    <tr><td>Grid gap (hub)</td><td>16px</td><td>Game card grid on index page</td></tr>
+    <tr><td>Grid gap (board)</td><td>8-12px</td><td>In-game grids (memory, choices)</td></tr>
+</table>
+
+<!-- ==================== HUB PAGE ==================== -->
+<h2>Hub Page (index.html)</h2>
+<p>The hub uses its own color scheme independent of game themes.</p>
+<div class="swatch-row" style="margin:16px 0">
+    <div class="swatch"><div class="swatch-color" style="background:#1a6fb5"></div><div class="swatch-label">title</div><div class="swatch-hex">#1a6fb5</div></div>
+    <div class="swatch"><div class="swatch-color" style="background:#3a8abf"></div><div class="swatch-label">subtitle</div><div class="swatch-hex">#3a8abf</div></div>
+    <div class="swatch"><div class="swatch-color" style="background:#e8f4fd"></div><div class="swatch-label">bg-top</div><div class="swatch-hex">#e8f4fd</div></div>
+    <div class="swatch"><div class="swatch-color" style="background:#d0ebff"></div><div class="swatch-label">bg-mid</div><div class="swatch-hex">#d0ebff</div></div>
+    <div class="swatch"><div class="swatch-color" style="background:#b8dfff"></div><div class="swatch-label">bg-bot</div><div class="swatch-hex">#b8dfff</div></div>
+    <div class="swatch"><div class="swatch-color" style="background:white"></div><div class="swatch-label">card-bg</div><div class="swatch-hex">white</div></div>
+</div>
+
+<h3>Card Border Colors (match game themes)</h3>
+<div class="swatch-row" style="margin:16px 0">
+    <div class="swatch"><div class="swatch-color" style="background:#ffb300"></div><div class="swatch-label">tracing</div><div class="swatch-hex">#ffb300</div></div>
+    <div class="swatch"><div class="swatch-color" style="background:#b39ddb"></div><div class="swatch-label">numbers</div><div class="swatch-hex">#b39ddb</div></div>
+    <div class="swatch"><div class="swatch-color" style="background:#42a5f5"></div><div class="swatch-label">letters</div><div class="swatch-hex">#42a5f5</div></div>
+    <div class="swatch"><div class="swatch-color" style="background:#f48fb1"></div><div class="swatch-label">radicals</div><div class="swatch-hex">#f48fb1</div></div>
+    <div class="swatch"><div class="swatch-color" style="background:#ffb74d"></div><div class="swatch-label">words</div><div class="swatch-hex">#ffb74d</div></div>
+    <div class="swatch"><div class="swatch-color" style="background:#4db6ac"></div><div class="swatch-label">memory</div><div class="swatch-hex">#4db6ac</div></div>
+    <div class="swatch"><div class="swatch-color" style="background:#b39ddb"></div><div class="swatch-label">patterns</div><div class="swatch-hex">#b39ddb</div></div>
+</div>
+
+<h3>Hub Tags</h3>
+<div class="feedback-row">
+    <div class="feedback-chip" style="background:#ffe5e5;color:#d44;font-size:12px">Chinese — #ffe5e5 / #d44</div>
+    <div class="feedback-chip" style="background:#e0f0ff;color:#1a6fb5;font-size:12px">English — #e0f0ff / #1a6fb5</div>
+</div>
+
+<!-- ==================== SURFACES ==================== -->
+<h2>Surfaces</h2>
+<table class="var-table">
+    <tr><th>Surface</th><th>Color</th><th>Notes</th></tr>
+    <tr><td>Game container bg</td><td><code>#fffef8</code></td><td>Warm white, all games</td></tr>
+    <tr><td>Start screen bg</td><td><code>white</code></td><td>Fallback behind background image</td></tr>
+    <tr><td>Start screen glass</td><td>Glass overlay via <code>::after</code></td><td>Subtle saturation, no blur</td></tr>
+    <tr><td>Body gradient</td><td>Theme-specific 3-stop gradient</td><td>light &rarr; mid &rarr; btn tones</td></tr>
+    <tr><td>Overlay / win screen</td><td><code>rgba(255,255,255,0.97)</code></td><td>Nearly opaque white</td></tr>
+    <tr><td>Canvas bg</td><td><code>#fafafa</code></td><td>Trace canvas background</td></tr>
+</table>
+
+</body>
+</html>

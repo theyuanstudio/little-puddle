@@ -214,9 +214,10 @@
         },
 
         updateButton: function(btnId) {
+            if (typeof PuddleUI !== 'undefined') { PuddleUI.updateAudioButton(btnId); return; }
             const b = document.getElementById(btnId || 'audio-toggle');
             if (b) {
-                b.textContent = audioEnabled ? '🔊' : '🔇';
+                b.innerHTML = '<img src="assets/icons/speaker.png" alt="Audio" style="width:24px;height:24px;vertical-align:middle">';
                 b.classList.toggle('off', !audioEnabled);
             }
         }

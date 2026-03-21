@@ -3,6 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="description" content="Free bilingual learning games for kids — trace Chinese characters, learn English letters, match words, and more. Fun educational games in English and Chinese.">
+    <link rel="canonical" href="https://littlepuddle.kids/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Little Puddle - Learning Garden">
+    <meta property="og:description" content="Free bilingual learning games for kids — trace Chinese characters, learn English letters, match words, and more.">
+    <meta property="og:url" content="https://littlepuddle.kids/">
+    <meta property="og:image" content="https://littlepuddle.kids/assets/thumbnails/char-trace.png">
+    <meta property="og:site_name" content="Little Puddle">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Little Puddle - Learning Garden">
+    <meta name="twitter:description" content="Free bilingual learning games for kids in English and Chinese.">
+    <meta name="twitter:image" content="https://littlepuddle.kids/assets/thumbnails/char-trace.png">
     <title>Little Puddle - Learning Garden</title>
     <link rel="icon" href="favicon.ico">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -14,14 +26,14 @@
 
         :root{
             --bg-top:#e8f4fd;--bg-mid:#d0ebff;--bg-bot:#b8dfff;
-            --title-color:#1a6fb5;--subtitle-color:#6EC5FF;
+            --title-color:#1a6fb5;--subtitle-color:#3a8abf;
             --card-bg:white;--card-shadow:rgba(110,197,255,0.12);--card-hover-shadow:rgba(110,197,255,0.22);
-            --card-title-color:#333;--card-desc-color:#777;
-            --c-tracing:#FFD166;--c-numbers:#C6B7FF;--c-letters:#6EC5FF;
-            --c-radicals:#FF7A7A;--c-words:#FFD166;--c-memory:#8DE0C1;--c-patterns:#C6B7FF;
+            --card-title-color:#333;--card-desc-color:#566370;
+            --c-tracing:#ffb300;--c-numbers:#b39ddb;--c-letters:#42a5f5;
+            --c-radicals:#f48fb1;--c-words:#ffb74d;--c-memory:#ff9800;--c-patterns:#b39ddb;
             --tag-cn-bg:#ffe5e5;--tag-cn-color:#d44;
             --tag-en-bg:#e0f0ff;--tag-en-color:#1a6fb5;
-            --footer-color:#6EC5FF;
+            --footer-color:#3a8abf;
         }
 
         body{
@@ -45,6 +57,13 @@
             display:flex;flex-direction:column;border:3px solid transparent
         }
         .card-thumb{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+        @media(max-width:460px){
+            .game-card{flex-direction:row}
+            .card-thumb{width:100px;aspect-ratio:1;border-radius:0}
+            .card-body{padding:12px 14px;flex:1;min-width:0}
+            .card-title{font-size:17px}
+            .card-desc{font-size:12px}
+        }
         .card-body{padding:16px 20px;display:flex;flex-direction:column;gap:8px}
         .game-card:hover{transform:translateY(-4px);box-shadow:0 8px 28px var(--card-hover-shadow)}
         .game-card:active{transform:scale(.97)}
@@ -66,18 +85,152 @@
         .tag.en{background:var(--tag-en-bg);color:var(--tag-en-color)}
 
         .footer{margin-top:32px;text-align:center;color:var(--footer-color);font-size:13px}
+
+        /* ===== Splash Screen ===== */
+        #splash{
+            position:fixed;inset:0;z-index:9999;
+            background:linear-gradient(180deg,var(--bg-top),var(--bg-mid),var(--bg-bot));
+            display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;
+            transition:opacity .6s ease,visibility .6s ease
+        }
+        #splash.hide{opacity:0;visibility:hidden;pointer-events:none}
+        .splash-char{width:120px;height:120px;animation:splash-bounce 1s ease-in-out infinite alternate}
+        .splash-title{font-family:'Paytone One',sans-serif;font-size:36px;color:var(--title-color);opacity:0;animation:splash-fade-up .6s .3s ease forwards}
+        .splash-sub{font-size:16px;color:var(--subtitle-color);opacity:0;animation:splash-fade-up .6s .6s ease forwards}
+        .splash-dots{display:flex;gap:8px;margin-top:8px}
+        .splash-dot{width:10px;height:10px;border-radius:50%;background:var(--subtitle-color);opacity:.3;animation:splash-pulse .6s ease-in-out infinite alternate}
+        .splash-dot:nth-child(2){animation-delay:.2s}
+        .splash-dot:nth-child(3){animation-delay:.4s}
+        @keyframes splash-bounce{0%{transform:translateY(0) scale(1)}100%{transform:translateY(-12px) scale(1.05)}}
+        @keyframes splash-fade-up{0%{opacity:0;transform:translateY(16px)}100%{opacity:1;transform:translateY(0)}}
+        @keyframes splash-pulse{0%{opacity:.3;transform:scale(.8)}100%{opacity:1;transform:scale(1.1)}}
+
+        /* ===== Page reveal ===== */
+        .page-content{opacity:0;transform:translateY(20px);transition:opacity .5s ease,transform .5s ease}
+        .page-content.show{opacity:1;transform:translateY(0)}
+
+        /* ===== Logo expression transition ===== */
+        .logo{transition:transform .4s cubic-bezier(.34,1.56,.64,1),opacity .3s ease;cursor:pointer}
+        .logo:hover{animation:logo-wiggle .6s ease}
+        .logo.swap{transform:scale(1.15);opacity:.6}
+        @keyframes logo-wiggle{
+            0%{transform:rotate(0) scale(1)}
+            20%{transform:rotate(-12deg) scale(1.1)}
+            40%{transform:rotate(10deg) scale(1.15)}
+            60%{transform:rotate(-6deg) scale(1.1)}
+            80%{transform:rotate(4deg) scale(1.05)}
+            100%{transform:rotate(0) scale(1)}
+        }
     </style>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Little Puddle",
+      "url": "https://littlepuddle.kids",
+      "description": "Free bilingual learning games for kids — trace Chinese characters, learn English letters, match words, and more.",
+      "inLanguage": ["en", "zh"],
+      "audience": {
+        "@type": "EducationalAudience",
+        "educationalRole": "student",
+        "audienceType": "children"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Little Puddle"
+      }
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      "name": "Little Puddle Learning Games",
+      "description": "Free bilingual educational games for kids in English and Chinese",
+      "numberOfItems": 10,
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Character Tracing", "url": "https://littlepuddle.kids/char-trace.html", "description": "Trace Chinese characters stroke by stroke"},
+        {"@type": "ListItem", "position": 2, "name": "Number Find", "url": "https://littlepuddle.kids/number-find.html", "description": "Spot the right number with bilingual support"},
+        {"@type": "ListItem", "position": 3, "name": "Letter Tracing", "url": "https://littlepuddle.kids/letter-trace.html", "description": "Trace A-Z with stroke guides and phonics"},
+        {"@type": "ListItem", "position": 4, "name": "Chinese Radicals", "url": "https://littlepuddle.kids/radicals.html", "description": "Learn the building blocks of Chinese characters"},
+        {"@type": "ListItem", "position": 5, "name": "Word World", "url": "https://littlepuddle.kids/word-world.html", "description": "Match words to pictures in English and Chinese"},
+        {"@type": "ListItem", "position": 6, "name": "Memory Match", "url": "https://littlepuddle.kids/memory-match.html", "description": "Flip cards to find matching bilingual pairs"},
+        {"@type": "ListItem", "position": 7, "name": "Letter Listen", "url": "https://littlepuddle.kids/letter-listen.html", "description": "Hear a letter, find the match"},
+        {"@type": "ListItem", "position": 8, "name": "First Letter", "url": "https://littlepuddle.kids/first-letter.html", "description": "See a picture, tap the letter it starts with"},
+        {"@type": "ListItem", "position": 9, "name": "Count & Tap", "url": "https://littlepuddle.kids/count-tap.html", "description": "Count objects and tap the matching number"},
+        {"@type": "ListItem", "position": 10, "name": "Pattern Puzzle", "url": "https://littlepuddle.kids/pattern-puzzle.html", "description": "Find what comes next in the pattern"}
+      ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is Little Puddle?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Little Puddle is a free collection of bilingual learning games for kids. Children can trace Chinese characters, learn English letters, match vocabulary words, practice counting, and solve pattern puzzles — all in English and Chinese."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What ages is Little Puddle for?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Little Puddle is designed for children ages 3 to 7, covering early literacy and numeracy skills in both English and Chinese."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is Little Puddle free?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, all games on Little Puddle are completely free with no ads, no sign-up, and no in-app purchases."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Little Puddle work on phones and tablets?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, Little Puddle works in any modern web browser on phones, tablets, and computers. No app download is needed."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What languages does Little Puddle support?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Little Puddle supports English and Chinese (Mandarin). Several games are fully bilingual, letting kids switch between languages while playing."
+          }
+        }
+      ]
+    }
+    </script>
 </head>
 <body>
+
+<!-- Splash intro -->
+<div id="splash">
+    <img class="splash-char" src="assets/character/waving.png" alt="Little Puddle mascot waving">
+    <div class="splash-title">Little Puddle</div>
+    <div class="splash-sub">Welcome to the Learning Garden!</div>
+    <div class="splash-dots"><div class="splash-dot"></div><div class="splash-dot"></div><div class="splash-dot"></div></div>
+</div>
+
+<div class="page-content" id="page-content">
 <div class="garden-header">
-    <img class="logo" src="assets/logo-96.png" alt="Little Puddle">
+    <img class="logo" id="logo" src="assets/character/happy.png" alt="Little Puddle">
     <h1>Little Puddle</h1>
     <p>Learning Garden</p>
 </div>
 
 <div class="games-grid">
     <a href="char-trace.html" class="game-card tracing">
-        <img class="card-thumb" src="assets/backgrounds/char-trace.png" alt="">
+        <img class="card-thumb" src="assets/thumbnails/char-trace.png" alt="Character Tracing game - learn Chinese characters">
         <div class="card-body">
             <div class="card-title">Character Tracing</div>
             <div class="card-desc">Trace Chinese characters stroke by stroke. Start with 一 二 三 and grow your skills!</div>
@@ -86,7 +239,7 @@
     </a>
 
     <a href="number-find.html" class="game-card numbers">
-        <img class="card-thumb" src="assets/backgrounds/number-find.png" alt="">
+        <img class="card-thumb" src="assets/thumbnails/number-find.png" alt="Number Find game - bilingual number recognition">
         <div class="card-body">
             <div class="card-title">Number Find</div>
             <div class="card-desc">Spot the right number! Adaptive difficulty from 1-100 with bilingual support.</div>
@@ -95,7 +248,7 @@
     </a>
 
     <a href="letter-trace.html" class="game-card letters">
-        <img class="card-thumb" src="assets/backgrounds/letter-trace.png" alt="">
+        <img class="card-thumb" src="assets/thumbnails/letter-trace.png" alt="Letter Tracing game - trace A to Z">
         <div class="card-body">
             <div class="card-title">Letter Tracing</div>
             <div class="card-desc">Trace A-Z with stroke guides. Learn letter sounds and phonics associations!</div>
@@ -104,7 +257,7 @@
     </a>
 
     <a href="radicals.html" class="game-card radicals">
-        <img class="card-thumb" src="assets/backgrounds/radicals.png" alt="">
+        <img class="card-thumb" src="assets/thumbnails/radicals.png" alt="Chinese Radicals game - learn character building blocks">
         <div class="card-body">
             <div class="card-title">Chinese Radicals</div>
             <div class="card-desc">Learn 15 building blocks of Chinese characters. See how radicals combine!</div>
@@ -113,7 +266,7 @@
     </a>
 
     <a href="word-world.html" class="game-card words">
-        <img class="card-thumb" src="assets/backgrounds/word-world.png" alt="">
+        <img class="card-thumb" src="assets/thumbnails/word-world.png" alt="Word World game - bilingual vocabulary matching">
         <div class="card-body">
             <div class="card-title">Word World</div>
             <div class="card-desc">Match words to pictures across colors, animals, shapes, and food. Bilingual!</div>
@@ -122,7 +275,7 @@
     </a>
 
     <a href="memory-match.html" class="game-card memory">
-        <img class="card-thumb" src="assets/backgrounds/memory-match.png" alt="">
+        <img class="card-thumb" src="assets/thumbnails/memory-match.png" alt="Memory Match game - bilingual card matching">
         <div class="card-body">
             <div class="card-title">Memory Match</div>
             <div class="card-desc">Flip cards to find matching pairs! Match emoji to Chinese words. 2x2 up to 4x4.</div>
@@ -130,8 +283,35 @@
         </div>
     </a>
 
+    <a href="letter-listen.html" class="game-card letters">
+        <img class="card-thumb" src="assets/thumbnails/letter-listen.png" alt="Letter Listen game - audio letter recognition">
+        <div class="card-body">
+            <div class="card-title">Letter Listen</div>
+            <div class="card-desc">Hear a letter spoken aloud, then find the match! Builds letter recognition and phonics.</div>
+            <div class="card-tags"><span class="tag en">English</span></div>
+        </div>
+    </a>
+
+    <a href="first-letter.html" class="game-card letters">
+        <img class="card-thumb" src="assets/thumbnails/first-letter.png" alt="First Letter game - match pictures to starting letters">
+        <div class="card-body">
+            <div class="card-title">First Letter</div>
+            <div class="card-desc">See a picture, tap the letter it starts with! Connects letters to real words.</div>
+            <div class="card-tags"><span class="tag en">English</span></div>
+        </div>
+    </a>
+
+    <a href="count-tap.html" class="game-card numbers">
+        <img class="card-thumb" src="assets/thumbnails/count-tap.png" alt="Count and Tap game - counting and number sense">
+        <div class="card-body">
+            <div class="card-title">Count & Tap</div>
+            <div class="card-desc">Count the objects, tap the matching number! Builds counting and number sense.</div>
+            <div class="card-tags"><span class="tag en">English</span></div>
+        </div>
+    </a>
+
     <a href="pattern-puzzle.html" class="game-card patterns">
-        <img class="card-thumb" src="assets/backgrounds/pattern-puzzle.png" alt="">
+        <img class="card-thumb" src="assets/thumbnails/pattern-puzzle.png" alt="Pattern Puzzle game - logic and sequences">
         <div class="card-body">
             <div class="card-title">Pattern Puzzle</div>
             <div class="card-desc">Find what comes next! Repeating patterns, growing sequences, and more.</div>
@@ -140,5 +320,46 @@
 </div>
 
 <div class="footer">Made with love for little learners 🌸</div>
+</div><!-- /page-content -->
+
+<script>
+(function(){
+    // ── Splash → page reveal (once per session) ──
+    const splash = document.getElementById('splash');
+    const page = document.getElementById('page-content');
+    const seen = sessionStorage.getItem('lp-splash');
+
+    if (seen) {
+        splash.remove();
+        page.classList.add('show');
+    } else {
+        sessionStorage.setItem('lp-splash', '1');
+        setTimeout(()=>{
+            splash.classList.add('hide');
+            page.classList.add('show');
+        }, 2000);
+        splash.addEventListener('transitionend',()=>{
+            if(splash.classList.contains('hide')) splash.remove();
+        });
+    }
+
+    // ── Logo expression rotation (every 60s) ──
+    const expressions = [
+        'happy','waving','excited','giggling','encouraging',
+        'thinking','surprised','hmm'
+    ];
+    const logo = document.getElementById('logo');
+    let exprIndex = 0;
+
+    setInterval(()=>{
+        exprIndex = (exprIndex + 1) % expressions.length;
+        logo.classList.add('swap');
+        setTimeout(()=>{
+            logo.src = 'assets/character/' + expressions[exprIndex] + '.png';
+            logo.classList.remove('swap');
+        }, 300);
+    }, 60000);
+})();
+</script>
 </body>
 </html>
