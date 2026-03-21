@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="description" content="Which one doesn't belong? Find the odd one out! Teaches categorization and logical thinking. Free bilingual game for kids.">
+    <link rel="canonical" href="https://littlepuddle.kids/odd-one-out.html">
+    <link rel="icon" href="favicon.ico">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Odd One Out - Little Puddle">
+    <meta property="og:description" content="Which one doesn't belong? Find the odd one out! Teaches categorization and logical thinking.">
+    <meta property="og:url" content="https://littlepuddle.kids/odd-one-out.html">
+    <meta property="og:image" content="https://littlepuddle.kids/assets/thumbnails/odd-one-out.png">
+    <meta property="og:site_name" content="Little Puddle">
+    <meta name="twitter:card" content="summary_large_image">
+    <title>Little Puddle - Odd One Out</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Paytone+One&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="puddle-ui.css">
+    <style>
+        .difficulty-badge {
+            font-size: 13px;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+
+        .diff-easy { background: var(--lp-light); color: var(--lp); }
+        .diff-medium { background: #fff9c4; color: #f57f17; }
+
+        /* Pill-tabs: right-align in header */
+        .pill-tabs {
+            justify-content: flex-end;
+        }
+
+        /* Prompt */
+        .prompt-area {
+            text-align: center;
+            padding: 16px 0 8px;
+            min-height: 60px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .prompt-label {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--lp-dark);
+            margin-bottom: 4px;
+        }
+
+        .prompt-sublabel {
+            font-size: 14px;
+            color: var(--lp-text);
+        }
+
+        /* 2x2 Grid */
+        .choices-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+            justify-content: center;
+            padding: 8px 0;
+        }
+
+        .choice-card {
+            padding: 20px 8px;
+            min-height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.15s, box-shadow 0.15s, background 0.2s, border-color 0.2s;
+        }
+
+        .choice-card:active:not(.disabled):not(.correct) {
+            transform: scale(0.95);
+        }
+
+        .choice-emoji {
+            font-size: 56px;
+            line-height: 1.1;
+        }
+
+        .choice-card.correct {
+            transform: scale(1.08);
+            border-color: #43a047;
+            background: #e8f5e9;
+            box-shadow: 0 0 0 4px #c8e6c9, 0 4px 16px rgba(67, 160, 71, 0.3);
+        }
+
+        .choice-card.wrong {
+            opacity: 0.35;
+            transform: scale(0.92);
+            pointer-events: none;
+        }
+
+        .choice-card.disabled {
+            pointer-events: none;
+        }
+
+        /* Category reveal banner */
+        .category-banner {
+            text-align: center;
+            padding: 12px 16px;
+            margin-top: 8px;
+            border-radius: 16px;
+            background: var(--lp-light);
+            border: 2px solid var(--lp-mid);
+            animation: bannerPop 0.4s ease;
+        }
+
+        .category-banner .cat-en {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--lp-dark);
+        }
+
+        .category-banner .cat-zh {
+            font-size: 16px;
+            color: var(--lp-text);
+            margin-top: 2px;
+        }
+
+        @keyframes bannerPop {
+            0% { transform: scale(0.8); opacity: 0; }
+            60% { transform: scale(1.05); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        /* Reveal effect — last card standing */
+        .choice-card.reveal {
+            animation: revealPulse 0.8s ease;
+            box-shadow: 0 0 0 4px #fff9c4, 0 0 24px rgba(255, 193, 7, 0.4);
+            border-color: #ffc107;
+            background: #fffde7;
+        }
+
+        @keyframes revealPulse {
+            0% { transform: scale(1); }
+            20% { transform: scale(1.12); }
+            40% { transform: scale(0.95); }
+            60% { transform: scale(1.08); }
+            80% { transform: scale(0.98); }
+            100% { transform: scale(1); }
+        }
+
+        .reveal-message {
+            position: absolute;
+            bottom: 16px;
+            left: 0; right: 0;
+            text-align: center;
+            font-size: 18px;
+            font-weight: 700;
+            color: #f57f17;
+            animation: revealFade 2s ease forwards;
+            z-index: 25;
+            pointer-events: none;
+        }
+
+        @keyframes revealFade {
+            0% { opacity: 0; transform: translateY(10px); }
+            15% { opacity: 1; transform: translateY(0); }
+            80% { opacity: 1; }
+            100% { opacity: 0; }
+        }
+
+        /* Round counter */
+        .round-display {
+            text-align: center;
+            font-size: 14px;
+            color: var(--lp-text);
+            font-weight: 600;
+            margin-top: 4px;
+        }
+
+        /* Complete screen */
+        .complete-screen {
+            display: none;
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, var(--lp-light), var(--lp-mid));
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 50;
+            text-align: center;
+            padding: 24px;
+            border-radius: 24px;
+        }
+
+        .complete-screen.show {
+            display: flex;
+        }
+
+        .complete-emoji {
+            font-size: 72px;
+            margin-bottom: 12px;
+            animation: celebPop 0.5s ease;
+        }
+
+        .complete-title {
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--lp-dark);
+            margin-bottom: 8px;
+            font-family: 'Paytone One', sans-serif;
+        }
+
+        .complete-subtitle {
+            font-size: 18px;
+            color: var(--lp-text);
+            margin-bottom: 4px;
+        }
+
+        .complete-stats {
+            font-size: 15px;
+            color: var(--lp);
+            margin-bottom: 24px;
+        }
+
+        @keyframes celebPop {
+            0% { transform: scale(0); opacity: 0; }
+            50% { transform: scale(1.3); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        /* Sprout */
+        .sprout-area {
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            height: 60px;
+            position: relative;
+        }
+
+        .sprout-emoji {
+            font-size: 40px;
+            transition: all 0.5s ease;
+        }
+
+        /* Start screen background */
+        #start-screen {
+            background: url('assets/thumbnails/odd-one-out.png') center/cover no-repeat,
+                        linear-gradient(180deg, #fff8e1, #ffecb3, #ffe082);
+        }
+    </style>
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"WebApplication","name":"Odd One Out","url":"https://littlepuddle.kids/odd-one-out.html","applicationCategory":"EducationalApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"audience":{"@type":"EducationalAudience","educationalRole":"student"},"inLanguage":"en","description":"Which one doesn't belong? Find the odd one out! Teaches categorization and logical thinking.","isPartOf":{"@type":"WebSite","name":"Little Puddle","url":"https://littlepuddle.kids"}}
+    </script>
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Little Puddle","item":"https://littlepuddle.kids/"},{"@type":"ListItem","position":2,"name":"Odd One Out","item":"https://littlepuddle.kids/odd-one-out.html"}]}
+    </script>
+    <script defer src="https://analytics.littlepuddle.kids/script.js" data-website-id="b0a50373-68b3-4688-bfe0-3c76820a08f6"></script>
+</head>
+<body class="lp-gold">
+    <a class="home-logo" onclick="PuddleUtils.confirmExit()"><img src="assets/logo-96.png" alt="">Little Puddle</a>
+    <div id="game-container" class="game-container">
+        <!-- Start Screen -->
+        <div id="start-screen">
+            <img class="start-character" src="assets/character/waving.png" alt="">
+            <div class="start-card">
+                <h1>Odd One Out</h1>
+                <p class="subtitle">Which one doesn't belong?</p>
+
+                <div class="start-label">Difficulty</div>
+                <div class="start-options">
+                    <button class="start-opt active" id="start-diff-0" onclick="toggleStartDiff(0)">Easy</button>
+                    <button class="start-opt" id="start-diff-1" onclick="toggleStartDiff(1)">Medium</button>
+                </div>
+
+                <button class="btn" onclick="startGame()">Start</button>
+            </div>
+        </div>
+
+        <!-- Header -->
+        <div class="header">
+            <div class="difficulty-badge diff-easy" id="diff-badge">Easy</div>
+            <div class="pill-tabs">
+                <button class="pill-tab active" id="toggle-audio" onclick="toggleAudio()"><img src="assets/icons/speaker.png" alt="Audio" style="width:24px;height:24px;vertical-align:middle"></button>
+            </div>
+        </div>
+        <div class="streak-display" style="display:none">&#x1f525; <span id="streak">0</span> in a row</div>
+
+        <!-- Prompt -->
+        <div class="prompt-area">
+            <div class="prompt-label">Which one doesn't belong?</div>
+            <div class="prompt-sublabel" id="round-label">Round 1 of 10</div>
+        </div>
+
+        <!-- Choices Grid -->
+        <div class="choices-grid" id="choices-grid"></div>
+
+        <!-- Category banner (shown after correct answer) -->
+        <div id="category-banner" style="display:none"></div>
+
+        <!-- Complete Screen -->
+        <div class="complete-screen" id="complete-screen">
+            <div class="complete-emoji">🏆</div>
+            <div class="complete-title">Amazing!</div>
+            <div class="complete-subtitle" id="complete-msg">You found all the odd ones!</div>
+            <div class="complete-stats" id="complete-stats"></div>
+            <button class="btn" onclick="resetGame()">Play Again</button>
+        </div>
+    </div>
+
+    <script src="speech-lookup.js"></script>
+    <script src="audio-engine.js"></script>
+    <script src="puddle-utils.js"></script>
+    <script src="puddle-ui.js"></script>
+    <script src="puddle-character.js"></script>
+    <script>
+    // =========================================================================
+    // Puzzle Bank
+    // =========================================================================
+    const PUZZLES = [
+        { category: 'Fruits', categoryZh: '水果', items: ['🍎','🍌','🍇','🐶'], odd: 3, oddName: 'Dog' },
+        { category: 'Animals', categoryZh: '动物', items: ['🐱','🐶','🐟','🌳'], odd: 3, oddName: 'Tree' },
+        { category: 'Colors', categoryZh: '颜色', items: ['🔴','🟢','🔵','🐵'], odd: 3, oddName: 'Monkey' },
+        { category: 'Food', categoryZh: '食物', items: ['🍕','🍰','🍔','⭐'], odd: 3, oddName: 'Star' },
+        { category: 'Weather', categoryZh: '天气', items: ['☀️','🌧️','❄️','🐸'], odd: 3, oddName: 'Frog' },
+        { category: 'Vehicles', categoryZh: '交通', items: ['🚗','🚌','✈️','🌸'], odd: 3, oddName: 'Flower' },
+        { category: 'Shapes', categoryZh: '形状', items: ['⬛','🔺','⭕','🍎'], odd: 3, oddName: 'Apple' },
+        { category: 'Sea life', categoryZh: '海洋生物', items: ['🐟','🐙','🦀','🐶'], odd: 3, oddName: 'Dog' },
+        { category: 'Insects', categoryZh: '昆虫', items: ['🐛','🦋','🐝','🚗'], odd: 3, oddName: 'Car' },
+        { category: 'Musical', categoryZh: '音乐', items: ['🎸','🥁','🎹','🍕'], odd: 3, oddName: 'Pizza' },
+        { category: 'Sports', categoryZh: '运动', items: ['⚽','🏀','🎾','📚'], odd: 3, oddName: 'Books' },
+        { category: 'Space', categoryZh: '太空', items: ['🌙','⭐','🚀','🐱'], odd: 3, oddName: 'Cat' },
+        { category: 'Flowers', categoryZh: '花', items: ['🌸','🌻','🌹','🐟'], odd: 3, oddName: 'Fish' },
+        { category: 'Birds', categoryZh: '鸟', items: ['🦅','🐦','🦆','🍰'], odd: 3, oddName: 'Cake' },
+        { category: 'Tools', categoryZh: '工具', items: ['🔨','🔧','✂️','🌙'], odd: 3, oddName: 'Moon' },
+        { category: 'Clothing', categoryZh: '衣服', items: ['👕','👗','🧢','🍌'], odd: 3, oddName: 'Banana' },
+        { category: 'Drinks', categoryZh: '饮料', items: ['🧃','🥛','☕','🎸'], odd: 3, oddName: 'Guitar' },
+        { category: 'Trees', categoryZh: '树木', items: ['🌲','🌴','🌳','🔥'], odd: 3, oddName: 'Fire' },
+    ];
+
+    const TOTAL_ROUNDS = 10;
+
+    // =========================================================================
+    // State
+    // =========================================================================
+    (function(){
+        const saved = localStorage.getItem('ls-audio');
+        if (saved === 'off') {
+            document.addEventListener('DOMContentLoaded', () => {
+                const btn = document.getElementById('toggle-audio');
+                if (btn) btn.classList.remove('active');
+            });
+        }
+    })();
+
+    let currentPuzzle = null;
+    let shuffledItems = [];     // items in display order
+    let oddIndex = -1;          // odd item index after shuffle
+    let streak = 0;
+    let totalCorrect = 0;
+    let totalWrong = 0;
+    let firstTryCount = 0;
+    let round = 0;
+    let answered = false;
+    let roundWrong = 0;
+    let startDifficulty = 0;
+    let difficulty = 0;
+    let usedIndices = [];
+
+    const showAudio = () => document.getElementById('toggle-audio').classList.contains('active');
+
+    // Difficulty — Easy uses first 10, Medium uses all 18
+    const DIFF_CONFIG = [
+        { name: 'Easy',   cls: 'diff-easy',   poolSize: 10 },
+        { name: 'Medium', cls: 'diff-medium',  poolSize: PUZZLES.length },
+    ];
+
+    // Audio helpers
+    function playCorrect() { if (showAudio()) SproutAudio.correct(); }
+    function playWrong() { if (showAudio()) SproutAudio.wrong(); }
+    function playMilestone() { if (showAudio()) SproutAudio.levelUp(); }
+    function playPop() { if (showAudio()) SproutAudio.pop(); }
+
+    // =========================================================================
+    // Game Logic
+    // =========================================================================
+    function pickPuzzle() {
+        const cfg = DIFF_CONFIG[difficulty];
+        const poolSize = cfg.poolSize;
+        if (usedIndices.length >= poolSize - 2) {
+            usedIndices = [];
+        }
+        let idx;
+        let attempts = 0;
+        do {
+            idx = PuddleUtils.randInt(0, poolSize - 1);
+            attempts++;
+        } while (usedIndices.includes(idx) && attempts < 100);
+        usedIndices.push(idx);
+        return PUZZLES[idx];
+    }
+
+    function shufflePuzzleItems(puzzle) {
+        // Create index array [0,1,2,3] and shuffle it
+        const indices = PuddleUtils.shuffle([0, 1, 2, 3]);
+        const items = indices.map(i => puzzle.items[i]);
+        // Find where the odd item (originally at puzzle.odd) ended up
+        const newOddIndex = indices.indexOf(puzzle.odd);
+        return { items: items, oddIndex: newOddIndex };
+    }
+
+    function generateRound() {
+        answered = false;
+        roundWrong = 0;
+        round++;
+
+        // Hide category banner
+        const banner = document.getElementById('category-banner');
+        banner.style.display = 'none';
+        banner.innerHTML = '';
+
+        currentPuzzle = pickPuzzle();
+        const shuffled = shufflePuzzleItems(currentPuzzle);
+        shuffledItems = shuffled.items;
+        oddIndex = shuffled.oddIndex;
+
+        renderRound();
+    }
+
+    function onChoose(index) {
+        if (answered) return;
+        const cards = document.querySelectorAll('.choice-card');
+        if (cards[index].classList.contains('disabled')) return;
+        PuddleUtils.markPlayed();
+        SproutAudio.init();
+        playPop();
+
+        if (index === oddIndex) {
+            // Correct — found the odd one!
+            answered = true;
+            cards[index].classList.add('correct');
+            if (roundWrong === 0) firstTryCount++;
+            streak++;
+            totalCorrect++;
+            playCorrect();
+            PuddleCharacter.correct();
+            updateStreak();
+
+            // Milestone particles
+            if (streak > 0 && streak % 5 === 0) {
+                setTimeout(() => {
+                    playMilestone();
+                    spawnParticles();
+                }, 300);
+            }
+
+            // Show category banner
+            setTimeout(() => showCategoryBanner(), 500);
+
+            // Advance or complete
+            if (round >= TOTAL_ROUNDS) {
+                setTimeout(() => showCompleteScreen(), 2200);
+            } else {
+                setTimeout(() => generateRound(), 2200);
+            }
+        } else {
+            // Wrong — this one belongs! Disable it and let kid try again
+            cards[index].classList.add('wrong');
+            cards[index].classList.add('disabled');
+            streak = 0;
+            totalWrong++;
+            roundWrong++;
+            PuddleCharacter.wrong();
+
+            // Escalating wrong sounds
+            try {
+                if (showAudio()) {
+                    if (roundWrong >= 3) SproutAudio.wrongBonk();
+                    else if (roundWrong >= 2) SproutAudio.wrongFunny();
+                    else SproutAudio.wrong();
+                }
+            } catch(e) { /* don't let audio break the game */ }
+
+            updateStreak();
+
+            // Count remaining enabled choices
+            const remaining = document.querySelectorAll('.choice-card:not(.disabled)');
+            if (remaining.length <= 1) {
+                // Only 1 left — reveal with gentle nudge
+                answered = true;
+
+                setTimeout(() => {
+                    remaining.forEach(c => c.classList.add('reveal'));
+                    const msg = document.createElement('div');
+                    msg.className = 'reveal-message';
+                    const encouragements = ['There it is!', 'That\'s the one!', 'Found it!', 'Right here!'];
+                    msg.textContent = '\u{1F446} ' + encouragements[Math.floor(Math.random() * encouragements.length)];
+                    document.getElementById('game-container').appendChild(msg);
+                    setTimeout(() => msg.remove(), 2200);
+                }, 400);
+
+                // Show category banner after reveal
+                setTimeout(() => showCategoryBanner(), 900);
+
+                if (round >= TOTAL_ROUNDS) {
+                    setTimeout(() => showCompleteScreen(), 2800);
+                } else {
+                    setTimeout(() => generateRound(), 2800);
+                }
+            }
+            // Otherwise more choices remain — allow another pick (answered stays false)
+        }
+    }
+
+    function showCategoryBanner() {
+        const banner = document.getElementById('category-banner');
+        banner.style.display = 'block';
+        banner.className = 'category-banner';
+        banner.innerHTML =
+            '<div class="cat-en">They\'re all ' + currentPuzzle.category + '!</div>' +
+            '<div class="cat-zh">' + currentPuzzle.categoryZh + '</div>';
+    }
+
+    function updateStreak() {
+        document.getElementById('streak').textContent = streak;
+    }
+
+    // =========================================================================
+    // Rendering
+    // =========================================================================
+    function renderRound() {
+        // Round label
+        document.getElementById('round-label').textContent = 'Round ' + round + ' of ' + TOTAL_ROUNDS;
+
+        // Grid
+        const grid = document.getElementById('choices-grid');
+        grid.innerHTML = '';
+
+        shuffledItems.forEach((emoji, i) => {
+            const card = document.createElement('div');
+            card.className = 'choice-card';
+            card.onclick = () => onChoose(i);
+            card.innerHTML = '<div class="choice-emoji">' + emoji + '</div>';
+            grid.appendChild(card);
+        });
+    }
+
+    // =========================================================================
+    // Complete Screen
+    // =========================================================================
+    function showCompleteScreen() {
+        const accuracy = totalCorrect + totalWrong > 0
+            ? Math.round((totalCorrect / (totalCorrect + totalWrong)) * 100)
+            : 100;
+        const ftPct = Math.round((firstTryCount / TOTAL_ROUNDS) * 100);
+
+        document.getElementById('complete-stats').textContent =
+            firstTryCount + ' of ' + TOTAL_ROUNDS + ' on first try (' + ftPct + '%)';
+
+        const screen = document.getElementById('complete-screen');
+        screen.classList.add('show');
+
+        playMilestone();
+        spawnParticles();
+    }
+
+    // =========================================================================
+    // Particles
+    // =========================================================================
+    function spawnParticles() {
+        const container = document.getElementById('game-container');
+        const emojis = ['\u{2B50}', '\u{1F31F}', '\u{2728}', '\u{1F389}', '\u{1F3C6}', '\u{1F4AB}'];
+        for (let i = 0; i < 8; i++) {
+            const p = document.createElement('div');
+            p.className = 'particle';
+            p.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+            p.style.left = (30 + Math.random() * 60) + '%';
+            p.style.top = (30 + Math.random() * 40) + '%';
+            p.style.setProperty('--dx', (Math.random() - 0.5) * 200 + 'px');
+            p.style.setProperty('--dy', -(50 + Math.random() * 150) + 'px');
+            container.appendChild(p);
+            setTimeout(() => p.remove(), 1000);
+        }
+    }
+
+    // =========================================================================
+    // Toggles
+    // =========================================================================
+    function toggleAudio() {
+        const btn = document.getElementById('toggle-audio');
+        btn.classList.toggle('active');
+        const on = btn.classList.contains('active');
+        localStorage.setItem('ls-audio', on ? 'on' : 'off');
+        if (on) SproutAudio.init();
+    }
+
+    function toggleStartDiff(level) {
+        startDifficulty = level;
+        for (let i = 0; i < 2; i++) {
+            document.getElementById('start-diff-' + i).classList.toggle('active', i === level);
+        }
+    }
+
+    // =========================================================================
+    // Start / Reset
+    // =========================================================================
+    function startGame() {
+        SproutAudio.init();
+        document.getElementById('start-screen').style.display = 'none';
+        document.getElementById('complete-screen').classList.remove('show');
+
+        streak = 0;
+        totalCorrect = 0;
+        totalWrong = 0;
+        firstTryCount = 0;
+        round = 0;
+        usedIndices = [];
+        difficulty = startDifficulty;
+        updateStreak();
+
+        // Set badge
+        const cfg = DIFF_CONFIG[difficulty];
+        const badge = document.getElementById('diff-badge');
+        badge.textContent = cfg.name;
+        badge.className = 'difficulty-badge ' + cfg.cls;
+
+        generateRound();
+    }
+
+    function resetGame() {
+        document.getElementById('complete-screen').classList.remove('show');
+        streak = 0;
+        totalCorrect = 0;
+        totalWrong = 0;
+        firstTryCount = 0;
+        round = 0;
+        usedIndices = [];
+        updateStreak();
+        generateRound();
+    }
+    </script>
+</body>
+</html>

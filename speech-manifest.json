@@ -1780,6 +1780,21 @@
     "file": "vocab/en/carrot.mp3"
   },
   {
+    "text": "Zap",
+    "lang": "en",
+    "file": "vocab/en/zap.mp3"
+  },
+  {
+    "text": "X-ray",
+    "lang": "en",
+    "file": "vocab/en/x-ray.mp3"
+  },
+  {
+    "text": "Yum",
+    "lang": "en",
+    "file": "vocab/en/yum.mp3"
+  },
+  {
     "text": "Dinosaur",
     "lang": "en",
     "file": "vocab/en/dinosaur.mp3"
@@ -2343,6 +2358,461 @@
     "text": "把",
     "lang": "zh",
     "file": "radicals/把.mp3"
+  },
+  {
+    "text": "青蛙",
+    "lang": "zh",
+    "file": "vocab/zh/frog.mp3"
+  },
+  {
+    "text": "狮子",
+    "lang": "zh",
+    "file": "vocab/zh/lion.mp3"
+  },
+  {
+    "text": "熊",
+    "lang": "zh",
+    "file": "vocab/zh/bear.mp3"
+  },
+  {
+    "text": "Fox",
+    "lang": "en",
+    "file": "vocab/en/fox.mp3"
+  },
+  {
+    "text": "狐狸",
+    "lang": "zh",
+    "file": "vocab/zh/fox.mp3"
+  },
+  {
+    "text": "Hat",
+    "lang": "en",
+    "file": "vocab/en/hat.mp3"
+  },
+  {
+    "text": "Log",
+    "lang": "en",
+    "file": "vocab/en/log.mp3"
+  },
+  {
+    "text": "Car",
+    "lang": "en",
+    "file": "vocab/en/car.mp3"
+  },
+  {
+    "text": "Spoon",
+    "lang": "en",
+    "file": "vocab/en/spoon.mp3"
+  },
+  {
+    "text": "Box",
+    "lang": "en",
+    "file": "vocab/en/box.mp3"
+  },
+  {
+    "text": "Chair",
+    "lang": "en",
+    "file": "vocab/en/chair.mp3"
+  },
+  {
+    "text": "Goat",
+    "lang": "en",
+    "file": "vocab/en/goat.mp3"
+  },
+  {
+    "text": "Ring",
+    "lang": "en",
+    "file": "vocab/en/ring.mp3"
+  },
+  {
+    "text": "Mug",
+    "lang": "en",
+    "file": "vocab/en/mug.mp3"
+  },
+  {
+    "text": "Wig",
+    "lang": "en",
+    "file": "vocab/en/wig.mp3"
+  },
+  {
+    "text": "Pen",
+    "lang": "en",
+    "file": "vocab/en/pen.mp3"
+  },
+  {
+    "text": "Hen",
+    "lang": "en",
+    "file": "vocab/en/hen.mp3"
+  },
+  {
+    "text": "Bug",
+    "lang": "en",
+    "file": "vocab/en/bug.mp3"
+  },
+  {
+    "text": "Boat",
+    "lang": "en",
+    "file": "vocab/en/boat.mp3"
+  },
+  {
+    "text": "Rain",
+    "lang": "en",
+    "file": "vocab/en/rain.mp3"
+  },
+  {
+    "text": "Bee",
+    "lang": "en",
+    "file": "vocab/en/bee.mp3"
+  },
+  {
+    "text": "Bigger",
+    "lang": "en",
+    "file": "vocab/en/bigger.mp3"
+  },
+  {
+    "text": "Smaller",
+    "lang": "en",
+    "file": "vocab/en/smaller.mp3"
+  },
+  {
+    "text": "Sprout",
+    "lang": "en",
+    "file": "vocab/en/sprout.mp3"
+  },
+  {
+    "text": "Bus",
+    "lang": "en",
+    "file": "vocab/en/bus.mp3"
+  },
+  {
+    "text": "Rock",
+    "lang": "en",
+    "file": "vocab/en/rock.mp3"
+  },
+  {
+    "text": "Earth",
+    "lang": "en",
+    "file": "vocab/en/earth.mp3"
+  },
+  {
+    "text": "Tent",
+    "lang": "en",
+    "file": "vocab/en/tent.mp3"
+  },
+  {
+    "text": "Lizard",
+    "lang": "en",
+    "file": "vocab/en/lizard.mp3"
+  },
+  {
+    "text": "Ocean",
+    "lang": "en",
+    "file": "vocab/en/ocean.mp3"
+  },
+  {
+    "text": "Drop",
+    "lang": "en",
+    "file": "vocab/en/drop.mp3"
+  },
+  {
+    "text": "Squirrel",
+    "lang": "en",
+    "file": "vocab/en/squirrel.mp3"
+  },
+  {
+    "text": "Strawberry",
+    "lang": "en",
+    "file": "vocab/en/strawberry.mp3"
+  },
+  {
+    "text": "Eagle",
+    "lang": "en",
+    "file": "vocab/en/eagle.mp3"
+  },
+  {
+    "text": "Crocodile",
+    "lang": "en",
+    "file": "vocab/en/crocodile.mp3"
+  },
+  {
+    "text": "Pine tree",
+    "lang": "en",
+    "file": "vocab/en/pine-tree.mp3"
+  },
+  {
+    "text": "Giraffe",
+    "lang": "en",
+    "file": "vocab/en/giraffe.mp3"
+  },
+  {
+    "text": "Mountain",
+    "lang": "en",
+    "file": "vocab/en/mountain.mp3"
+  },
+  {
+    "text": "蚂蚁",
+    "lang": "zh",
+    "file": "vocab/zh/ant.mp3"
+  },
+  {
+    "text": "芽",
+    "lang": "zh",
+    "file": "vocab/zh/sprout.mp3"
+  },
+  {
+    "text": "公共汽车",
+    "lang": "zh",
+    "file": "vocab/zh/bus.mp3"
+  },
+  {
+    "text": "石头",
+    "lang": "zh",
+    "file": "vocab/zh/rock.mp3"
+  },
+  {
+    "text": "地球",
+    "lang": "zh",
+    "file": "vocab/zh/earth.mp3"
+  },
+  {
+    "text": "帐篷",
+    "lang": "zh",
+    "file": "vocab/zh/tent.mp3"
+  },
+  {
+    "text": "恐龙",
+    "lang": "zh",
+    "file": "vocab/zh/dinosaur.mp3"
+  },
+  {
+    "text": "蜥蜴",
+    "lang": "zh",
+    "file": "vocab/zh/lizard.mp3"
+  },
+  {
+    "text": "海洋",
+    "lang": "zh",
+    "file": "vocab/zh/ocean.mp3"
+  },
+  {
+    "text": "水滴",
+    "lang": "zh",
+    "file": "vocab/zh/drop.mp3"
+  },
+  {
+    "text": "松鼠",
+    "lang": "zh",
+    "file": "vocab/zh/squirrel.mp3"
+  },
+  {
+    "text": "草莓",
+    "lang": "zh",
+    "file": "vocab/zh/strawberry.mp3"
+  },
+  {
+    "text": "鹰",
+    "lang": "zh",
+    "file": "vocab/zh/eagle.mp3"
+  },
+  {
+    "text": "鳄鱼",
+    "lang": "zh",
+    "file": "vocab/zh/crocodile.mp3"
+  },
+  {
+    "text": "松树",
+    "lang": "zh",
+    "file": "vocab/zh/pine-tree.mp3"
+  },
+  {
+    "text": "长颈鹿",
+    "lang": "zh",
+    "file": "vocab/zh/giraffe.mp3"
+  },
+  {
+    "text": "山",
+    "lang": "zh",
+    "file": "vocab/zh/mountain.mp3"
+  },
+  {
+    "text": "Which is bigger?",
+    "lang": "en",
+    "file": "vocab/en/which-is-bigger.mp3"
+  },
+  {
+    "text": "Which is smaller?",
+    "lang": "en",
+    "file": "vocab/en/which-is-smaller.mp3"
+  },
+  {
+    "text": "哪个更大？",
+    "lang": "zh",
+    "file": "vocab/zh/which-is-bigger.mp3"
+  },
+  {
+    "text": "哪个更小？",
+    "lang": "zh",
+    "file": "vocab/zh/which-is-smaller.mp3"
+  },
+  {
+    "text": "Head",
+    "lang": "en",
+    "file": "vocab/en/head.mp3"
+  },
+  {
+    "text": "头",
+    "lang": "zh",
+    "file": "vocab/zh/head.mp3"
+  },
+  {
+    "text": "Eyes",
+    "lang": "en",
+    "file": "vocab/en/eyes.mp3"
+  },
+  {
+    "text": "眼睛",
+    "lang": "zh",
+    "file": "vocab/zh/eyes.mp3"
+  },
+  {
+    "text": "Nose",
+    "lang": "en",
+    "file": "vocab/en/nose.mp3"
+  },
+  {
+    "text": "鼻子",
+    "lang": "zh",
+    "file": "vocab/zh/nose.mp3"
+  },
+  {
+    "text": "Mouth",
+    "lang": "en",
+    "file": "vocab/en/mouth.mp3"
+  },
+  {
+    "text": "嘴巴",
+    "lang": "zh",
+    "file": "vocab/zh/mouth.mp3"
+  },
+  {
+    "text": "Ear",
+    "lang": "en",
+    "file": "vocab/en/ear.mp3"
+  },
+  {
+    "text": "耳朵",
+    "lang": "zh",
+    "file": "vocab/zh/ear.mp3"
+  },
+  {
+    "text": "Hand",
+    "lang": "en",
+    "file": "vocab/en/hand.mp3"
+  },
+  {
+    "text": "手",
+    "lang": "zh",
+    "file": "vocab/zh/hand.mp3"
+  },
+  {
+    "text": "Foot",
+    "lang": "en",
+    "file": "vocab/en/foot.mp3"
+  },
+  {
+    "text": "脚",
+    "lang": "zh",
+    "file": "vocab/zh/foot.mp3"
+  },
+  {
+    "text": "Arm",
+    "lang": "en",
+    "file": "vocab/en/arm.mp3"
+  },
+  {
+    "text": "手臂",
+    "lang": "zh",
+    "file": "vocab/zh/arm.mp3"
+  },
+  {
+    "text": "Leg",
+    "lang": "en",
+    "file": "vocab/en/leg.mp3"
+  },
+  {
+    "text": "腿",
+    "lang": "zh",
+    "file": "vocab/zh/leg.mp3"
+  },
+  {
+    "text": "Chest",
+    "lang": "en",
+    "file": "vocab/en/chest.mp3"
+  },
+  {
+    "text": "胸",
+    "lang": "zh",
+    "file": "vocab/zh/chest.mp3"
+  },
+  {
+    "text": "Tooth",
+    "lang": "en",
+    "file": "vocab/en/tooth.mp3"
+  },
+  {
+    "text": "牙齿",
+    "lang": "zh",
+    "file": "vocab/zh/tooth.mp3"
+  },
+  {
+    "text": "Tongue",
+    "lang": "en",
+    "file": "vocab/en/tongue.mp3"
+  },
+  {
+    "text": "舌头",
+    "lang": "zh",
+    "file": "vocab/zh/tongue.mp3"
+  },
+  {
+    "text": "Gray",
+    "lang": "en",
+    "file": "vocab/en/gray.mp3"
+  },
+  {
+    "text": "灰色",
+    "lang": "zh",
+    "file": "vocab/zh/gray.mp3"
+  },
+  {
+    "text": "Light Blue",
+    "lang": "en",
+    "file": "vocab/en/light-blue.mp3"
+  },
+  {
+    "text": "浅蓝色",
+    "lang": "zh",
+    "file": "vocab/zh/light-blue.mp3"
+  },
+  {
+    "text": "Oval",
+    "lang": "en",
+    "file": "vocab/en/oval.mp3"
+  },
+  {
+    "text": "椭圆形",
+    "lang": "zh",
+    "file": "vocab/zh/oval.mp3"
+  },
+  {
+    "text": "Rectangle",
+    "lang": "en",
+    "file": "vocab/en/rectangle.mp3"
+  },
+  {
+    "text": "长方形",
+    "lang": "zh",
+    "file": "vocab/zh/rectangle.mp3"
   },
   {
     "text": "一",

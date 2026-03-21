@@ -98,7 +98,7 @@ for en, zh in NATURE:
 
 # First Letter words
 FIRST_LETTER_WORDS = [
-    'airplane', 'ant', 'bear', 'banana', 'bird', 'cat', 'cake', 'carrot',
+    'airplane', 'ant', 'bear', 'banana', 'bird', 'cat', 'cake', 'carrot', 'zap', 'x-ray', 'yum',
     'dog', 'dinosaur', 'door', 'egg', 'elephant', 'eye', 'frog', 'fish',
     'flag', 'grape', 'gorilla', 'gift', 'house', 'horse', 'heart',
     'ice cream', 'island', 'juice', 'jellyfish', 'kite', 'king', 'koala',
@@ -137,6 +137,79 @@ COMBOS = ['品', '明', '林', '森', '淼', '江', '炎', '灾', '圭', '地',
           '从', '休', '天', '因', '尖', '岩', '好', '妈', '思', '性', '打', '把']
 for char in COMBOS:
     add(char, "zh", f"radicals/{char}.mp3")
+
+# Sound Safari — new animals not already in vocab
+SAFARI_NEW = [
+    ('frog', '青蛙'), ('lion', '狮子'), ('bear', '熊'), ('fox', '狐狸'),
+]
+for en, zh in SAFARI_NEW:
+    add(en.capitalize(), "en", f"vocab/en/{en}.mp3")
+    add(zh, "zh", f"vocab/zh/{en}.mp3")
+
+# Rhyme Time — rhyme words
+RHYME_WORDS = [
+    'hat', 'log', 'car', 'spoon', 'snake', 'box', 'train', 'chair',
+    'goat', 'ring', 'mug', 'wig', 'pen', 'hen', 'bug', 'pig',
+    'boat', 'king', 'frog', 'rain', 'bear', 'fox', 'cake', 'bee',
+    'star', 'moon', 'cat', 'dog',
+]
+for word in RHYME_WORDS:
+    add(word.capitalize(), "en", f"vocab/en/{word}.mp3")
+
+# Big & Small — comparison words and new objects
+BIG_SMALL_WORDS_EN = [
+    ('bigger', None), ('smaller', None),
+    ('sprout', None), ('bus', None), ('rock', None), ('earth', None),
+    ('tent', None), ('dinosaur', None), ('lizard', None), ('ocean', None),
+    ('drop', None), ('squirrel', None), ('strawberry', None), ('eagle', None),
+    ('crocodile', None), ('pine tree', None), ('giraffe', None), ('ant', None),
+    ('mountain', None),
+]
+for word, _ in BIG_SMALL_WORDS_EN:
+    slug = word.replace(' ', '-')
+    add(word.capitalize(), "en", f"vocab/en/{slug}.mp3")
+
+# Big & Small — Chinese words
+BIG_SMALL_WORDS_ZH = [
+    ('ant', '蚂蚁'), ('sprout', '芽'), ('bus', '公共汽车'), ('rock', '石头'),
+    ('earth', '地球'), ('tent', '帐篷'), ('dinosaur', '恐龙'), ('lizard', '蜥蜴'),
+    ('ocean', '海洋'), ('drop', '水滴'), ('squirrel', '松鼠'), ('strawberry', '草莓'),
+    ('eagle', '鹰'), ('crocodile', '鳄鱼'), ('pine tree', '松树'), ('giraffe', '长颈鹿'),
+    ('mountain', '山'),
+]
+for en, zh in BIG_SMALL_WORDS_ZH:
+    slug = en.replace(' ', '-')
+    add(zh, "zh", f"vocab/zh/{slug}.mp3")
+
+# Big & Small — prompts
+add("Which is bigger?", "en", "vocab/en/which-is-bigger.mp3")
+add("Which is smaller?", "en", "vocab/en/which-is-smaller.mp3")
+add("哪个更大？", "zh", "vocab/zh/which-is-bigger.mp3")
+add("哪个更小？", "zh", "vocab/zh/which-is-smaller.mp3")
+
+# Odd One Out — no new words needed (uses emoji only)
+
+# Body Parts
+BODY_PARTS = [
+    ('head', '头'), ('eyes', '眼睛'), ('nose', '鼻子'), ('mouth', '嘴巴'),
+    ('ear', '耳朵'), ('hand', '手'), ('foot', '脚'), ('arm', '手臂'),
+    ('leg', '腿'), ('chest', '胸'), ('tooth', '牙齿'), ('tongue', '舌头'),
+]
+for en, zh in BODY_PARTS:
+    add(en.capitalize(), "en", f"vocab/en/{en}.mp3")
+    add(zh, "zh", f"vocab/zh/{en}.mp3")
+
+# Color Mix — gray and light blue
+add("Gray", "en", "vocab/en/gray.mp3")
+add("灰色", "zh", "vocab/zh/gray.mp3")
+add("Light Blue", "en", "vocab/en/light-blue.mp3")
+add("浅蓝色", "zh", "vocab/zh/light-blue.mp3")
+
+# Shape Sort — oval, rectangle
+add("Oval", "en", "vocab/en/oval.mp3")
+add("椭圆形", "zh", "vocab/zh/oval.mp3")
+add("Rectangle", "en", "vocab/en/rectangle.mp3")
+add("长方形", "zh", "vocab/zh/rectangle.mp3")
 
 # Character Tracing
 TRACE_CHARS = '一二三四五六七八九十大小上下左右中人口日月火水木金土山川田'

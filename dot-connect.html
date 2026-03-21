@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="description" content="Connect numbered dots to reveal hidden pictures! Learn number order 1-10. Free educational game for kids.">
+    <link rel="canonical" href="https://littlepuddle.kids/dot-connect.html">
+    <link rel="icon" href="favicon.ico">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Dot Connect - Little Puddle">
+    <meta property="og:description" content="Connect numbered dots to reveal hidden pictures! Learn number order 1-10.">
+    <meta property="og:url" content="https://littlepuddle.kids/dot-connect.html">
+    <meta property="og:image" content="https://littlepuddle.kids/assets/thumbnails/dot-connect.png">
+    <meta property="og:site_name" content="Little Puddle">
+    <meta name="twitter:card" content="summary_large_image">
+    <title>Little Puddle - Dot Connect</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Paytone+One&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="puddle-ui.css">
+    <style>
+        .difficulty-badge {
+            font-size: 13px;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+
+        .diff-easy { background: var(--lp-light); color: var(--lp); }
+        .diff-medium { background: #fff9c4; color: #f57f17; }
+        .diff-hard { background: #ffccbc; color: #d84315; }
+
+        .pill-tabs {
+            justify-content: flex-end;
+        }
+
+        /* Canvas area */
+        .canvas-area {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            max-height: 420px;
+            margin: 0 auto;
+            border-radius: 16px;
+            background: #fafff8;
+            border: 3px solid var(--lp-mid);
+            overflow: hidden;
+            touch-action: none;
+        }
+
+        .canvas-area canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Dot overlays */
+        .dot {
+            position: absolute;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--lp-light);
+            border: 3px solid var(--lp-mid);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Paytone One', sans-serif;
+            font-size: 18px;
+            color: var(--lp);
+            cursor: pointer;
+            transform: translate(-50%, -50%);
+            transition: all 0.2s ease;
+            z-index: 5;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        .dot.active {
+            animation: dotPulse 1.2s ease-in-out infinite;
+            border-color: var(--lp-btn2);
+            box-shadow: 0 0 0 6px rgba(46, 125, 50, 0.2);
+        }
+
+        .dot.connected {
+            background: var(--lp-btn2);
+            border-color: var(--lp-dark);
+            color: white;
+            transform: translate(-50%, -50%) scale(0.85);
+            cursor: default;
+        }
+
+        .dot.future {
+            opacity: 0.5;
+        }
+
+        @keyframes dotPulse {
+            0%, 100% { box-shadow: 0 0 0 4px rgba(46, 125, 50, 0.15); transform: translate(-50%, -50%) scale(1); }
+            50% { box-shadow: 0 0 0 10px rgba(46, 125, 50, 0.25); transform: translate(-50%, -50%) scale(1.1); }
+        }
+
+        @keyframes dotShake {
+            0%, 100% { transform: translate(-50%, -50%) rotate(0); }
+            20% { transform: translate(-50%, -50%) rotate(-8deg) translateX(-3px); }
+            40% { transform: translate(-50%, -50%) rotate(8deg) translateX(3px); }
+            60% { transform: translate(-50%, -50%) rotate(-5deg) translateX(-2px); }
+            80% { transform: translate(-50%, -50%) rotate(5deg) translateX(2px); }
+        }
+
+        .dot.shake {
+            animation: dotShake 0.4s ease;
+            border-color: #ef5350;
+            background: #ffcdd2;
+        }
+
+        /* Progress display */
+        .progress-info {
+            text-align: center;
+            font-size: 16px;
+            color: var(--lp-text);
+            font-weight: 600;
+        }
+
+        .progress-dots {
+            display: flex;
+            justify-content: center;
+            gap: 6px;
+            margin-top: 4px;
+        }
+
+        .progress-pip {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--lp-mid);
+            transition: all 0.3s;
+        }
+
+        .progress-pip.done {
+            background: var(--lp-btn2);
+            transform: scale(1.1);
+        }
+
+        .progress-pip.current {
+            background: var(--lp-btn);
+            animation: pipPulse 1s ease-in-out infinite;
+        }
+
+        @keyframes pipPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.3); }
+        }
+
+        /* Shape reveal */
+        .shape-reveal {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.92);
+            z-index: 20;
+            border-radius: 16px;
+            animation: revealFadeIn 0.5s ease;
+        }
+
+        @keyframes revealFadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .shape-emoji {
+            font-size: 80px;
+            animation: celebBounce 0.6s ease;
+        }
+
+        @keyframes celebBounce {
+            0% { transform: scale(0); opacity: 0; }
+            50% { transform: scale(1.3); }
+            70% { transform: scale(0.9); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .shape-name {
+            font-family: 'Paytone One', sans-serif;
+            font-size: 28px;
+            color: var(--lp);
+            margin-top: 8px;
+        }
+
+        .shape-message {
+            font-size: 16px;
+            color: var(--lp-text);
+            font-weight: 600;
+        }
+
+        /* Puzzle counter */
+        .puzzle-counter {
+            font-size: 14px;
+            color: var(--lp-text);
+            font-weight: 600;
+        }
+
+        /* Complete screen */
+        .complete-screen {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(255, 255, 255, 0.97);
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            z-index: 30;
+            overflow: auto;
+            padding: 20px;
+            border-radius: inherit;
+        }
+
+        .complete-emoji {
+            font-size: 64px;
+            animation: celebBounce 0.8s ease;
+        }
+
+        .complete-title {
+            font-family: 'Paytone One', sans-serif;
+            font-size: 26px;
+            color: var(--lp);
+        }
+
+        .complete-message {
+            font-size: 16px;
+            color: var(--lp-text);
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .shapes-collected {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+            font-size: 36px;
+            margin: 8px 0;
+        }
+
+        /* Start screen background */
+        #start-screen {
+            background: url('assets/thumbnails/dot-connect.png') center/cover no-repeat,
+                        linear-gradient(180deg, #e8f5e9, #c8e6c9, #a5d6a7);
+        }
+
+        @media (max-width: 480px) {
+            .canvas-area {
+                max-height: 340px;
+            }
+
+            .dot {
+                width: 38px;
+                height: 38px;
+                font-size: 15px;
+            }
+        }
+    </style>
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"WebApplication","name":"Dot Connect","url":"https://littlepuddle.kids/dot-connect.html","applicationCategory":"EducationalApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"audience":{"@type":"EducationalAudience","educationalRole":"student"},"inLanguage":"en","description":"Connect numbered dots to reveal hidden pictures! Learn number order 1-10.","isPartOf":{"@type":"WebSite","name":"Little Puddle","url":"https://littlepuddle.kids"}}
+    </script>
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Little Puddle","item":"https://littlepuddle.kids/"},{"@type":"ListItem","position":2,"name":"Dot Connect","item":"https://littlepuddle.kids/dot-connect.html"}]}
+    </script>
+    <script defer src="https://analytics.littlepuddle.kids/script.js" data-website-id="b0a50373-68b3-4688-bfe0-3c76820a08f6"></script>
+</head>
+<body class="lp-green">
+    <a class="home-logo" onclick="PuddleUtils.confirmExit()"><img src="assets/logo-96.png" alt="">Little Puddle</a>
+    <div id="game-container" class="game-container">
+        <!-- Start Screen -->
+        <div id="start-screen">
+            <img class="start-character" src="assets/character/waving.png" alt="">
+            <div class="start-card">
+                <h1>Dot Connect</h1>
+                <p class="subtitle">Connect the dots to reveal a picture!</p>
+
+                <div class="start-label">Difficulty</div>
+                <div class="start-options">
+                    <button class="start-opt active" id="start-diff-0" onclick="toggleStartDiff(0)">Easy</button>
+                    <button class="start-opt" id="start-diff-1" onclick="toggleStartDiff(1)">Medium</button>
+                    <button class="start-opt" id="start-diff-2" onclick="toggleStartDiff(2)">Hard</button>
+                </div>
+
+                <button class="btn" onclick="startGame()">Start</button>
+            </div>
+        </div>
+
+        <!-- Header -->
+        <div class="header">
+            <div class="difficulty-badge diff-easy" id="diff-badge">Easy</div>
+            <div class="puzzle-counter" id="puzzle-counter">Puzzle 1 / 6</div>
+            <div class="pill-tabs">
+                <button class="pill-tab active" id="toggle-audio" onclick="toggleAudio()"><img src="assets/icons/speaker.png" alt="Audio" style="width:24px;height:24px;vertical-align:middle"></button>
+            </div>
+        </div>
+
+        <!-- Progress -->
+        <div class="progress-info">
+            <span id="progress-label">Tap dot 1 to start!</span>
+            <div class="progress-dots" id="progress-dots"></div>
+        </div>
+
+        <!-- Canvas Area -->
+        <div class="canvas-area" id="canvas-area">
+            <canvas id="line-canvas"></canvas>
+        </div>
+
+        <!-- Complete Screen -->
+        <div class="complete-screen" id="complete-screen">
+            <div class="complete-emoji">&#x1F389;</div>
+            <div class="complete-title">All Done!</div>
+            <div class="complete-message">You connected all the shapes!</div>
+            <div class="shapes-collected" id="shapes-collected"></div>
+            <button class="btn" onclick="restartGame()">Play Again</button>
+        </div>
+    </div>
+
+    <script src="speech-lookup.js"></script>
+    <script src="audio-engine.js"></script>
+    <script src="puddle-utils.js"></script>
+    <script src="puddle-ui.js"></script>
+    <script src="puddle-character.js"></script>
+    <script>
+    // =========================================================================
+    // Puzzle Data — coordinates are percentages of the canvas area
+    // =========================================================================
+    const PUZZLES = [
+        {
+            name: 'Star', emoji: '\u2B50', dots: [
+                {x:50,y:15}, {x:62,y:40}, {x:90,y:40}, {x:68,y:55},
+                {x:78,y:85}, {x:50,y:65}, {x:22,y:85}, {x:32,y:55},
+                {x:10,y:40}, {x:38,y:40}
+            ]
+        },
+        {
+            name: 'House', emoji: '\uD83C\uDFE0', dots: [
+                {x:30,y:80}, {x:30,y:45}, {x:50,y:20}, {x:70,y:45},
+                {x:70,y:80}, {x:55,y:80}, {x:55,y:60}, {x:45,y:60},
+                {x:45,y:80}
+            ]
+        },
+        {
+            name: 'Fish', emoji: '\uD83D\uDC1F', dots: [
+                {x:75,y:50}, {x:65,y:30}, {x:45,y:25}, {x:25,y:35},
+                {x:15,y:50}, {x:25,y:65}, {x:45,y:75}, {x:65,y:70}
+            ]
+        },
+        {
+            name: 'Heart', emoji: '\u2764\uFE0F', dots: [
+                {x:50,y:85}, {x:20,y:55}, {x:15,y:35}, {x:25,y:20},
+                {x:40,y:20}, {x:50,y:35}, {x:60,y:20}, {x:75,y:20},
+                {x:85,y:35}, {x:80,y:55}
+            ]
+        },
+        {
+            name: 'Boat', emoji: '\u26F5', dots: [
+                {x:20,y:65}, {x:35,y:75}, {x:65,y:75}, {x:80,y:65},
+                {x:50,y:65}, {x:50,y:25}, {x:75,y:50}
+            ]
+        },
+        {
+            name: 'Tree', emoji: '\uD83C\uDF32', dots: [
+                {x:50,y:85}, {x:50,y:60}, {x:25,y:60}, {x:50,y:40},
+                {x:30,y:40}, {x:50,y:15}, {x:70,y:40}, {x:50,y:40},
+                {x:75,y:60}, {x:50,y:60}
+            ]
+        },
+    ];
+
+    // =========================================================================
+    // Difficulty Config
+    // =========================================================================
+    const DIFF_CONFIG = [
+        { name: 'Easy',   cls: 'diff-easy',   maxDots: 5  },
+        { name: 'Medium', cls: 'diff-medium',  maxDots: 8  },
+        { name: 'Hard',   cls: 'diff-hard',    maxDots: 10 },
+    ];
+
+    // =========================================================================
+    // State
+    // =========================================================================
+    (function(){
+        var saved = localStorage.getItem('ls-audio');
+        if (saved === 'off') {
+            document.addEventListener('DOMContentLoaded', function() {
+                var btn = document.getElementById('toggle-audio');
+                if (btn) btn.classList.remove('active');
+            });
+        }
+    })();
+
+    var difficulty = 0;
+    var startDifficulty = 0;
+    var puzzleOrder = [];
+    var puzzleIndex = 0;
+    var currentPuzzle = null;
+    var currentDots = [];
+    var nextDotIndex = 0;
+    var connectedDots = [];
+    var canvas = null;
+    var ctx = null;
+    var canvasArea = null;
+    var isRevealing = false;
+    var completedShapes = [];
+
+    var showAudio = function() {
+        return document.getElementById('toggle-audio').classList.contains('active');
+    };
+
+    // Audio helpers
+    function playCorrect() { if (showAudio()) SproutAudio.correct(); }
+    function playWrong() { if (showAudio()) SproutAudio.wrong(); }
+    function playMilestone() { if (showAudio()) SproutAudio.levelUp(); }
+    function playPop() { if (showAudio()) SproutAudio.pop(); }
+
+    // =========================================================================
+    // Canvas Setup
+    // =========================================================================
+    function initCanvas() {
+        canvasArea = document.getElementById('canvas-area');
+        canvas = document.getElementById('line-canvas');
+        resizeCanvas();
+    }
+
+    function resizeCanvas() {
+        var rect = canvasArea.getBoundingClientRect();
+        canvas.width = rect.width * (window.devicePixelRatio || 1);
+        canvas.height = rect.height * (window.devicePixelRatio || 1);
+        canvas.style.width = rect.width + 'px';
+        canvas.style.height = rect.height + 'px';
+        ctx = canvas.getContext('2d');
+        ctx.scale(window.devicePixelRatio || 1, window.devicePixelRatio || 1);
+        redrawLines();
+    }
+
+    function getCanvasSize() {
+        var rect = canvasArea.getBoundingClientRect();
+        return { w: rect.width, h: rect.height };
+    }
+
+    // =========================================================================
+    // Drawing
+    // =========================================================================
+    function redrawLines() {
+        if (!ctx) return;
+        var size = getCanvasSize();
+        ctx.clearRect(0, 0, size.w, size.h);
+
+        if (connectedDots.length < 2) return;
+
+        ctx.beginPath();
+        ctx.strokeStyle = '#43a047';
+        ctx.lineWidth = 4;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+
+        var first = connectedDots[0];
+        ctx.moveTo(first.x / 100 * size.w, first.y / 100 * size.h);
+
+        for (var i = 1; i < connectedDots.length; i++) {
+            var dot = connectedDots[i];
+            ctx.lineTo(dot.x / 100 * size.w, dot.y / 100 * size.h);
+        }
+
+        ctx.stroke();
+    }
+
+    function animateLine(fromDot, toDot, callback) {
+        var size = getCanvasSize();
+        var x1 = fromDot.x / 100 * size.w;
+        var y1 = fromDot.y / 100 * size.h;
+        var x2 = toDot.x / 100 * size.w;
+        var y2 = toDot.y / 100 * size.h;
+
+        var duration = 300;
+        var startTime = null;
+
+        function step(timestamp) {
+            if (!startTime) startTime = timestamp;
+            var progress = Math.min((timestamp - startTime) / duration, 1);
+            var eased = 1 - Math.pow(1 - progress, 3);
+
+            var cx = x1 + (x2 - x1) * eased;
+            var cy = y1 + (y2 - y1) * eased;
+
+            redrawLines();
+
+            // Draw the animating segment on top
+            ctx.beginPath();
+            ctx.strokeStyle = '#66bb6a';
+            ctx.lineWidth = 5;
+            ctx.lineCap = 'round';
+            var prevDot = connectedDots[connectedDots.length - 1];
+            ctx.moveTo(prevDot.x / 100 * size.w, prevDot.y / 100 * size.h);
+            ctx.lineTo(cx, cy);
+            ctx.stroke();
+
+            if (progress < 1) {
+                requestAnimationFrame(step);
+            } else {
+                connectedDots.push(toDot);
+                redrawLines();
+                if (callback) callback();
+            }
+        }
+
+        requestAnimationFrame(step);
+    }
+
+    // =========================================================================
+    // Dot Rendering
+    // =========================================================================
+    function clearDots() {
+        var existing = canvasArea.querySelectorAll('.dot, .shape-reveal');
+        existing.forEach(function(el) { el.remove(); });
+    }
+
+    function renderDots() {
+        clearDots();
+        connectedDots = [];
+        redrawLines();
+
+        var cfg = DIFF_CONFIG[difficulty];
+        currentDots = currentPuzzle.dots.slice(0, cfg.maxDots);
+        nextDotIndex = 0;
+
+        currentDots.forEach(function(dot, i) {
+            var el = document.createElement('div');
+            el.className = 'dot';
+            el.dataset.index = i;
+            el.textContent = String(i + 1);
+            el.style.left = dot.x + '%';
+            el.style.top = dot.y + '%';
+
+            if (i === 0) {
+                el.classList.add('active');
+            } else {
+                el.classList.add('future');
+            }
+
+            el.addEventListener('pointerdown', function(e) {
+                e.preventDefault();
+                onDotTap(i);
+            });
+
+            canvasArea.appendChild(el);
+        });
+
+        renderProgressDots();
+        updateProgressLabel();
+        updatePuzzleCounter();
+    }
+
+    function getDotElement(index) {
+        return canvasArea.querySelector('.dot[data-index="' + index + '"]');
+    }
+
+    // =========================================================================
+    // Game Logic
+    // =========================================================================
+    function onDotTap(index) {
+        if (isRevealing) return;
+
+        SproutAudio.init();
+        PuddleUtils.markPlayed();
+
+        if (index === nextDotIndex) {
+            // Correct dot
+            var dotEl = getDotElement(index);
+            dotEl.classList.remove('active', 'future');
+            dotEl.classList.add('connected');
+
+            playPop();
+
+            // Speak the number
+            if (showAudio()) {
+                SproutAudio.speak(String(index + 1), 'en');
+            }
+
+            var dotData = currentDots[index];
+
+            if (nextDotIndex === 0) {
+                connectedDots.push(dotData);
+                nextDotIndex++;
+                activateNextDot();
+                updateProgressLabel();
+                updateProgressPips();
+            } else {
+                var prevDot = currentDots[nextDotIndex - 1];
+                nextDotIndex++;
+
+                animateLine(prevDot, dotData, function() {
+                    activateNextDot();
+                    updateProgressLabel();
+                    updateProgressPips();
+
+                    // Check if puzzle complete
+                    if (nextDotIndex >= currentDots.length) {
+                        onPuzzleComplete();
+                    }
+                });
+            }
+        } else {
+            // Wrong dot
+            var wrongEl = getDotElement(index);
+            if (wrongEl.classList.contains('connected')) return;
+
+            wrongEl.classList.add('shake');
+            playWrong();
+            PuddleCharacter.wrong();
+
+            setTimeout(function() {
+                wrongEl.classList.remove('shake');
+            }, 400);
+        }
+    }
+
+    function activateNextDot() {
+        if (nextDotIndex >= currentDots.length) return;
+
+        // Remove active from all, set next one
+        var allDots = canvasArea.querySelectorAll('.dot');
+        allDots.forEach(function(d) { d.classList.remove('active'); });
+
+        var nextEl = getDotElement(nextDotIndex);
+        if (nextEl) {
+            nextEl.classList.remove('future');
+            nextEl.classList.add('active');
+        }
+
+        // Mark dots after next as future
+        for (var i = nextDotIndex + 1; i < currentDots.length; i++) {
+            var futureEl = getDotElement(i);
+            if (futureEl && !futureEl.classList.contains('connected')) {
+                futureEl.classList.add('future');
+            }
+        }
+    }
+
+    // =========================================================================
+    // Puzzle Complete
+    // =========================================================================
+    function onPuzzleComplete() {
+        isRevealing = true;
+
+        playCorrect();
+        PuddleCharacter.correct();
+
+        // Draw closing line back to first dot to complete the shape
+        var size = getCanvasSize();
+        var lastDot = currentDots[currentDots.length - 1];
+        var firstDot = currentDots[0];
+
+        setTimeout(function() {
+            // Add closing line
+            connectedDots.push(firstDot);
+            redrawLines();
+
+            // Thicken and change color of completed shape
+            ctx.beginPath();
+            ctx.strokeStyle = '#2e7d32';
+            ctx.lineWidth = 5;
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+            ctx.moveTo(connectedDots[0].x / 100 * size.w, connectedDots[0].y / 100 * size.h);
+            for (var i = 1; i < connectedDots.length; i++) {
+                ctx.lineTo(connectedDots[i].x / 100 * size.w, connectedDots[i].y / 100 * size.h);
+            }
+            ctx.stroke();
+
+            // Fill the shape with a semi-transparent color
+            ctx.fillStyle = 'rgba(102, 187, 106, 0.15)';
+            ctx.fill();
+        }, 200);
+
+        setTimeout(function() {
+            // Show shape reveal
+            var reveal = document.createElement('div');
+            reveal.className = 'shape-reveal';
+            reveal.innerHTML =
+                '<div class="shape-emoji">' + currentPuzzle.emoji + '</div>' +
+                '<div class="shape-name">' + currentPuzzle.name + '!</div>' +
+                '<div class="shape-message">Great job connecting the dots!</div>';
+            canvasArea.appendChild(reveal);
+
+            playMilestone();
+            spawnParticles();
+
+            completedShapes.push({ name: currentPuzzle.name, emoji: currentPuzzle.emoji });
+
+            // Next puzzle or complete
+            setTimeout(function() {
+                isRevealing = false;
+                puzzleIndex++;
+
+                if (puzzleIndex >= puzzleOrder.length) {
+                    showCompleteScreen();
+                } else {
+                    loadPuzzle();
+                }
+            }, 2200);
+        }, 800);
+    }
+
+    // =========================================================================
+    // Progress UI
+    // =========================================================================
+    function renderProgressDots() {
+        var container = document.getElementById('progress-dots');
+        container.innerHTML = '';
+
+        for (var i = 0; i < currentDots.length; i++) {
+            var pip = document.createElement('div');
+            pip.className = 'progress-pip';
+            pip.id = 'pip-' + i;
+            if (i === 0) pip.classList.add('current');
+            container.appendChild(pip);
+        }
+    }
+
+    function updateProgressPips() {
+        for (var i = 0; i < currentDots.length; i++) {
+            var pip = document.getElementById('pip-' + i);
+            if (!pip) continue;
+            pip.classList.remove('done', 'current');
+            if (i < nextDotIndex) {
+                pip.classList.add('done');
+            } else if (i === nextDotIndex) {
+                pip.classList.add('current');
+            }
+        }
+    }
+
+    function updateProgressLabel() {
+        var label = document.getElementById('progress-label');
+        if (nextDotIndex >= currentDots.length) {
+            label.textContent = 'Shape complete!';
+        } else {
+            label.textContent = 'Tap dot ' + (nextDotIndex + 1);
+        }
+    }
+
+    function updatePuzzleCounter() {
+        var counter = document.getElementById('puzzle-counter');
+        counter.textContent = 'Puzzle ' + (puzzleIndex + 1) + ' / ' + puzzleOrder.length;
+    }
+
+    // =========================================================================
+    // Complete Screen
+    // =========================================================================
+    function showCompleteScreen() {
+        var screen = document.getElementById('complete-screen');
+        var collected = document.getElementById('shapes-collected');
+        collected.innerHTML = '';
+
+        completedShapes.forEach(function(shape) {
+            var span = document.createElement('span');
+            span.textContent = shape.emoji;
+            span.title = shape.name;
+            collected.appendChild(span);
+        });
+
+        screen.style.display = 'flex';
+        spawnParticles();
+
+        if (showAudio()) {
+            SproutAudio.levelUp();
+        }
+    }
+
+    // =========================================================================
+    // Puzzle Loading
+    // =========================================================================
+    function loadPuzzle() {
+        currentPuzzle = PUZZLES[puzzleOrder[puzzleIndex]];
+        renderDots();
+    }
+
+    // =========================================================================
+    // Particles
+    // =========================================================================
+    function spawnParticles() {
+        var container = document.getElementById('game-container');
+        var emojis = ['\u2B50', '\uD83C\uDF1F', '\u2728', '\uD83C\uDF38', '\uD83C\uDF40', '\uD83C\uDF3B'];
+        for (var i = 0; i < 10; i++) {
+            var p = document.createElement('div');
+            p.className = 'particle';
+            p.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+            p.style.left = (20 + Math.random() * 60) + '%';
+            p.style.top = (20 + Math.random() * 50) + '%';
+            p.style.setProperty('--dx', (Math.random() - 0.5) * 200 + 'px');
+            p.style.setProperty('--dy', -(50 + Math.random() * 150) + 'px');
+            container.appendChild(p);
+            setTimeout(function(el) { el.remove(); }, 1000, p);
+        }
+    }
+
+    // =========================================================================
+    // Toggles
+    // =========================================================================
+    function toggleAudio() {
+        var btn = document.getElementById('toggle-audio');
+        btn.classList.toggle('active');
+        var on = btn.classList.contains('active');
+        localStorage.setItem('ls-audio', on ? 'on' : 'off');
+        if (on) SproutAudio.init();
+    }
+
+    function toggleStartDiff(level) {
+        startDifficulty = level;
+        for (var i = 0; i < 3; i++) {
+            document.getElementById('start-diff-' + i).classList.toggle('active', i === level);
+        }
+    }
+
+    // =========================================================================
+    // Start / Restart
+    // =========================================================================
+    function startGame() {
+        SproutAudio.init();
+        document.getElementById('start-screen').style.display = 'none';
+        document.getElementById('complete-screen').style.display = 'none';
+
+        difficulty = startDifficulty;
+        puzzleIndex = 0;
+        completedShapes = [];
+        isRevealing = false;
+
+        // Shuffle puzzle order
+        var indices = [];
+        for (var i = 0; i < PUZZLES.length; i++) indices.push(i);
+        puzzleOrder = PuddleUtils.shuffle(indices);
+
+        var cfg = DIFF_CONFIG[difficulty];
+        var badge = document.getElementById('diff-badge');
+        badge.textContent = cfg.name;
+        badge.className = 'difficulty-badge ' + cfg.cls;
+
+        initCanvas();
+        loadPuzzle();
+    }
+
+    function restartGame() {
+        document.getElementById('complete-screen').style.display = 'none';
+        clearDots();
+        startGame();
+    }
+
+    // =========================================================================
+    // Resize handler
+    // =========================================================================
+    window.addEventListener('resize', function() {
+        if (canvas && canvasArea) {
+            resizeCanvas();
+            renderDots();
+        }
+    });
+    </script>
+</body>
+</html>

@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="description" content="Find two numbers that add up to the target! Number bonds for 5, 10, and beyond. Free math game for kids.">
+    <link rel="canonical" href="https://littlepuddle.kids/number-bonds.html">
+    <link rel="icon" href="favicon.ico">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Number Bonds - Little Puddle">
+    <meta property="og:description" content="Find two numbers that add up to the target! Number bonds for 5, 10, and beyond.">
+    <meta property="og:url" content="https://littlepuddle.kids/number-bonds.html">
+    <meta property="og:image" content="https://littlepuddle.kids/assets/thumbnails/number-bonds.png">
+    <meta property="og:site_name" content="Little Puddle">
+    <meta name="twitter:card" content="summary_large_image">
+    <title>Little Puddle - Number Bonds</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Paytone+One&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="puddle-ui.css">
+    <style>
+        .difficulty-badge {
+            font-size: 13px;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+
+        .diff-easy { background: var(--lp-light); color: var(--lp); }
+        .diff-medium { background: #fff9c4; color: #f57f17; }
+        .diff-hard { background: #ffccbc; color: #d84315; }
+
+        /* Pill-tabs: right-align in header */
+        .pill-tabs {
+            justify-content: flex-end;
+        }
+
+        /* Round counter */
+        .round-display {
+            font-size: 14px;
+            color: var(--lp-text);
+            font-weight: 600;
+        }
+
+        /* ===== Bond Diagram ===== */
+        .bond-area {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 12px 0 8px;
+            position: relative;
+        }
+
+        .bond-diagram {
+            position: relative;
+            width: 220px;
+            height: 180px;
+        }
+
+        /* Connecting lines */
+        .bond-line-left,
+        .bond-line-right {
+            position: absolute;
+            top: 60px;
+            width: 3px;
+            height: 70px;
+            background: var(--lp-mid);
+            transform-origin: top center;
+        }
+
+        .bond-line-left {
+            left: 68px;
+            transform: rotate(25deg);
+        }
+
+        .bond-line-right {
+            right: 68px;
+            transform: rotate(-25deg);
+        }
+
+        /* Target circle (top) */
+        .bond-target {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--lp-btn), var(--lp-btn2));
+            border: 4px solid var(--lp);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 16px var(--lp-shadow);
+            z-index: 2;
+        }
+
+        .bond-target .bond-digit {
+            font-size: 28px;
+            font-weight: 800;
+            color: white;
+            font-family: 'Paytone One', sans-serif;
+            line-height: 1.1;
+        }
+
+        .bond-target .bond-chinese {
+            font-size: 13px;
+            color: rgba(255,255,255,0.85);
+            line-height: 1.1;
+        }
+
+        /* Part circles (bottom) */
+        .bond-part {
+            position: absolute;
+            bottom: 0;
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: var(--lp-light);
+            border: 3px solid var(--lp-mid);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 2;
+            transition: all 0.4s ease;
+        }
+
+        .bond-part-left {
+            left: 20px;
+        }
+
+        .bond-part-right {
+            right: 20px;
+        }
+
+        .bond-part .bond-digit {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--lp-dark);
+            font-family: 'Paytone One', sans-serif;
+            line-height: 1.1;
+        }
+
+        .bond-part .bond-chinese {
+            font-size: 11px;
+            color: var(--lp-text);
+            line-height: 1.1;
+        }
+
+        .bond-part .bond-question {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--lp-btn2);
+            font-family: 'Paytone One', sans-serif;
+            animation: questionPulse 1.5s ease-in-out infinite;
+        }
+
+        @keyframes questionPulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.15); opacity: 0.7; }
+        }
+
+        /* Filled-in state for the answer part */
+        .bond-part.filled {
+            background: linear-gradient(135deg, var(--lp-btn), var(--lp-btn2));
+            border-color: var(--lp);
+            box-shadow: 0 4px 12px var(--lp-shadow);
+        }
+
+        .bond-part.filled .bond-digit {
+            color: white;
+        }
+
+        .bond-part.filled .bond-chinese {
+            color: rgba(255,255,255,0.85);
+        }
+
+        /* Equation display */
+        .equation-display {
+            text-align: center;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--lp-dark);
+            font-family: 'Paytone One', sans-serif;
+            min-height: 36px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .equation-display.visible {
+            opacity: 1;
+            animation: equationPop 0.5s ease;
+        }
+
+        @keyframes equationPop {
+            0% { transform: scale(0.8); opacity: 0; }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        /* Prompt label */
+        .prompt-label {
+            font-size: 18px;
+            color: var(--lp-text);
+            margin-bottom: 4px;
+            text-align: center;
+        }
+
+        /* Sound button */
+        .sound-btn {
+            font-size: 28px;
+        }
+
+        /* Choices Grid */
+        .choices-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            justify-content: center;
+        }
+
+        .choice-card {
+            padding: 14px 8px;
+            min-height: 68px;
+        }
+
+        .choice-card.correct {
+            transform: scale(1.08);
+        }
+
+        .choice-card.correct .choice-number,
+        .choice-card.correct .choice-chinese {
+            color: white;
+        }
+
+        .choice-number {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--lp);
+            line-height: 1.1;
+            font-family: 'Paytone One', sans-serif;
+        }
+
+        .choice-chinese {
+            font-size: 14px;
+            color: var(--lp-text);
+            margin-top: 2px;
+        }
+
+        /* ===== Complete Screen ===== */
+        .overlay-screen .complete-emoji {
+            font-size: 64px;
+        }
+
+        .overlay-screen h2 {
+            font-family: 'Paytone One', sans-serif;
+            font-size: 28px;
+            color: var(--lp-dark);
+        }
+
+        .overlay-screen .score-text {
+            font-size: 20px;
+            color: var(--lp-text);
+            font-weight: 600;
+        }
+
+        .overlay-screen .score-stars {
+            font-size: 36px;
+            letter-spacing: 4px;
+        }
+
+        /* Start screen background */
+        #start-screen {
+            background: url('assets/thumbnails/number-bonds.png') center/cover no-repeat,
+                        linear-gradient(180deg, #f3e5f5, #e1bee7, #ce93d8);
+        }
+    </style>
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"WebApplication","name":"Number Bonds","url":"https://littlepuddle.kids/number-bonds.html","applicationCategory":"EducationalApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"audience":{"@type":"EducationalAudience","educationalRole":"student"},"inLanguage":["en","zh"],"description":"Find two numbers that add up to the target! Number bonds for 5, 10, and beyond.","isPartOf":{"@type":"WebSite","name":"Little Puddle","url":"https://littlepuddle.kids"}}
+    </script>
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Little Puddle","item":"https://littlepuddle.kids/"},{"@type":"ListItem","position":2,"name":"Number Bonds","item":"https://littlepuddle.kids/number-bonds.html"}]}
+    </script>
+    <script defer src="https://analytics.littlepuddle.kids/script.js" data-website-id="b0a50373-68b3-4688-bfe0-3c76820a08f6"></script>
+</head>
+<body class="lp-purple">
+    <a class="home-logo" onclick="PuddleUtils.confirmExit()"><img src="assets/logo-96.png" alt="">Little Puddle</a>
+    <div id="game-container" class="game-container">
+        <!-- Start Screen -->
+        <div id="start-screen">
+            <img class="start-character" src="assets/character/waving.png" alt="">
+            <div class="start-card">
+                <h1>Number Bonds</h1>
+                <p class="subtitle">Find two numbers that add up!</p>
+
+                <div class="start-label">Difficulty</div>
+                <div class="start-options">
+                    <button class="start-opt active" id="start-diff-0" onclick="toggleStartDiff(0)">Easy</button>
+                    <button class="start-opt" id="start-diff-1" onclick="toggleStartDiff(1)">Medium</button>
+                    <button class="start-opt" id="start-diff-2" onclick="toggleStartDiff(2)">Hard</button>
+                </div>
+
+                <button class="btn" onclick="startGame()">Start</button>
+            </div>
+        </div>
+
+        <!-- Header -->
+        <div class="header">
+            <div style="display:flex;align-items:center;gap:8px">
+                <div class="difficulty-badge diff-easy" id="diff-badge">Easy</div>
+                <div class="round-display" id="round-display">1 / 10</div>
+            </div>
+            <div class="pill-tabs">
+                <button class="pill-tab active" id="toggle-audio" onclick="toggleAudio()"><img src="assets/icons/speaker.png" alt="Audio" style="width:24px;height:24px;vertical-align:middle"></button>
+            </div>
+        </div>
+
+        <!-- Prompt -->
+        <div class="prompt-label">What completes the bond?</div>
+
+        <!-- Bond Diagram -->
+        <div class="bond-area">
+            <div class="bond-diagram">
+                <div class="bond-line-left"></div>
+                <div class="bond-line-right"></div>
+                <div class="bond-target" id="bond-target">
+                    <div class="bond-digit" id="target-digit"></div>
+                    <div class="bond-chinese" id="target-chinese"></div>
+                </div>
+                <div class="bond-part bond-part-left" id="bond-part-known">
+                    <div class="bond-digit" id="known-digit"></div>
+                    <div class="bond-chinese" id="known-chinese"></div>
+                </div>
+                <div class="bond-part bond-part-right" id="bond-part-answer">
+                    <div class="bond-question" id="answer-question">?</div>
+                    <div class="bond-digit" id="answer-digit" style="display:none"></div>
+                    <div class="bond-chinese" id="answer-chinese" style="display:none"></div>
+                </div>
+            </div>
+            <button class="sound-btn" id="sound-btn" onclick="speakTarget()"><img src="assets/icons/speaker.png" alt="Play" style="width:24px;height:24px"></button>
+        </div>
+
+        <!-- Equation -->
+        <div class="equation-display" id="equation"></div>
+
+        <!-- Choices Grid -->
+        <div class="choices-grid" id="choices-grid"></div>
+
+        <!-- Complete Screen -->
+        <div class="overlay-screen" id="complete-screen">
+            <div class="complete-emoji" id="complete-emoji"></div>
+            <h2 id="complete-title"></h2>
+            <div class="score-text" id="complete-score"></div>
+            <div class="score-stars" id="complete-stars"></div>
+            <button class="btn" onclick="resetGame()">Play Again</button>
+        </div>
+    </div>
+
+    <script src="speech-lookup.js"></script>
+    <script src="audio-engine.js"></script>
+    <script src="puddle-utils.js"></script>
+    <script src="puddle-ui.js"></script>
+    <script src="puddle-character.js"></script>
+    <script>
+    // =========================================================================
+    // Chinese number conversion
+    // =========================================================================
+    const DIGITS_CN = ['\u96F6','\u4E00','\u4E8C','\u4E09','\u56DB','\u4E94','\u516D','\u4E03','\u516B','\u4E5D'];
+
+    function toChinese(n) {
+        if (n === 0) return '\u96F6';
+        if (n <= 9) return DIGITS_CN[n];
+        if (n === 10) return '\u5341';
+        if (n < 20) return '\u5341' + (n % 10 === 0 ? '' : DIGITS_CN[n % 10]);
+        if (n <= 20) return '\u4E8C\u5341';
+        return String(n);
+    }
+
+    // =========================================================================
+    // Difficulty config
+    // =========================================================================
+    const DIFF_CONFIG = [
+        { name: 'Easy',   cls: 'diff-easy',   targets: [5] },
+        { name: 'Medium', cls: 'diff-medium',  targets: [10] },
+        { name: 'Hard',   cls: 'diff-hard',    targets: [15, 20] },
+    ];
+
+    const TOTAL_ROUNDS = 10;
+
+    // =========================================================================
+    // State
+    // =========================================================================
+    (function(){
+        const saved = localStorage.getItem('ls-audio');
+        if (saved === 'off') {
+            document.addEventListener('DOMContentLoaded', () => {
+                const btn = document.getElementById('toggle-audio');
+                if (btn) btn.classList.remove('active');
+            });
+        }
+    })();
+
+    let currentRound = null;  // { target, part1, answer, choices }
+    let difficulty = 0;
+    let startDifficulty = 0;
+    let roundNum = 0;
+    let score = 0;
+    let answered = false;
+    let roundWrong = 0;
+
+    const showAudio = () => document.getElementById('toggle-audio').classList.contains('active');
+
+    // Audio helpers
+    function playCorrect() { if (showAudio()) SproutAudio.correct(); }
+    function playWrong() { if (showAudio()) SproutAudio.wrong(); }
+    function playMilestone() { if (showAudio()) SproutAudio.levelUp(); }
+    function playPop() { if (showAudio()) SproutAudio.pop(); }
+
+    function speakTarget() {
+        if (!showAudio() || !currentRound) return;
+        SproutAudio.init();
+        SproutAudio.speak(String(currentRound.target), 'en');
+    }
+
+    // =========================================================================
+    // Data Generation
+    // =========================================================================
+    function generateRound(target) {
+        const part1 = PuddleUtils.randInt(1, target - 1);
+        const part2 = target - part1;
+        // Generate 3 wrong answers
+        const wrongs = new Set();
+        let attempts = 0;
+        while (wrongs.size < 3 && attempts < 100) {
+            attempts++;
+            const w = PuddleUtils.randInt(1, target);
+            if (w !== part2) wrongs.add(w);
+        }
+        return {
+            target: target,
+            part1: part1,
+            answer: part2,
+            choices: PuddleUtils.shuffle([part2, ...wrongs])
+        };
+    }
+
+    // =========================================================================
+    // Game Logic
+    // =========================================================================
+    function nextRound() {
+        if (roundNum >= TOTAL_ROUNDS) {
+            showCompleteScreen();
+            return;
+        }
+
+        answered = false;
+        roundWrong = 0;
+        roundNum++;
+
+        const cfg = DIFF_CONFIG[difficulty];
+        const target = cfg.targets[PuddleUtils.randInt(0, cfg.targets.length - 1)];
+        currentRound = generateRound(target);
+
+        renderRound();
+
+        // Speak target number
+        if (showAudio()) {
+            setTimeout(() => speakTarget(), 400);
+        }
+    }
+
+    function onChoose(index) {
+        if (answered) return;
+        const cards = document.querySelectorAll('.choice-card');
+        if (cards[index].classList.contains('disabled')) return;
+        PuddleUtils.markPlayed();
+        SproutAudio.init();
+        playPop();
+
+        const chosen = currentRound.choices[index];
+
+        if (chosen === currentRound.answer) {
+            // Correct
+            answered = true;
+            cards[index].classList.add('correct');
+            if (roundWrong === 0) score++;
+            playCorrect();
+            PuddleCharacter.correct();
+
+            // Fill in the bond answer
+            fillBondAnswer();
+
+            // Show equation
+            showEquation();
+
+            // Milestone particles
+            if (score > 0 && score % 5 === 0) {
+                setTimeout(() => {
+                    playMilestone();
+                    spawnParticles();
+                }, 300);
+            }
+
+            setTimeout(() => nextRound(), 1800);
+        } else {
+            // Wrong
+            cards[index].classList.add('wrong');
+            cards[index].classList.add('disabled');
+            roundWrong++;
+            PuddleCharacter.wrong();
+
+            // Escalating wrong sounds
+            try {
+                if (showAudio()) {
+                    if (roundWrong >= 3) SproutAudio.wrongBonk();
+                    else if (roundWrong >= 2) SproutAudio.wrongFunny();
+                    else SproutAudio.wrong();
+                }
+            } catch(e) { /* don't let audio break the game */ }
+
+            // Check if only correct card remains
+            const remaining = document.querySelectorAll('.choice-card:not(.disabled)');
+            if (remaining.length <= 1) {
+                answered = true;
+                remaining.forEach(function(c) { c.classList.add('correct'); });
+                fillBondAnswer();
+                showEquation();
+                if (showAudio()) setTimeout(() => speakTarget(), 500);
+                setTimeout(() => nextRound(), 2000);
+            }
+        }
+    }
+
+    function fillBondAnswer() {
+        const answerPart = document.getElementById('bond-part-answer');
+        const questionEl = document.getElementById('answer-question');
+        const digitEl = document.getElementById('answer-digit');
+        const chineseEl = document.getElementById('answer-chinese');
+
+        questionEl.style.display = 'none';
+        digitEl.style.display = '';
+        digitEl.textContent = currentRound.answer;
+        chineseEl.style.display = '';
+        chineseEl.textContent = toChinese(currentRound.answer);
+        answerPart.classList.add('filled');
+    }
+
+    function showEquation() {
+        const eq = document.getElementById('equation');
+        eq.textContent = currentRound.part1 + ' + ' + currentRound.answer + ' = ' + currentRound.target;
+        eq.classList.add('visible');
+    }
+
+    function hideEquation() {
+        const eq = document.getElementById('equation');
+        eq.classList.remove('visible');
+        eq.textContent = '';
+    }
+
+    // =========================================================================
+    // Rendering
+    // =========================================================================
+    function renderRound() {
+        // Reset bond answer
+        const answerPart = document.getElementById('bond-part-answer');
+        answerPart.classList.remove('filled');
+        document.getElementById('answer-question').style.display = '';
+        document.getElementById('answer-digit').style.display = 'none';
+        document.getElementById('answer-chinese').style.display = 'none';
+
+        hideEquation();
+
+        // Update round display
+        document.getElementById('round-display').textContent = roundNum + ' / ' + TOTAL_ROUNDS;
+
+        // Target
+        document.getElementById('target-digit').textContent = currentRound.target;
+        document.getElementById('target-chinese').textContent = toChinese(currentRound.target);
+
+        // Known part
+        document.getElementById('known-digit').textContent = currentRound.part1;
+        document.getElementById('known-chinese').textContent = toChinese(currentRound.part1);
+
+        // Choices
+        const grid = document.getElementById('choices-grid');
+        grid.innerHTML = '';
+
+        currentRound.choices.forEach(function(num, i) {
+            const card = document.createElement('div');
+            card.className = 'choice-card';
+            card.onclick = function() { onChoose(i); };
+            card.innerHTML =
+                '<div class="choice-number">' + num + '</div>' +
+                '<div class="choice-chinese">' + toChinese(num) + '</div>';
+            grid.appendChild(card);
+        });
+    }
+
+    // =========================================================================
+    // Complete Screen
+    // =========================================================================
+    function showCompleteScreen() {
+        const screen = document.getElementById('complete-screen');
+        const pct = Math.round((score / TOTAL_ROUNDS) * 100);
+        let emoji, title;
+
+        if (pct === 100) {
+            emoji = '\u{1F31F}\u{1F389}';
+            title = 'Perfect!';
+        } else if (pct >= 80) {
+            emoji = '\u{2B50}\u{2728}';
+            title = 'Amazing!';
+        } else if (pct >= 60) {
+            emoji = '\u{1F44F}';
+            title = 'Great Job!';
+        } else {
+            emoji = '\u{1F4AA}';
+            title = 'Keep Practicing!';
+        }
+
+        document.getElementById('complete-emoji').textContent = emoji;
+        document.getElementById('complete-title').textContent = title;
+        document.getElementById('complete-score').textContent = score + ' / ' + TOTAL_ROUNDS + ' correct';
+
+        // Stars
+        const stars = pct >= 90 ? '\u2B50\u2B50\u2B50' : pct >= 70 ? '\u2B50\u2B50' : pct >= 40 ? '\u2B50' : '';
+        document.getElementById('complete-stars').textContent = stars;
+
+        screen.style.display = 'flex';
+
+        if (pct >= 80) {
+            playMilestone();
+            spawnParticles();
+        }
+    }
+
+    // =========================================================================
+    // Particles
+    // =========================================================================
+    function spawnParticles() {
+        const container = document.getElementById('game-container');
+        const emojis = ['\u2B50', '\u{1F31F}', '\u2728', '\u{1F49C}', '\u{1F338}', '\u{1F340}'];
+        for (let i = 0; i < 8; i++) {
+            const p = document.createElement('div');
+            p.className = 'particle';
+            p.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+            p.style.left = (30 + Math.random() * 60) + '%';
+            p.style.top = (30 + Math.random() * 40) + '%';
+            p.style.setProperty('--dx', (Math.random() - 0.5) * 200 + 'px');
+            p.style.setProperty('--dy', -(50 + Math.random() * 150) + 'px');
+            container.appendChild(p);
+            setTimeout(function() { p.remove(); }, 1000);
+        }
+    }
+
+    // =========================================================================
+    // Toggles
+    // =========================================================================
+    function toggleAudio() {
+        var btn = document.getElementById('toggle-audio');
+        btn.classList.toggle('active');
+        var on = btn.classList.contains('active');
+        localStorage.setItem('ls-audio', on ? 'on' : 'off');
+        if (on) SproutAudio.init();
+    }
+
+    function toggleStartDiff(level) {
+        startDifficulty = level;
+        for (var i = 0; i < 3; i++) {
+            document.getElementById('start-diff-' + i).classList.toggle('active', i === level);
+        }
+    }
+
+    // =========================================================================
+    // Start / Reset
+    // =========================================================================
+    function startGame() {
+        SproutAudio.init();
+        document.getElementById('start-screen').style.display = 'none';
+
+        difficulty = startDifficulty;
+        roundNum = 0;
+        score = 0;
+        answered = false;
+
+        var cfg = DIFF_CONFIG[difficulty];
+        var badge = document.getElementById('diff-badge');
+        badge.textContent = cfg.name;
+        badge.className = 'difficulty-badge ' + cfg.cls;
+
+        nextRound();
+    }
+
+    function resetGame() {
+        document.getElementById('complete-screen').style.display = 'none';
+        roundNum = 0;
+        score = 0;
+        answered = false;
+        nextRound();
+    }
+    </script>
+</body>
+</html>

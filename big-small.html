@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="description" content="Which is bigger? Which is smaller? Compare objects and learn size words in English and Chinese. Free bilingual game for kids.">
+    <link rel="canonical" href="https://littlepuddle.kids/big-small.html">
+    <link rel="icon" href="favicon.ico">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Big & Small - Little Puddle">
+    <meta property="og:description" content="Which is bigger? Which is smaller? Compare objects and learn size words in English and Chinese.">
+    <meta property="og:url" content="https://littlepuddle.kids/big-small.html">
+    <meta property="og:image" content="https://littlepuddle.kids/assets/thumbnails/big-small.png">
+    <meta property="og:site_name" content="Little Puddle">
+    <meta name="twitter:card" content="summary_large_image">
+    <title>Little Puddle - Big & Small</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Paytone+One&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="puddle-ui.css">
+    <style>
+        /* Prompt */
+        .prompt-area {
+            text-align: center;
+            padding: 12px 0;
+            min-height: 80px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+        }
+
+        .prompt-question {
+            font-family: 'Paytone One', sans-serif;
+            font-size: 24px;
+            color: var(--lp-dark);
+        }
+
+        .prompt-zh {
+            font-size: 20px;
+            color: var(--lp-text);
+            font-weight: 600;
+        }
+
+        .sound-btn {
+            font-size: 28px;
+        }
+
+        /* Comparison cards row */
+        .compare-row {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            align-items: stretch;
+            flex: 1;
+            min-height: 0;
+        }
+
+        .compare-card {
+            flex: 1;
+            max-width: 45%;
+            background: var(--lp-light);
+            border: 3px solid var(--lp-mid);
+            border-radius: 20px;
+            padding: 20px 12px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.15s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            min-height: 200px;
+        }
+
+        .compare-card:active {
+            transform: scale(0.95);
+        }
+
+        .compare-card.correct {
+            background: #4caf50;
+            border-color: #2e7d32;
+            transform: scale(1.05);
+            box-shadow: 0 4px 20px rgba(76, 175, 80, 0.4);
+        }
+
+        .compare-card.correct .card-name-en,
+        .compare-card.correct .card-name-zh {
+            color: white;
+        }
+
+        .compare-card.wrong {
+            background: #ffcdd2;
+            border-color: #ef5350;
+            transform: scale(0.95);
+        }
+
+        .compare-card.disabled {
+            pointer-events: none;
+        }
+
+        .card-emoji {
+            font-size: 72px;
+            line-height: 1.1;
+        }
+
+        .card-name-en {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--lp-dark);
+        }
+
+        .card-name-zh {
+            font-size: 16px;
+            color: var(--lp-text);
+            font-weight: 600;
+        }
+
+        /* Feedback area */
+        .feedback-area {
+            text-align: center;
+            min-height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 4px 0;
+        }
+
+        .feedback-text {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--lp-dark);
+            animation: feedbackPop 0.3s ease;
+        }
+
+        .feedback-text.wrong-feedback {
+            color: #d32f2f;
+        }
+
+        @keyframes feedbackPop {
+            0% { transform: scale(0.8); opacity: 0; }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        /* Progress bar */
+        .progress-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .progress-bar {
+            flex: 1;
+            height: 8px;
+            background: var(--lp-mid);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--lp-btn), var(--lp-btn2));
+            border-radius: 4px;
+            transition: width 0.4s ease;
+        }
+
+        .progress-text {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--lp);
+            white-space: nowrap;
+        }
+
+        /* Complete screen */
+        .complete-screen {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(255, 255, 255, 0.97);
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            z-index: 10;
+            overflow: auto;
+            padding: 20px;
+            border-radius: inherit;
+        }
+
+        .complete-screen h1 {
+            font-family: 'Paytone One', sans-serif;
+            font-size: 28px;
+            color: var(--lp-dark);
+        }
+
+        .complete-stats {
+            font-size: 18px;
+            color: var(--lp-text);
+            text-align: center;
+            line-height: 1.6;
+        }
+
+        .complete-bilingual {
+            font-size: 36px;
+            font-weight: 700;
+            color: var(--lp);
+        }
+
+        /* Start screen background */
+        #start-screen {
+            background: url('assets/thumbnails/big-small.png') center/cover no-repeat,
+                        linear-gradient(180deg, #e3f2fd, #bbdefb, #90caf9);
+        }
+
+        @media (max-width: 480px) {
+            .compare-card {
+                padding: 16px 8px;
+                min-height: 160px;
+            }
+
+            .card-emoji {
+                font-size: 56px;
+            }
+
+            .prompt-question {
+                font-size: 20px;
+            }
+
+            .prompt-zh {
+                font-size: 18px;
+            }
+        }
+    </style>
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"WebApplication","name":"Big & Small","url":"https://littlepuddle.kids/big-small.html","applicationCategory":"EducationalApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"audience":{"@type":"EducationalAudience","educationalRole":"student"},"inLanguage":"en","description":"Which is bigger? Which is smaller? Compare objects and learn size words in English and Chinese.","isPartOf":{"@type":"WebSite","name":"Little Puddle","url":"https://littlepuddle.kids"}}
+    </script>
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Little Puddle","item":"https://littlepuddle.kids/"},{"@type":"ListItem","position":2,"name":"Big & Small","item":"https://littlepuddle.kids/big-small.html"}]}
+    </script>
+    <script defer src="https://analytics.littlepuddle.kids/script.js" data-website-id="b0a50373-68b3-4688-bfe0-3c76820a08f6"></script>
+</head>
+<body class="lp-blue">
+    <a class="home-logo" onclick="PuddleUtils.confirmExit()"><img src="assets/logo-96.png" alt="">Little Puddle</a>
+    <div id="game-container" class="game-container">
+        <!-- Start Screen -->
+        <div id="start-screen">
+            <img class="start-character" src="assets/character/waving.png" alt="">
+            <div class="start-card">
+                <h1>Big &amp; Small</h1>
+                <p class="subtitle">Which one is bigger? Which is smaller?</p>
+                <button class="btn" onclick="startGame()">Start</button>
+            </div>
+        </div>
+
+        <!-- Header -->
+        <div class="header">
+            <div class="progress-row" style="flex:1">
+                <span class="progress-text" id="round-label">1 / 10</span>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill" style="width:0%"></div>
+                </div>
+            </div>
+            <div class="pill-tabs">
+                <button class="pill-tab active" id="toggle-audio" onclick="toggleAudio()"><img src="assets/icons/speaker.png" alt="Audio" style="width:24px;height:24px;vertical-align:middle"></button>
+            </div>
+        </div>
+
+        <!-- Prompt -->
+        <div class="prompt-area">
+            <div class="prompt-question" id="prompt-question">Which is BIGGER?</div>
+            <div class="prompt-zh" id="prompt-zh">哪个更大？</div>
+            <button class="sound-btn" id="sound-btn" onclick="speakPrompt()"><img src="assets/icons/speaker.png" alt="Play" style="width:24px;height:24px"></button>
+        </div>
+
+        <!-- Comparison Cards -->
+        <div class="compare-row" id="compare-row">
+            <div class="compare-card" id="card-0" onclick="onChoose(0)">
+                <div class="card-emoji" id="emoji-0"></div>
+                <div class="card-name-en" id="name-en-0"></div>
+                <div class="card-name-zh" id="name-zh-0"></div>
+            </div>
+            <div class="compare-card" id="card-1" onclick="onChoose(1)">
+                <div class="card-emoji" id="emoji-1"></div>
+                <div class="card-name-en" id="name-en-1"></div>
+                <div class="card-name-zh" id="name-zh-1"></div>
+            </div>
+        </div>
+
+        <!-- Feedback -->
+        <div class="feedback-area" id="feedback-area"></div>
+
+        <!-- Complete Screen -->
+        <div class="complete-screen" id="complete-screen">
+            <h1>Wonderful!</h1>
+            <div class="complete-bilingual">Big / 大&emsp;Small / 小</div>
+            <div class="complete-stats" id="complete-stats"></div>
+            <button class="btn" onclick="restartGame()">Play Again</button>
+        </div>
+    </div>
+
+    <script src="speech-lookup.js"></script>
+    <script src="audio-engine.js"></script>
+    <script src="puddle-utils.js"></script>
+    <script src="puddle-ui.js"></script>
+    <script src="puddle-character.js"></script>
+    <script>
+    // =========================================================================
+    // Data — 16 pairs of big vs small objects
+    // =========================================================================
+    const PAIRS = [
+        { big: { emoji: '🐘', en: 'Elephant', zh: '大象' }, small: { emoji: '🐜', en: 'Ant', zh: '蚂蚁' } },
+        { big: { emoji: '🌳', en: 'Tree', zh: '树' }, small: { emoji: '🌱', en: 'Sprout', zh: '芽' } },
+        { big: { emoji: '🚌', en: 'Bus', zh: '公共汽车' }, small: { emoji: '🚗', en: 'Car', zh: '汽车' } },
+        { big: { emoji: '🏔️', en: 'Mountain', zh: '山' }, small: { emoji: '🪨', en: 'Rock', zh: '石头' } },
+        { big: { emoji: '🐋', en: 'Whale', zh: '鲸鱼' }, small: { emoji: '🐟', en: 'Fish', zh: '鱼' } },
+        { big: { emoji: '🌍', en: 'Earth', zh: '地球' }, small: { emoji: '🌙', en: 'Moon', zh: '月亮' } },
+        { big: { emoji: '🦁', en: 'Lion', zh: '狮子' }, small: { emoji: '🐱', en: 'Cat', zh: '猫' } },
+        { big: { emoji: '🏠', en: 'House', zh: '房子' }, small: { emoji: '🏕️', en: 'Tent', zh: '帐篷' } },
+        { big: { emoji: '🦕', en: 'Dinosaur', zh: '恐龙' }, small: { emoji: '🦎', en: 'Lizard', zh: '蜥蜴' } },
+        { big: { emoji: '🌊', en: 'Ocean', zh: '海洋' }, small: { emoji: '💧', en: 'Drop', zh: '水滴' } },
+        { big: { emoji: '🐻', en: 'Bear', zh: '熊' }, small: { emoji: '🐿️', en: 'Squirrel', zh: '松鼠' } },
+        { big: { emoji: '🍉', en: 'Watermelon', zh: '西瓜' }, small: { emoji: '🍓', en: 'Strawberry', zh: '草莓' } },
+        { big: { emoji: '🦅', en: 'Eagle', zh: '鹰' }, small: { emoji: '🐦', en: 'Bird', zh: '鸟' } },
+        { big: { emoji: '🐊', en: 'Crocodile', zh: '鳄鱼' }, small: { emoji: '🐸', en: 'Frog', zh: '青蛙' } },
+        { big: { emoji: '🎄', en: 'Pine tree', zh: '松树' }, small: { emoji: '🌸', en: 'Flower', zh: '花' } },
+        { big: { emoji: '🦒', en: 'Giraffe', zh: '长颈鹿' }, small: { emoji: '🐰', en: 'Rabbit', zh: '兔子' } },
+    ];
+
+    const TOTAL_ROUNDS = 10;
+
+    // =========================================================================
+    // State
+    // =========================================================================
+    (function(){
+        var saved = localStorage.getItem('ls-audio');
+        if (saved === 'off') {
+            document.addEventListener('DOMContentLoaded', function() {
+                var btn = document.getElementById('toggle-audio');
+                if (btn) btn.classList.remove('active');
+            });
+        }
+    })();
+
+    var currentPair = null;
+    var askBigger = true;        // true = "Which is BIGGER?", false = "Which is SMALLER?"
+    var cardItems = [null, null]; // what's on left [0] and right [1]
+    var answered = false;
+    var round = 0;
+    var totalCorrect = 0;
+    var totalWrong = 0;
+    var usedIndices = [];
+
+    var showAudio = function() {
+        return document.getElementById('toggle-audio').classList.contains('active');
+    };
+
+    // Audio helpers
+    function playCorrect() { if (showAudio()) SproutAudio.correct(); }
+    function playWrong()   { if (showAudio()) SproutAudio.wrong(); }
+    function playMilestone() { if (showAudio()) SproutAudio.levelUp(); }
+    function playPop()     { if (showAudio()) SproutAudio.pop(); }
+
+    function speakPrompt() {
+        if (!showAudio()) return;
+        SproutAudio.init();
+        if (askBigger) {
+            SproutAudio.speak('Which is bigger?', 'en');
+            setTimeout(function() { SproutAudio.speak('哪个更大？', 'zh'); }, 1800);
+        } else {
+            SproutAudio.speak('Which is smaller?', 'en');
+            setTimeout(function() { SproutAudio.speak('哪个更小？', 'zh'); }, 1800);
+        }
+    }
+
+    // =========================================================================
+    // Game Logic
+    // =========================================================================
+    function pickPair() {
+        if (usedIndices.length >= PAIRS.length - 2) {
+            usedIndices = [];
+        }
+        var idx;
+        var attempts = 0;
+        do {
+            idx = PuddleUtils.randInt(0, PAIRS.length - 1);
+            attempts++;
+        } while (usedIndices.includes(idx) && attempts < 100);
+        usedIndices.push(idx);
+        return PAIRS[idx];
+    }
+
+    function generateRound() {
+        answered = false;
+        round++;
+
+        // Update progress
+        document.getElementById('round-label').textContent = round + ' / ' + TOTAL_ROUNDS;
+        document.getElementById('progress-fill').style.width = ((round - 1) / TOTAL_ROUNDS * 100) + '%';
+
+        // Clear feedback
+        document.getElementById('feedback-area').innerHTML = '';
+
+        // Pick pair and question type
+        currentPair = pickPair();
+        askBigger = Math.random() < 0.5;
+
+        // Randomly assign big/small to left/right
+        var bigOnLeft = Math.random() < 0.5;
+        cardItems[0] = bigOnLeft ? currentPair.big : currentPair.small;
+        cardItems[1] = bigOnLeft ? currentPair.small : currentPair.big;
+
+        // Tag each item so we know which is big/small
+        cardItems[0]._isBig = bigOnLeft;
+        cardItems[1]._isBig = !bigOnLeft;
+
+        renderRound();
+
+        // Auto-speak prompt
+        if (showAudio()) {
+            setTimeout(function() { speakPrompt(); }, 400);
+        }
+    }
+
+    function onChoose(index) {
+        if (answered) return;
+        PuddleUtils.markPlayed();
+        SproutAudio.init();
+        playPop();
+        answered = true;
+
+        var chosen = cardItems[index];
+        var isCorrect = (askBigger && chosen._isBig) || (!askBigger && !chosen._isBig);
+
+        var card0 = document.getElementById('card-0');
+        var card1 = document.getElementById('card-1');
+
+        if (isCorrect) {
+            totalCorrect++;
+            var chosenCard = document.getElementById('card-' + index);
+            chosenCard.classList.add('correct');
+            playCorrect();
+            PuddleCharacter.correct();
+
+            // Build feedback
+            var sizeWordEn = askBigger ? 'bigger' : 'smaller';
+            var sizeWordZh = askBigger ? '大' : '小';
+            var feedbackHTML = '<span class="feedback-text">Yes! ' + chosen.en + ' is ' + sizeWordEn + '! ' + sizeWordZh + '!</span>';
+            document.getElementById('feedback-area').innerHTML = feedbackHTML;
+
+            // Speak the answer
+            if (showAudio()) {
+                setTimeout(function() {
+                    SproutAudio.speak(chosen.en + ' is ' + sizeWordEn, 'en');
+                }, 400);
+            }
+
+            // Milestone particles
+            if (totalCorrect > 0 && totalCorrect % 5 === 0) {
+                setTimeout(function() {
+                    playMilestone();
+                    spawnParticles();
+                }, 300);
+            }
+
+            // Check if game complete
+            if (round >= TOTAL_ROUNDS) {
+                setTimeout(function() { showComplete(); }, 1500);
+            } else {
+                setTimeout(function() { generateRound(); }, 1500);
+            }
+        } else {
+            // Wrong — don't advance, let them try again
+            totalWrong++;
+            var wrongCard = document.getElementById('card-' + index);
+            wrongCard.classList.add('wrong');
+            wrongCard.classList.add('disabled');
+            PuddleCharacter.wrong();
+
+            try {
+                if (showAudio()) SproutAudio.wrong();
+            } catch(e) { /* don't let audio break the game */ }
+
+            document.getElementById('feedback-area').innerHTML = '<span class="feedback-text wrong-feedback">Not quite! Try again!</span>';
+
+            // Allow another tap
+            answered = false;
+
+            // Re-speak prompt
+            if (showAudio()) {
+                setTimeout(function() { speakPrompt(); }, 600);
+            }
+        }
+    }
+
+    // =========================================================================
+    // Rendering
+    // =========================================================================
+    function renderRound() {
+        // Prompt
+        if (askBigger) {
+            document.getElementById('prompt-question').textContent = 'Which is BIGGER?';
+            document.getElementById('prompt-zh').textContent = '哪个更大？';
+        } else {
+            document.getElementById('prompt-question').textContent = 'Which is SMALLER?';
+            document.getElementById('prompt-zh').textContent = '哪个更小？';
+        }
+
+        // Cards
+        for (var i = 0; i < 2; i++) {
+            var card = document.getElementById('card-' + i);
+            card.className = 'compare-card';
+            document.getElementById('emoji-' + i).textContent = cardItems[i].emoji;
+            document.getElementById('name-en-' + i).textContent = cardItems[i].en;
+            document.getElementById('name-zh-' + i).textContent = cardItems[i].zh;
+        }
+    }
+
+    // =========================================================================
+    // Complete Screen
+    // =========================================================================
+    function showComplete() {
+        document.getElementById('progress-fill').style.width = '100%';
+        var accuracy = Math.round((totalCorrect / (totalCorrect + totalWrong)) * 100);
+        var statsEl = document.getElementById('complete-stats');
+        statsEl.innerHTML = totalCorrect + ' correct out of ' + TOTAL_ROUNDS + ' rounds<br>Accuracy: ' + accuracy + '%';
+        document.getElementById('complete-screen').style.display = 'flex';
+
+        if (showAudio()) {
+            playMilestone();
+            spawnParticles();
+        }
+    }
+
+    function restartGame() {
+        document.getElementById('complete-screen').style.display = 'none';
+        round = 0;
+        totalCorrect = 0;
+        totalWrong = 0;
+        usedIndices = [];
+        generateRound();
+    }
+
+    // =========================================================================
+    // Particles
+    // =========================================================================
+    function spawnParticles() {
+        var container = document.getElementById('game-container');
+        var emojis = ['\u2B50', '\u{1F31F}', '\u2728', '\u{1F338}', '\u{1F340}', '\u{1F33B}'];
+        for (var i = 0; i < 8; i++) {
+            var p = document.createElement('div');
+            p.className = 'particle';
+            p.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+            p.style.left = (30 + Math.random() * 60) + '%';
+            p.style.top = (30 + Math.random() * 40) + '%';
+            p.style.setProperty('--dx', (Math.random() - 0.5) * 200 + 'px');
+            p.style.setProperty('--dy', -(50 + Math.random() * 150) + 'px');
+            container.appendChild(p);
+            setTimeout(function(el) { return function() { el.remove(); }; }(p), 1000);
+        }
+    }
+
+    // =========================================================================
+    // Toggles
+    // =========================================================================
+    function toggleAudio() {
+        var btn = document.getElementById('toggle-audio');
+        btn.classList.toggle('active');
+        var on = btn.classList.contains('active');
+        localStorage.setItem('ls-audio', on ? 'on' : 'off');
+        if (on) SproutAudio.init();
+    }
+
+    // =========================================================================
+    // Start
+    // =========================================================================
+    function startGame() {
+        SproutAudio.init();
+        document.getElementById('start-screen').style.display = 'none';
+        round = 0;
+        totalCorrect = 0;
+        totalWrong = 0;
+        usedIndices = [];
+        generateRound();
+    }
+    </script>
+</body>
+</html>

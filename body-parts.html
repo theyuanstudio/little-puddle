@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="description" content="Learn body part names in English and Chinese! Head, hand, foot, and more. Free bilingual vocabulary game for kids.">
+    <link rel="canonical" href="https://littlepuddle.kids/body-parts.html">
+    <link rel="icon" href="favicon.ico">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Body Parts - Little Puddle">
+    <meta property="og:description" content="Learn body part names in English and Chinese! Head, hand, foot, and more.">
+    <meta property="og:url" content="https://littlepuddle.kids/body-parts.html">
+    <meta property="og:image" content="https://littlepuddle.kids/assets/thumbnails/body-parts.png">
+    <meta property="og:site_name" content="Little Puddle">
+    <meta name="twitter:card" content="summary_large_image">
+    <title>Little Puddle - Body Parts</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Paytone+One&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="puddle-ui.css">
+    <style>
+        /* Prompt */
+        .prompt-area {
+            text-align: center;
+            padding: 16px 0;
+            min-height: 120px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .prompt-label {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--lp-dark);
+            margin-bottom: 4px;
+            line-height: 1.3;
+        }
+
+        .prompt-sub {
+            font-size: 16px;
+            color: var(--lp-text);
+            margin-bottom: 4px;
+        }
+
+        .speaker-btn {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            border: 3px solid var(--lp-mid);
+            background: var(--lp-light);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+            margin-top: 8px;
+            animation: pulse 1.8s ease-in-out infinite;
+        }
+
+        .speaker-btn:active {
+            transform: scale(1.15);
+        }
+
+        .speaker-btn img {
+            width: 36px;
+            height: 36px;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 var(--lp-mid); }
+            50% { transform: scale(1.06); box-shadow: 0 0 0 10px rgba(76, 175, 80, 0); }
+        }
+
+        .round-counter {
+            font-size: 14px;
+            color: var(--lp-text);
+            margin-top: 8px;
+            font-weight: 600;
+        }
+
+        /* Grid */
+        .choices-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            justify-content: center;
+        }
+
+        .choice-card {
+            padding: 16px 8px;
+            min-height: 100px;
+        }
+
+        .choice-card.correct {
+            transform: scale(1.08);
+        }
+
+        .choice-emoji {
+            font-size: 48px;
+            line-height: 1.1;
+        }
+
+        .choice-label {
+            font-size: 14px;
+            color: var(--lp-text);
+            margin-top: 4px;
+            font-weight: 600;
+        }
+
+        .choice-card.correct .choice-label {
+            color: white;
+        }
+
+        /* Reveal effect — last card standing */
+        .choice-card.reveal {
+            animation: revealPulse 0.8s ease;
+            box-shadow: 0 0 0 4px #fff9c4, 0 0 24px rgba(255, 193, 7, 0.4);
+            border-color: #ffc107;
+            background: #fffde7;
+        }
+
+        @keyframes revealPulse {
+            0% { transform: scale(1); }
+            20% { transform: scale(1.12); }
+            40% { transform: scale(0.95); }
+            60% { transform: scale(1.08); }
+            80% { transform: scale(0.98); }
+            100% { transform: scale(1); }
+        }
+
+        .reveal-message {
+            position: absolute;
+            bottom: 16px;
+            left: 0; right: 0;
+            text-align: center;
+            font-size: 18px;
+            font-weight: 700;
+            color: #f57f17;
+            animation: revealFade 2s ease forwards;
+            z-index: 25;
+            pointer-events: none;
+        }
+
+        @keyframes revealFade {
+            0% { opacity: 0; transform: translateY(10px); }
+            15% { opacity: 1; transform: translateY(0); }
+            80% { opacity: 1; }
+            100% { opacity: 0; }
+        }
+
+        /* Complete screen */
+        #complete-screen {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(255, 255, 255, 0.97);
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            z-index: 10;
+        }
+
+        .score-big {
+            font-family: 'Paytone One', sans-serif;
+            font-size: 64px;
+            color: var(--lp-dark);
+            line-height: 1;
+        }
+
+        .score-label {
+            font-size: 18px;
+            color: var(--lp-text);
+            font-weight: 600;
+        }
+
+        .score-stars {
+            font-size: 36px;
+            margin: 8px 0;
+        }
+
+        /* Start screen background */
+        #start-screen {
+            background: url('assets/thumbnails/body-parts.png') center/cover no-repeat,
+                        linear-gradient(180deg, #e8f5e9, #c8e6c9, #a5d6a7);
+        }
+    </style>
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"WebApplication","name":"Body Parts","url":"https://littlepuddle.kids/body-parts.html","applicationCategory":"EducationalApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"audience":{"@type":"EducationalAudience","educationalRole":"student"},"inLanguage":["en","zh"],"description":"Learn body part names in English and Chinese! Head, hand, foot, and more. Free bilingual vocabulary game for kids.","isPartOf":{"@type":"WebSite","name":"Little Puddle","url":"https://littlepuddle.kids"}}
+    </script>
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Little Puddle","item":"https://littlepuddle.kids/"},{"@type":"ListItem","position":2,"name":"Body Parts","item":"https://littlepuddle.kids/body-parts.html"}]}
+    </script>
+    <script defer src="https://analytics.littlepuddle.kids/script.js" data-website-id="b0a50373-68b3-4688-bfe0-3c76820a08f6"></script>
+</head>
+<body class="lp-green">
+    <a class="home-logo" onclick="PuddleUtils.confirmExit()"><img src="assets/logo-96.png" alt="">Little Puddle</a>
+    <div id="game-container" class="game-container">
+        <!-- Start Screen -->
+        <div id="start-screen">
+            <img class="start-character" src="assets/character/waving.png" alt="">
+            <div class="start-card">
+                <h1>Body Parts</h1>
+                <p class="subtitle">Learn body part names!</p>
+
+                <div class="start-label">Language</div>
+                <div class="start-options">
+                    <button class="start-opt active" id="start-lang-en" onclick="toggleStartLang('en')">English</button>
+                    <button class="start-opt" id="start-lang-zh" onclick="toggleStartLang('zh')">Chinese</button>
+                    <button class="start-opt" id="start-lang-both" onclick="toggleStartLang('both')">Both</button>
+                </div>
+
+                <button class="btn" onclick="startGame()">Start</button>
+            </div>
+        </div>
+
+        <!-- Header -->
+        <div class="header">
+            <div class="pill-tabs" style="justify-content:flex-start">
+                <button class="pill-tab" id="lang-en" onclick="switchLang('en')">EN</button>
+                <button class="pill-tab" id="lang-zh" onclick="switchLang('zh')">CN</button>
+                <button class="pill-tab" id="lang-both" onclick="switchLang('both')">Both</button>
+            </div>
+            <div class="pill-tabs" style="justify-content:flex-end">
+                <button class="pill-tab active" id="toggle-audio" onclick="toggleAudio()"><img src="assets/icons/speaker.png" alt="Audio" style="width:24px;height:24px;vertical-align:middle"></button>
+            </div>
+        </div>
+        <div class="streak-display" style="display:none">&#x1f525; <span id="streak">0</span> in a row</div>
+
+        <!-- Prompt -->
+        <div class="prompt-area">
+            <div class="prompt-label" id="prompt-label"></div>
+            <div class="prompt-sub" id="prompt-sub"></div>
+            <button class="speaker-btn" id="speaker-btn" onclick="speakPrompt()">
+                <img src="assets/icons/speaker.png" alt="Listen">
+            </button>
+            <div class="round-counter" id="round-counter">1 / 10</div>
+        </div>
+
+        <!-- Choices Grid -->
+        <div class="choices-grid" id="choices-grid"></div>
+
+        <!-- Complete Screen -->
+        <div id="complete-screen">
+            <div class="score-stars" id="score-stars"></div>
+            <div class="score-big" id="score-big"></div>
+            <div class="score-label" id="score-label"></div>
+            <p class="subtitle" id="complete-msg"></p>
+            <button class="btn" onclick="restartGame()" style="margin-top:12px">Play Again</button>
+        </div>
+    </div>
+
+    <script src="speech-lookup.js"></script>
+    <script src="audio-engine.js"></script>
+    <script src="puddle-utils.js"></script>
+    <script src="puddle-ui.js"></script>
+    <script src="puddle-character.js"></script>
+    <script>
+    // =========================================================================
+    // Body Parts Data
+    // =========================================================================
+    var BODY_PARTS = [
+        { emoji: '\u{1F60A}', en: 'Head', zh: '\u5934', zhPinyin: 't\u00F3u' },
+        { emoji: '\u{1F440}', en: 'Eyes', zh: '\u773C\u775B', zhPinyin: 'y\u01CEnj\u012Bng' },
+        { emoji: '\u{1F443}', en: 'Nose', zh: '\u9F3B\u5B50', zhPinyin: 'b\u00EDzi' },
+        { emoji: '\u{1F444}', en: 'Mouth', zh: '\u5634\u5DF4', zhPinyin: 'zu\u01D0ba' },
+        { emoji: '\u{1F442}', en: 'Ear', zh: '\u8033\u6735', zhPinyin: '\u011Brduo' },
+        { emoji: '\u{1F91A}', en: 'Hand', zh: '\u624B', zhPinyin: 'sh\u01D2u' },
+        { emoji: '\u{1F9B6}', en: 'Foot', zh: '\u811A', zhPinyin: 'ji\u01CEo' },
+        { emoji: '\u{1F4AA}', en: 'Arm', zh: '\u624B\u81C2', zhPinyin: 'sh\u01D2ub\u00EC' },
+        { emoji: '\u{1F9B5}', en: 'Leg', zh: '\u817F', zhPinyin: 'tu\u01D0' },
+        { emoji: '\u{1FAC1}', en: 'Chest', zh: '\u80F8', zhPinyin: 'xi\u014Dng' },
+        { emoji: '\u{1F9B7}', en: 'Tooth', zh: '\u7259\u9F7F', zhPinyin: 'y\u00E1ch\u01D0' },
+        { emoji: '\u{1F445}', en: 'Tongue', zh: '\u820C\u5934', zhPinyin: 'sh\u00E9tou' },
+    ];
+
+    var TOTAL_ROUNDS = 10;
+
+    // =========================================================================
+    // State
+    // =========================================================================
+    (function(){
+        var saved = localStorage.getItem('ls-audio');
+        if (saved === 'off') {
+            document.addEventListener('DOMContentLoaded', function() {
+                var btn = document.getElementById('toggle-audio');
+                if (btn) btn.classList.remove('active');
+            });
+        }
+    })();
+
+    var currentPart = null;
+    var choices = [];
+    var streak = 0;
+    var totalCorrect = 0;
+    var totalWrong = 0;
+    var langMode = 'en';       // 'en', 'zh', 'both'
+    var answered = false;
+    var roundWrong = 0;
+    var roundNumber = 0;
+    var roundFirstTry = 0;
+    var usedIndices = [];
+
+    var audioOn = function() {
+        return document.getElementById('toggle-audio').classList.contains('active');
+    };
+
+    // Audio helpers
+    function playCorrect() { if (audioOn()) SproutAudio.correct(); }
+    function playMilestone() { if (audioOn()) SproutAudio.levelUp(); }
+    function playPop() { if (audioOn()) SproutAudio.pop(); }
+
+    function speakPrompt() {
+        if (!audioOn() || !currentPart) return;
+        SproutAudio.init();
+
+        if (langMode === 'en') {
+            SproutAudio.speak(currentPart.en, 'en');
+        } else if (langMode === 'zh') {
+            SproutAudio.speak(currentPart.zh, 'zh');
+        } else {
+            SproutAudio.speak(currentPart.en, 'en');
+            setTimeout(function() {
+                SproutAudio.speak(currentPart.zh, 'zh');
+            }, 1200);
+        }
+    }
+
+    function speakAnswer() {
+        if (!audioOn() || !currentPart) return;
+        SproutAudio.init();
+
+        if (langMode === 'en') {
+            SproutAudio.speak(currentPart.en, 'en');
+        } else if (langMode === 'zh') {
+            SproutAudio.speak(currentPart.zh, 'zh');
+        } else {
+            SproutAudio.speak(currentPart.en, 'en');
+            setTimeout(function() {
+                SproutAudio.speak(currentPart.zh, 'zh');
+            }, 1000);
+        }
+    }
+
+    // =========================================================================
+    // Game Logic
+    // =========================================================================
+    function pickPart() {
+        if (usedIndices.length >= BODY_PARTS.length - 2) {
+            usedIndices = [];
+        }
+        var idx;
+        var attempts = 0;
+        do {
+            idx = PuddleUtils.randInt(0, BODY_PARTS.length - 1);
+            attempts++;
+        } while (usedIndices.includes(idx) && attempts < 100);
+        usedIndices.push(idx);
+        return BODY_PARTS[idx];
+    }
+
+    function generateDistractors(correctPart) {
+        var distractorSet = [correctPart];
+        var pool = PuddleUtils.shuffle(BODY_PARTS.filter(function(p) {
+            return p.en !== correctPart.en;
+        }));
+        for (var i = 0; i < pool.length && distractorSet.length < 4; i++) {
+            distractorSet.push(pool[i]);
+        }
+        return PuddleUtils.shuffle(distractorSet);
+    }
+
+    function generateRound() {
+        answered = false;
+        roundWrong = 0;
+
+        currentPart = pickPart();
+        choices = generateDistractors(currentPart);
+        renderRound();
+
+        // Auto-speak
+        if (audioOn()) {
+            setTimeout(function() { speakPrompt(); }, 400);
+        }
+    }
+
+    function onChoose(index) {
+        if (answered) return;
+        var cards = document.querySelectorAll('.choice-card');
+        if (cards[index].classList.contains('disabled')) return;
+        PuddleUtils.markPlayed();
+        SproutAudio.init();
+        playPop();
+        answered = true;
+
+        var chosen = choices[index];
+
+        if (chosen.en === currentPart.en) {
+            // Correct!
+            cards[index].classList.add('correct');
+            streak++;
+            totalCorrect++;
+            if (roundWrong === 0) roundFirstTry++;
+            playCorrect();
+            PuddleCharacter.correct();
+            updateStreak();
+
+            // Speak the body part name
+            setTimeout(function() { speakAnswer(); }, 300);
+
+            // Milestone particles
+            if (streak > 0 && streak % 5 === 0) {
+                setTimeout(function() {
+                    playMilestone();
+                    spawnParticles();
+                }, 300);
+            }
+
+            roundNumber++;
+            if (roundNumber >= TOTAL_ROUNDS) {
+                setTimeout(function() { showComplete(); }, 1400);
+            } else {
+                setTimeout(function() { generateRound(); }, 1400);
+            }
+        } else {
+            // Wrong — disable this choice, let user try again
+            cards[index].classList.add('wrong');
+            cards[index].classList.add('disabled');
+            streak = 0;
+            totalWrong++;
+            PuddleCharacter.wrong();
+            roundWrong++;
+
+            // Escalating wrong sounds
+            try {
+                if (audioOn()) {
+                    if (roundWrong >= 3) SproutAudio.wrongBonk();
+                    else if (roundWrong >= 2) SproutAudio.wrongFunny();
+                    else SproutAudio.wrong();
+                }
+            } catch(e) { /* don't let audio break the game */ }
+
+            updateStreak();
+
+            // Count remaining enabled choices
+            var remaining = document.querySelectorAll('.choice-card:not(.disabled)');
+            if (remaining.length <= 1) {
+                // Only 1 left — reveal with gentle nudge effect
+                answered = true;
+
+                // Replay audio prompt
+                if (audioOn()) setTimeout(function() { speakPrompt(); }, 500);
+
+                setTimeout(function() {
+                    remaining.forEach(function(c) { c.classList.add('reveal'); });
+                    // Show encouragement message
+                    var msg = document.createElement('div');
+                    msg.className = 'reveal-message';
+                    var encouragements = ['There it is!', 'That\'s the one!', 'Found it!', 'Right here!'];
+                    msg.textContent = '\u{1F446} ' + encouragements[Math.floor(Math.random() * encouragements.length)];
+                    document.getElementById('game-container').appendChild(msg);
+                    setTimeout(function() { msg.remove(); }, 2200);
+                }, 400);
+
+                roundNumber++;
+                if (roundNumber >= TOTAL_ROUNDS) {
+                    setTimeout(function() { showComplete(); }, 2500);
+                } else {
+                    setTimeout(function() { generateRound(); }, 2500);
+                }
+            } else {
+                // More choices remain — allow another pick
+                answered = false;
+                // Replay audio prompt
+                if (audioOn()) setTimeout(function() { speakPrompt(); }, 500);
+            }
+        }
+    }
+
+    function updateStreak() {
+        document.getElementById('streak').textContent = streak;
+    }
+
+    // =========================================================================
+    // Complete Screen
+    // =========================================================================
+    function showComplete() {
+        if (audioOn()) SproutAudio.win();
+
+        var accuracy = TOTAL_ROUNDS > 0 ? roundFirstTry / TOTAL_ROUNDS : 0;
+        var stars = accuracy >= 0.9 ? 3 : accuracy >= 0.6 ? 2 : 1;
+        var starStr = '';
+        for (var i = 0; i < stars; i++) starStr += '\u2B50';
+        for (var j = stars; j < 3; j++) starStr += '\u2606';
+
+        document.getElementById('score-stars').textContent = starStr;
+        document.getElementById('score-big').textContent = roundFirstTry + ' / ' + TOTAL_ROUNDS;
+        document.getElementById('score-label').textContent = 'correct on first try';
+
+        var messages = [
+            'You know your body parts!',
+            'Amazing vocabulary!',
+            'Great learning!',
+            'Body expert!'
+        ];
+        document.getElementById('complete-msg').textContent = messages[Math.floor(Math.random() * messages.length)];
+        document.getElementById('complete-screen').style.display = 'flex';
+
+        spawnParticles();
+    }
+
+    function restartGame() {
+        document.getElementById('complete-screen').style.display = 'none';
+        document.getElementById('start-screen').style.display = 'flex';
+    }
+
+    // =========================================================================
+    // Rendering
+    // =========================================================================
+    function getLabel(part) {
+        if (langMode === 'en') return part.en;
+        if (langMode === 'zh') return part.zh;
+        return part.en + ' / ' + part.zh;
+    }
+
+    function renderRound() {
+        // Prompt
+        var labelEl = document.getElementById('prompt-label');
+        var subEl = document.getElementById('prompt-sub');
+
+        if (langMode === 'en') {
+            labelEl.textContent = 'Where is the ' + currentPart.en + '?';
+            subEl.textContent = '';
+        } else if (langMode === 'zh') {
+            labelEl.textContent = '\u54EA\u91CC\u662F' + currentPart.zh + '\uFF1F';
+            subEl.textContent = currentPart.zhPinyin;
+        } else {
+            labelEl.textContent = 'Where is the ' + currentPart.en + '?';
+            subEl.textContent = '\u54EA\u91CC\u662F' + currentPart.zh + '\uFF1F (' + currentPart.zhPinyin + ')';
+        }
+
+        // Round counter
+        document.getElementById('round-counter').textContent = (roundNumber + 1) + ' / ' + TOTAL_ROUNDS;
+
+        // Grid
+        var grid = document.getElementById('choices-grid');
+        grid.innerHTML = '';
+
+        choices.forEach(function(part, i) {
+            var card = document.createElement('div');
+            card.className = 'choice-card';
+            card.onclick = function() { onChoose(i); };
+
+            var html = '<div class="choice-emoji">' + part.emoji + '</div>';
+            html += '<div class="choice-label">' + getLabel(part) + '</div>';
+
+            card.innerHTML = html;
+            grid.appendChild(card);
+        });
+    }
+
+    // =========================================================================
+    // Particles
+    // =========================================================================
+    function spawnParticles() {
+        var container = document.getElementById('game-container');
+        var emojis = ['\u2B50', '\u{1F31F}', '\u2728', '\u{1F49A}', '\u{1F33F}', '\u{1F33B}'];
+        for (var i = 0; i < 8; i++) {
+            var p = document.createElement('div');
+            p.className = 'particle';
+            p.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+            p.style.left = (30 + Math.random() * 60) + '%';
+            p.style.top = (30 + Math.random() * 40) + '%';
+            p.style.setProperty('--dx', (Math.random() - 0.5) * 200 + 'px');
+            p.style.setProperty('--dy', -(50 + Math.random() * 150) + 'px');
+            container.appendChild(p);
+            setTimeout(function(el) { return function() { el.remove(); }; }(p), 1000);
+        }
+    }
+
+    // =========================================================================
+    // Toggles
+    // =========================================================================
+    function toggleAudio() {
+        var btn = document.getElementById('toggle-audio');
+        btn.classList.toggle('active');
+        var on = btn.classList.contains('active');
+        localStorage.setItem('ls-audio', on ? 'on' : 'off');
+        if (on) SproutAudio.init();
+    }
+
+    function toggleStartLang(mode) {
+        langMode = mode;
+        document.getElementById('start-lang-en').classList.toggle('active', mode === 'en');
+        document.getElementById('start-lang-zh').classList.toggle('active', mode === 'zh');
+        document.getElementById('start-lang-both').classList.toggle('active', mode === 'both');
+    }
+
+    function switchLang(mode) {
+        langMode = mode;
+        document.getElementById('lang-en').classList.toggle('active', mode === 'en');
+        document.getElementById('lang-zh').classList.toggle('active', mode === 'zh');
+        document.getElementById('lang-both').classList.toggle('active', mode === 'both');
+        if (currentPart) renderRound();
+        if (audioOn() && currentPart) {
+            setTimeout(function() { speakPrompt(); }, 200);
+        }
+    }
+
+    // =========================================================================
+    // Start
+    // =========================================================================
+    function startGame() {
+        SproutAudio.init();
+        document.getElementById('start-screen').style.display = 'none';
+        document.getElementById('complete-screen').style.display = 'none';
+
+        streak = 0;
+        totalCorrect = 0;
+        totalWrong = 0;
+        roundNumber = 0;
+        roundFirstTry = 0;
+        usedIndices = [];
+
+        // Set header lang tabs to match start selection
+        document.getElementById('lang-en').classList.toggle('active', langMode === 'en');
+        document.getElementById('lang-zh').classList.toggle('active', langMode === 'zh');
+        document.getElementById('lang-both').classList.toggle('active', langMode === 'both');
+
+        updateStreak();
+        generateRound();
+    }
+    </script>
+</body>
+</html>

@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="description" content="Put the pictures in order to tell a story! Teaches sequencing and narrative skills in English and Chinese. Free for kids.">
+    <link rel="canonical" href="https://littlepuddle.kids/story-sequence.html">
+    <link rel="icon" href="favicon.ico">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Story Sequence - Little Puddle">
+    <meta property="og:description" content="Put the pictures in order to tell a story! Teaches sequencing and narrative skills in English and Chinese.">
+    <meta property="og:url" content="https://littlepuddle.kids/story-sequence.html">
+    <meta property="og:image" content="https://littlepuddle.kids/assets/thumbnails/story-sequence.png">
+    <meta property="og:site_name" content="Little Puddle">
+    <meta name="twitter:card" content="summary_large_image">
+    <title>Little Puddle - Story Sequence</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Paytone+One&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="puddle-ui.css">
+    <style>
+        /* Pill-tabs: right-align in header */
+        .pill-tabs {
+            justify-content: flex-end;
+        }
+
+        /* Story title area */
+        .story-title-area {
+            text-align: center;
+            padding: 8px 0;
+        }
+
+        .story-title-en {
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--lp-dark);
+            font-family: 'Paytone One', sans-serif;
+        }
+
+        .story-title-zh {
+            font-size: 18px;
+            color: var(--lp-text);
+            margin-top: 2px;
+        }
+
+        .story-prompt {
+            font-size: 14px;
+            color: var(--lp);
+            font-weight: 600;
+            margin-top: 6px;
+        }
+
+        /* Round counter */
+        .round-display {
+            text-align: center;
+            font-size: 14px;
+            color: var(--lp-text);
+            font-weight: 600;
+        }
+
+        /* Scrambled cards area */
+        .scrambled-area {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            padding: 8px 0;
+            min-height: 110px;
+        }
+
+        .story-card {
+            background: var(--lp-light);
+            border: 3px solid var(--lp-mid);
+            border-radius: 16px;
+            padding: 10px 12px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-width: 80px;
+            max-width: 140px;
+            flex: 1 1 0;
+        }
+
+        .story-card:active:not(.disabled):not(.placed) {
+            transform: scale(0.93);
+        }
+
+        .story-card .card-emoji {
+            font-size: 40px;
+            line-height: 1.1;
+        }
+
+        .story-card .card-desc {
+            font-size: 12px;
+            color: var(--lp-dark);
+            font-weight: 600;
+            margin-top: 4px;
+            line-height: 1.2;
+        }
+
+        .story-card .card-desc-zh {
+            font-size: 11px;
+            color: var(--lp-text);
+            margin-top: 1px;
+            line-height: 1.2;
+        }
+
+        .story-card.placed {
+            opacity: 0.3;
+            transform: scale(0.9);
+            pointer-events: none;
+            border-style: dashed;
+        }
+
+        .story-card.wrong-shake {
+            animation: cardShake 0.4s ease-in-out;
+            border-color: #ef5350;
+            background: #ffcdd2;
+        }
+
+        @keyframes cardShake {
+            0%, 100% { transform: translateX(0); }
+            15% { transform: translateX(-8px); }
+            30% { transform: translateX(8px); }
+            45% { transform: translateX(-6px); }
+            60% { transform: translateX(6px); }
+            75% { transform: translateX(-3px); }
+            90% { transform: translateX(3px); }
+        }
+
+        /* Separator */
+        .separator {
+            text-align: center;
+            font-size: 13px;
+            color: var(--lp-text);
+            font-weight: 600;
+            padding: 4px 0;
+            opacity: 0.7;
+        }
+
+        /* Answer slots area */
+        .slots-area {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            padding: 8px 0;
+            min-height: 110px;
+        }
+
+        .answer-slot {
+            background: rgba(255, 255, 255, 0.6);
+            border: 3px dashed var(--lp-mid);
+            border-radius: 16px;
+            padding: 10px 12px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-width: 80px;
+            max-width: 140px;
+            flex: 1 1 0;
+            transition: all 0.3s;
+        }
+
+        .answer-slot .slot-number {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--lp-mid);
+            font-family: 'Paytone One', sans-serif;
+        }
+
+        .answer-slot.filled {
+            background: var(--lp-light);
+            border: 3px solid var(--lp-btn2);
+            animation: slotFill 0.35s ease;
+        }
+
+        .answer-slot.filled .slot-number {
+            display: none;
+        }
+
+        .answer-slot.filled .card-emoji {
+            font-size: 40px;
+            line-height: 1.1;
+        }
+
+        .answer-slot.filled .card-desc {
+            font-size: 12px;
+            color: var(--lp-dark);
+            font-weight: 600;
+            margin-top: 4px;
+            line-height: 1.2;
+        }
+
+        .answer-slot.filled .card-desc-zh {
+            font-size: 11px;
+            color: var(--lp-text);
+            margin-top: 1px;
+            line-height: 1.2;
+        }
+
+        .answer-slot.next-slot {
+            border-color: var(--lp-btn);
+            box-shadow: 0 0 0 3px var(--lp-shadow);
+        }
+
+        @keyframes slotFill {
+            0% { transform: scale(0.8); opacity: 0.5; }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        /* Story review after completing a story */
+        .story-review {
+            text-align: center;
+            padding: 16px;
+            animation: reviewFade 0.5s ease;
+        }
+
+        .story-review .review-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--lp-dark);
+            margin-bottom: 12px;
+        }
+
+        .story-review .review-cards {
+            display: flex;
+            gap: 6px;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .story-review .review-card {
+            text-align: center;
+            flex: 1 1 0;
+            max-width: 120px;
+        }
+
+        .story-review .review-arrow {
+            font-size: 20px;
+            color: var(--lp-btn2);
+            padding-top: 10px;
+            flex-shrink: 0;
+        }
+
+        .story-review .review-emoji {
+            font-size: 32px;
+        }
+
+        .story-review .review-desc {
+            font-size: 11px;
+            color: var(--lp-dark);
+            font-weight: 600;
+            margin-top: 2px;
+        }
+
+        @keyframes reviewFade {
+            0% { opacity: 0; transform: translateY(10px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Complete screen */
+        .complete-screen {
+            display: none;
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, var(--lp-light), var(--lp-mid));
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 50;
+            text-align: center;
+            padding: 24px;
+            border-radius: 24px;
+        }
+
+        .complete-screen.show {
+            display: flex;
+        }
+
+        .complete-emoji {
+            font-size: 72px;
+            margin-bottom: 12px;
+            animation: celebPop 0.5s ease;
+        }
+
+        .complete-title {
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--lp-dark);
+            margin-bottom: 8px;
+            font-family: 'Paytone One', sans-serif;
+        }
+
+        .complete-subtitle {
+            font-size: 18px;
+            color: var(--lp-text);
+            margin-bottom: 4px;
+        }
+
+        .complete-stats {
+            font-size: 15px;
+            color: var(--lp);
+            margin-bottom: 24px;
+        }
+
+        @keyframes celebPop {
+            0% { transform: scale(0); opacity: 0; }
+            50% { transform: scale(1.3); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        /* Start screen background */
+        #start-screen {
+            background: url('assets/thumbnails/story-sequence.png') center/cover no-repeat,
+                        linear-gradient(180deg, #fce4ec, #f8bbd0, #f48fb1);
+        }
+    </style>
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"WebApplication","name":"Story Sequence","url":"https://littlepuddle.kids/story-sequence.html","applicationCategory":"EducationalApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"audience":{"@type":"EducationalAudience","educationalRole":"student"},"inLanguage":"en","description":"Put the pictures in order to tell a story! Teaches sequencing and narrative skills in English and Chinese.","isPartOf":{"@type":"WebSite","name":"Little Puddle","url":"https://littlepuddle.kids"}}
+    </script>
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Little Puddle","item":"https://littlepuddle.kids/"},{"@type":"ListItem","position":2,"name":"Story Sequence","item":"https://littlepuddle.kids/story-sequence.html"}]}
+    </script>
+    <script defer src="https://analytics.littlepuddle.kids/script.js" data-website-id="b0a50373-68b3-4688-bfe0-3c76820a08f6"></script>
+</head>
+<body class="lp-pink">
+    <a class="home-logo" onclick="PuddleUtils.confirmExit()"><img src="assets/logo-96.png" alt="">Little Puddle</a>
+    <div id="game-container" class="game-container">
+        <!-- Start Screen -->
+        <div id="start-screen">
+            <img class="start-character" src="assets/character/waving.png" alt="">
+            <div class="start-card">
+                <h1>Story Sequence</h1>
+                <p class="subtitle">Put the pictures in order to tell a story!</p>
+                <button class="btn" onclick="startGame()">Start</button>
+            </div>
+        </div>
+
+        <!-- Header -->
+        <div class="header">
+            <div class="round-display" id="round-label">Story 1 of 8</div>
+            <div class="pill-tabs">
+                <button class="pill-tab active" id="toggle-audio" onclick="toggleAudio()"><img src="assets/icons/speaker.png" alt="Audio" style="width:24px;height:24px;vertical-align:middle"></button>
+            </div>
+        </div>
+
+        <!-- Story title -->
+        <div class="story-title-area">
+            <div class="story-title-en" id="story-title-en"></div>
+            <div class="story-title-zh" id="story-title-zh"></div>
+            <div class="story-prompt">Tap the cards in the right order!</div>
+        </div>
+
+        <!-- Scrambled cards -->
+        <div class="scrambled-area" id="scrambled-area"></div>
+
+        <!-- Separator -->
+        <div class="separator">&darr; Place them here &darr;</div>
+
+        <!-- Answer slots -->
+        <div class="slots-area" id="slots-area"></div>
+
+        <!-- Story review (shown briefly after completing a story) -->
+        <div id="story-review" style="display:none"></div>
+
+        <!-- Complete Screen -->
+        <div class="complete-screen" id="complete-screen">
+            <div class="complete-emoji">🏆</div>
+            <div class="complete-title">Amazing!</div>
+            <div class="complete-subtitle" id="complete-msg">You told all the stories!</div>
+            <div class="complete-stats" id="complete-stats"></div>
+            <button class="btn" onclick="resetGame()">Play Again</button>
+        </div>
+    </div>
+
+    <script src="speech-lookup.js"></script>
+    <script src="audio-engine.js"></script>
+    <script src="puddle-utils.js"></script>
+    <script src="puddle-ui.js"></script>
+    <script src="puddle-character.js"></script>
+    <script>
+    // =========================================================================
+    // Story Data
+    // =========================================================================
+    const STORIES = [
+        {
+            title: 'Making a Cake',
+            titleZh: '做蛋糕',
+            cards: [
+                { emoji: '🥚🥛🧈', desc: 'Get the ingredients', descZh: '准备材料' },
+                { emoji: '🥣', desc: 'Mix them together', descZh: '搅拌在一起' },
+                { emoji: '🔥', desc: 'Bake in the oven', descZh: '放进烤箱' },
+                { emoji: '🎂', desc: 'The cake is ready!', descZh: '蛋糕做好了！' },
+            ]
+        },
+        {
+            title: 'Planting a Flower',
+            titleZh: '种花',
+            cards: [
+                { emoji: '🕳️', desc: 'Dig a hole', descZh: '挖一个洞' },
+                { emoji: '🌰', desc: 'Plant the seed', descZh: '种下种子' },
+                { emoji: '💧', desc: 'Water it', descZh: '浇水' },
+                { emoji: '🌸', desc: 'The flower blooms!', descZh: '花开了！' },
+            ]
+        },
+        {
+            title: 'Going to School',
+            titleZh: '上学',
+            cards: [
+                { emoji: '⏰', desc: 'Wake up', descZh: '起床' },
+                { emoji: '🪥', desc: 'Brush your teeth', descZh: '刷牙' },
+                { emoji: '🎒', desc: 'Pack your bag', descZh: '整理书包' },
+                { emoji: '🚌', desc: 'Take the bus', descZh: '坐公共汽车' },
+            ]
+        },
+        {
+            title: 'Building a Snowman',
+            titleZh: '堆雪人',
+            cards: [
+                { emoji: '❄️', desc: 'It snows', descZh: '下雪了' },
+                { emoji: '⛄', desc: 'Roll the snow', descZh: '滚雪球' },
+                { emoji: '🥕', desc: 'Add the nose', descZh: '放上鼻子' },
+                { emoji: '🧣', desc: 'Add the scarf', descZh: '围上围巾' },
+            ]
+        },
+        {
+            title: 'Cooking Noodles',
+            titleZh: '煮面条',
+            cards: [
+                { emoji: '🫗', desc: 'Boil water', descZh: '烧水' },
+                { emoji: '🍝', desc: 'Add noodles', descZh: '放入面条' },
+                { emoji: '🥢', desc: 'Stir and cook', descZh: '搅拌煮熟' },
+                { emoji: '🍜', desc: 'Serve and eat!', descZh: '盛出来吃！' },
+            ]
+        },
+        {
+            title: 'Getting Ready for Bed',
+            titleZh: '准备睡觉',
+            cards: [
+                { emoji: '🛁', desc: 'Take a bath', descZh: '洗澡' },
+                { emoji: '🪥', desc: 'Brush your teeth', descZh: '刷牙' },
+                { emoji: '📖', desc: 'Read a story', descZh: '读故事' },
+                { emoji: '😴', desc: 'Fall asleep', descZh: '睡着了' },
+            ]
+        },
+        {
+            title: 'A Rainy Day',
+            titleZh: '下雨天',
+            cards: [
+                { emoji: '☁️', desc: 'Clouds gather', descZh: '乌云聚集' },
+                { emoji: '🌧️', desc: 'It starts raining', descZh: '开始下雨' },
+                { emoji: '☂️', desc: 'Open the umbrella', descZh: '打开雨伞' },
+                { emoji: '🌈', desc: 'A rainbow appears!', descZh: '彩虹出现了！' },
+            ]
+        },
+        {
+            title: 'Growing Up',
+            titleZh: '长大',
+            cards: [
+                { emoji: '👶', desc: 'A baby', descZh: '婴儿' },
+                { emoji: '🧒', desc: 'A child', descZh: '小孩' },
+                { emoji: '🧑', desc: 'A teenager', descZh: '青少年' },
+                { emoji: '🧑‍🦳', desc: 'An adult', descZh: '大人' },
+            ]
+        },
+    ];
+
+    const TOTAL_STORIES = STORIES.length;
+    const SLOT_LABELS = ['1st', '2nd', '3rd', '4th'];
+
+    // =========================================================================
+    // State
+    // =========================================================================
+    (function(){
+        const saved = localStorage.getItem('ls-audio');
+        if (saved === 'off') {
+            document.addEventListener('DOMContentLoaded', () => {
+                const btn = document.getElementById('toggle-audio');
+                if (btn) btn.classList.remove('active');
+            });
+        }
+    })();
+
+    let storyOrder = [];          // shuffled story indices
+    let storyIndex = 0;           // current position in storyOrder
+    let currentStory = null;
+    let scrambledIndices = [];     // card indices in scrambled display order
+    let nextSlot = 0;             // next slot to fill (0-based)
+    let totalCorrect = 0;
+    let totalWrong = 0;
+    let firstTryCount = 0;
+    let storyWrong = 0;
+    let locked = false;
+
+    const showAudio = () => document.getElementById('toggle-audio').classList.contains('active');
+
+    // Audio helpers
+    function playCorrect() { if (showAudio()) SproutAudio.correct(); }
+    function playWrong() { if (showAudio()) SproutAudio.wrong(); }
+    function playMilestone() { if (showAudio()) SproutAudio.levelUp(); }
+    function playPop() { if (showAudio()) SproutAudio.pop(); }
+
+    // =========================================================================
+    // Game Logic
+    // =========================================================================
+    function loadStory() {
+        locked = false;
+        storyWrong = 0;
+        nextSlot = 0;
+
+        currentStory = STORIES[storyOrder[storyIndex]];
+        // Scramble cards: create index array and shuffle
+        scrambledIndices = PuddleUtils.shuffle([...Array(currentStory.cards.length).keys()]);
+
+        renderStory();
+    }
+
+    function onCardTap(scrambledPos) {
+        if (locked) return;
+        const cards = document.querySelectorAll('.story-card');
+        const card = cards[scrambledPos];
+        if (!card || card.classList.contains('placed')) return;
+
+        PuddleUtils.markPlayed();
+        SproutAudio.init();
+        playPop();
+
+        // The original index of the tapped card
+        const originalIndex = scrambledIndices[scrambledPos];
+
+        // Check if this is the correct next card
+        if (originalIndex === nextSlot) {
+            // Correct!
+            totalCorrect++;
+            card.classList.add('placed');
+
+            // Fill the slot
+            fillSlot(nextSlot, currentStory.cards[originalIndex]);
+            nextSlot++;
+
+            playCorrect();
+            PuddleCharacter.correct();
+
+            // Check if story is complete
+            if (nextSlot >= currentStory.cards.length) {
+                locked = true;
+                if (storyWrong === 0) firstTryCount++;
+
+                // Brief celebration then show review
+                setTimeout(() => {
+                    playMilestone();
+                    spawnParticles();
+                    showStoryReview();
+                }, 500);
+
+                // Move to next story or complete
+                setTimeout(() => {
+                    storyIndex++;
+                    if (storyIndex >= TOTAL_STORIES) {
+                        showCompleteScreen();
+                    } else {
+                        loadStory();
+                    }
+                }, 3000);
+            }
+        } else {
+            // Wrong order!
+            totalWrong++;
+            storyWrong++;
+            PuddleCharacter.wrong();
+
+            // Shake the card
+            card.classList.add('wrong-shake');
+            locked = true;
+
+            try {
+                if (showAudio()) {
+                    if (storyWrong >= 3) SproutAudio.wrongBonk();
+                    else if (storyWrong >= 2) SproutAudio.wrongFunny();
+                    else SproutAudio.wrong();
+                }
+            } catch(e) { /* don't let audio break the game */ }
+
+            setTimeout(() => {
+                card.classList.remove('wrong-shake');
+                locked = false;
+            }, 500);
+        }
+    }
+
+    function fillSlot(slotIndex, cardData) {
+        const slots = document.querySelectorAll('.answer-slot');
+        const slot = slots[slotIndex];
+        if (!slot) return;
+
+        slot.classList.add('filled');
+        slot.innerHTML =
+            '<div class="card-emoji">' + cardData.emoji + '</div>' +
+            '<div class="card-desc">' + cardData.desc + '</div>' +
+            '<div class="card-desc-zh">' + cardData.descZh + '</div>';
+
+        // Update next-slot highlight
+        updateSlotHighlight();
+    }
+
+    function updateSlotHighlight() {
+        const slots = document.querySelectorAll('.answer-slot');
+        slots.forEach((slot, i) => {
+            slot.classList.toggle('next-slot', i === nextSlot && !slot.classList.contains('filled'));
+        });
+    }
+
+    // =========================================================================
+    // Rendering
+    // =========================================================================
+    function renderStory() {
+        // Round label
+        document.getElementById('round-label').textContent =
+            'Story ' + (storyIndex + 1) + ' of ' + TOTAL_STORIES;
+
+        // Story title
+        document.getElementById('story-title-en').textContent = currentStory.title;
+        document.getElementById('story-title-zh').textContent = currentStory.titleZh;
+
+        // Hide review
+        document.getElementById('story-review').style.display = 'none';
+
+        // Scrambled cards
+        const scrambledArea = document.getElementById('scrambled-area');
+        scrambledArea.innerHTML = '';
+
+        scrambledIndices.forEach((origIdx, displayPos) => {
+            const cardData = currentStory.cards[origIdx];
+            const card = document.createElement('div');
+            card.className = 'story-card';
+            card.onclick = () => onCardTap(displayPos);
+            card.innerHTML =
+                '<div class="card-emoji">' + cardData.emoji + '</div>' +
+                '<div class="card-desc">' + cardData.desc + '</div>' +
+                '<div class="card-desc-zh">' + cardData.descZh + '</div>';
+            scrambledArea.appendChild(card);
+        });
+
+        // Answer slots
+        const slotsArea = document.getElementById('slots-area');
+        slotsArea.innerHTML = '';
+
+        for (let i = 0; i < currentStory.cards.length; i++) {
+            const slot = document.createElement('div');
+            slot.className = 'answer-slot';
+            slot.innerHTML = '<div class="slot-number">' + SLOT_LABELS[i] + '</div>';
+            slotsArea.appendChild(slot);
+        }
+
+        updateSlotHighlight();
+    }
+
+    function showStoryReview() {
+        const review = document.getElementById('story-review');
+        review.style.display = 'block';
+        review.className = 'story-review';
+
+        let html = '<div class="review-title">' + currentStory.title + ' \u2014 ' + currentStory.titleZh + '</div>';
+        html += '<div class="review-cards">';
+        currentStory.cards.forEach((card, i) => {
+            if (i > 0) {
+                html += '<div class="review-arrow">\u27A1</div>';
+            }
+            html += '<div class="review-card">' +
+                '<div class="review-emoji">' + card.emoji + '</div>' +
+                '<div class="review-desc">' + card.desc + '</div>' +
+                '</div>';
+        });
+        html += '</div>';
+        review.innerHTML = html;
+    }
+
+    // =========================================================================
+    // Complete Screen
+    // =========================================================================
+    function showCompleteScreen() {
+        const total = totalCorrect + totalWrong;
+        const accuracy = total > 0 ? Math.round((totalCorrect / total) * 100) : 100;
+        const ftPct = Math.round((firstTryCount / TOTAL_STORIES) * 100);
+
+        document.getElementById('complete-stats').textContent =
+            firstTryCount + ' of ' + TOTAL_STORIES + ' stories perfect (' + ftPct + '%)';
+
+        const screen = document.getElementById('complete-screen');
+        screen.classList.add('show');
+
+        playMilestone();
+        spawnParticles();
+    }
+
+    // =========================================================================
+    // Particles
+    // =========================================================================
+    function spawnParticles() {
+        const container = document.getElementById('game-container');
+        const emojis = ['\u2B50', '\u{1F31F}', '\u2728', '\u{1F389}', '\u{1F3C6}', '\u{1F4AB}'];
+        for (let i = 0; i < 8; i++) {
+            const p = document.createElement('div');
+            p.className = 'particle';
+            p.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+            p.style.left = (30 + Math.random() * 60) + '%';
+            p.style.top = (30 + Math.random() * 40) + '%';
+            p.style.setProperty('--dx', (Math.random() - 0.5) * 200 + 'px');
+            p.style.setProperty('--dy', -(50 + Math.random() * 150) + 'px');
+            container.appendChild(p);
+            setTimeout(() => p.remove(), 1000);
+        }
+    }
+
+    // =========================================================================
+    // Toggles
+    // =========================================================================
+    function toggleAudio() {
+        const btn = document.getElementById('toggle-audio');
+        btn.classList.toggle('active');
+        const on = btn.classList.contains('active');
+        localStorage.setItem('ls-audio', on ? 'on' : 'off');
+        if (on) SproutAudio.init();
+    }
+
+    // =========================================================================
+    // Start / Reset
+    // =========================================================================
+    function startGame() {
+        SproutAudio.init();
+        document.getElementById('start-screen').style.display = 'none';
+        document.getElementById('complete-screen').classList.remove('show');
+
+        totalCorrect = 0;
+        totalWrong = 0;
+        firstTryCount = 0;
+        storyIndex = 0;
+
+        // Shuffle story order
+        storyOrder = PuddleUtils.shuffle([...Array(TOTAL_STORIES).keys()]);
+
+        loadStory();
+    }
+
+    function resetGame() {
+        document.getElementById('complete-screen').classList.remove('show');
+
+        totalCorrect = 0;
+        totalWrong = 0;
+        firstTryCount = 0;
+        storyIndex = 0;
+
+        storyOrder = PuddleUtils.shuffle([...Array(TOTAL_STORIES).keys()]);
+        loadStory();
+    }
+    </script>
+</body>
+</html>
