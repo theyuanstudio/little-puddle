@@ -218,7 +218,7 @@ function speakLetter() {
     const l = LETTERS[currentIndex];
     const letter = getDisplayLetter();
     SproutAudio.speak(letter, 'en');
-    setTimeout(() => SproutAudio.speak(`${letter} is for ${l.word}`, 'en'), 600);
+    setTimeout(() => SproutAudio.speak(`${letter} is for ${l.word}`, 'en'), 1200);
 }
 
 function getDisplayLetter() {
