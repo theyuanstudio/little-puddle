@@ -68,15 +68,17 @@
             transition: opacity 0.3s;
         }
 
-        #start-screen, #complete-screen {
+        #complete-screen {
             position:absolute; top:0;left:0;right:0;bottom:0; background:rgba(255,255,255,0.97);
-            display:flex; flex-direction:column; align-items:center; justify-content:center; gap:16px; z-index:10;
+            display:none; flex-direction:column; align-items:center; justify-content:center; gap:16px; z-index:10;
         }
         #start-screen {
+            position:fixed;top:0;left:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:100;overflow:auto;padding:20px;
             background: url('assets/thumbnails/letter-trace.png') center/cover no-repeat,
                         linear-gradient(180deg, #e3f2fd, #bbdefb, #90caf9);
         }
-        #complete-screen { display:none; }
+        .start-character{width:80px;height:80px;margin-bottom:-48px;z-index:2;position:relative}
+        .start-card{background:rgba(255,255,255,0.92);border-radius:24px;padding:40px;padding-top:64px;display:flex;flex-direction:column;align-items:center;gap:16px;width:90%;max-width:400px;box-shadow:0 4px 24px rgba(0,0,0,0.06)}
         h1 { color:#1565c0; font-size:30px; }
         .subtitle { color:#42a5f5; font-size:17px; }
         .btn {
@@ -109,14 +111,17 @@
 <body>
 <div id="game-container">
     <div id="start-screen">
-        <h1>🔤 Letter Garden</h1>
-        <p class="subtitle">Trace letters to grow your alphabet!</p>
-        <div class="mode-toggle" style="margin-top:8px">
-            <button class="mode-btn active" onclick="setStartCase('upper')">ABC</button>
-            <button class="mode-btn" onclick="setStartCase('lower')">abc</button>
-            <button class="mode-btn" onclick="setStartCase('both')">Aa</button>
+        <img class="start-character" src="assets/character/waving.png" alt="">
+        <div class="start-card">
+            <h1>🔤 Letter Garden</h1>
+            <p class="subtitle">Trace letters to grow your alphabet!</p>
+            <div class="mode-toggle" style="margin-top:8px">
+                <button class="mode-btn active" onclick="setStartCase('upper')">ABC</button>
+                <button class="mode-btn" onclick="setStartCase('lower')">abc</button>
+                <button class="mode-btn" onclick="setStartCase('both')">Aa</button>
+            </div>
+            <button class="btn" style="margin-top:16px" onclick="startGame()">Start</button>
         </div>
-        <button class="btn" style="margin-top:16px" onclick="startGame()">Start</button>
     </div>
 
     <div id="complete-screen">
@@ -151,6 +156,7 @@
     </div>
 </div>
 
+<script src="speech-lookup.js"></script>
 <script src="audio-engine.js"></script>
 <script>
 const LETTERS = [

@@ -279,17 +279,21 @@
 
         /* Start screen */
         #start-screen {
-            position: absolute;
+            position: fixed;
             top: 0; left: 0; right: 0; bottom: 0;
-            background: url('assets/thumbnails/number-find.png') center/cover no-repeat,
-                        linear-gradient(180deg, #e8f5e9, #c8e6c9, #a5d6a7);
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            gap: 16px;
-            z-index: 30;
+            z-index: 100;
+            overflow: auto;
+            padding: 20px;
+            background: url('assets/thumbnails/number-find.png') center/cover no-repeat,
+                        linear-gradient(180deg, #e8f5e9, #c8e6c9, #a5d6a7);
         }
+
+        .start-character { width:80px;height:80px;margin-bottom:-48px;z-index:2;position:relative }
+        .start-card { background:rgba(255,255,255,0.92);border-radius:24px;padding:40px;padding-top:64px;display:flex;flex-direction:column;align-items:center;gap:16px;width:90%;max-width:400px;box-shadow:0 4px 24px rgba(0,0,0,0.06) }
 
         #start-screen h1 {
             color: #2e7d32;
@@ -360,31 +364,34 @@
     <div id="game-container">
         <!-- Start Screen -->
         <div id="start-screen">
-            <h1>🌱 Number Garden</h1>
-            <p class="subtitle">Find the right number!</p>
+            <img class="start-character" src="assets/character/waving.png" alt="">
+            <div class="start-card">
+                <h1>🌱 Number Garden</h1>
+                <p class="subtitle">Find the right number!</p>
 
-            <div class="start-label">Number Range</div>
-            <div class="range-selector">
-                <button class="range-btn active" data-min="1" data-max="20">1–20</button>
-                <button class="range-btn" data-min="1" data-max="50">1–50</button>
-                <button class="range-btn" data-min="20" data-max="100">20–100</button>
-                <button class="range-btn" data-min="1" data-max="100">1–100</button>
+                <div class="start-label">Number Range</div>
+                <div class="range-selector">
+                    <button class="range-btn active" data-min="1" data-max="20">1–20</button>
+                    <button class="range-btn" data-min="1" data-max="50">1–50</button>
+                    <button class="range-btn" data-min="20" data-max="100">20–100</button>
+                    <button class="range-btn" data-min="1" data-max="100">1–100</button>
+                </div>
+
+                <div class="start-label" style="margin-top:8px">Language</div>
+                <div class="range-selector">
+                    <button class="range-btn active" id="start-lang-en" onclick="toggleStartLang('en')">English</button>
+                    <button class="range-btn" id="start-lang-cn" onclick="toggleStartLang('cn')">中文</button>
+                    <button class="range-btn" id="start-lang-both" onclick="toggleStartLang('both')">Both</button>
+                </div>
+
+                <div class="start-label" style="margin-top:8px">Mode</div>
+                <div class="range-selector">
+                    <button class="range-btn active" id="start-mode-see" onclick="toggleStartMode('see')">👀 See</button>
+                    <button class="range-btn" id="start-mode-listen" onclick="toggleStartMode('listen')">👂 Listen</button>
+                </div>
+
+                <button class="btn" style="margin-top:12px" onclick="startGame()">Start</button>
             </div>
-
-            <div class="start-label" style="margin-top:8px">Language</div>
-            <div class="range-selector">
-                <button class="range-btn active" id="start-lang-en" onclick="toggleStartLang('en')">English</button>
-                <button class="range-btn" id="start-lang-cn" onclick="toggleStartLang('cn')">中文</button>
-                <button class="range-btn" id="start-lang-both" onclick="toggleStartLang('both')">Both</button>
-            </div>
-
-            <div class="start-label" style="margin-top:8px">Mode</div>
-            <div class="range-selector">
-                <button class="range-btn active" id="start-mode-see" onclick="toggleStartMode('see')">👀 See</button>
-                <button class="range-btn" id="start-mode-listen" onclick="toggleStartMode('listen')">👂 Listen</button>
-            </div>
-
-            <button class="btn" style="margin-top:12px" onclick="startGame()">Start</button>
         </div>
 
         <!-- Header -->
@@ -426,6 +433,7 @@
         </div>
     </div>
 
+    <script src="speech-lookup.js"></script>
     <script src="audio-engine.js"></script>
     <script>
     // =========================================================================

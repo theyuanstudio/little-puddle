@@ -1,0 +1,2492 @@
+[
+  {
+    "text": "A",
+    "lang": "en",
+    "file": "letters/a.mp3"
+  },
+  {
+    "text": "B",
+    "lang": "en",
+    "file": "letters/b.mp3"
+  },
+  {
+    "text": "C",
+    "lang": "en",
+    "file": "letters/c.mp3"
+  },
+  {
+    "text": "D",
+    "lang": "en",
+    "file": "letters/d.mp3"
+  },
+  {
+    "text": "E",
+    "lang": "en",
+    "file": "letters/e.mp3"
+  },
+  {
+    "text": "F",
+    "lang": "en",
+    "file": "letters/f.mp3"
+  },
+  {
+    "text": "G",
+    "lang": "en",
+    "file": "letters/g.mp3"
+  },
+  {
+    "text": "H",
+    "lang": "en",
+    "file": "letters/h.mp3"
+  },
+  {
+    "text": "I",
+    "lang": "en",
+    "file": "letters/i.mp3"
+  },
+  {
+    "text": "J",
+    "lang": "en",
+    "file": "letters/j.mp3"
+  },
+  {
+    "text": "K",
+    "lang": "en",
+    "file": "letters/k.mp3"
+  },
+  {
+    "text": "L",
+    "lang": "en",
+    "file": "letters/l.mp3"
+  },
+  {
+    "text": "M",
+    "lang": "en",
+    "file": "letters/m.mp3"
+  },
+  {
+    "text": "N",
+    "lang": "en",
+    "file": "letters/n.mp3"
+  },
+  {
+    "text": "O",
+    "lang": "en",
+    "file": "letters/o.mp3"
+  },
+  {
+    "text": "P",
+    "lang": "en",
+    "file": "letters/p.mp3"
+  },
+  {
+    "text": "Q",
+    "lang": "en",
+    "file": "letters/q.mp3"
+  },
+  {
+    "text": "R",
+    "lang": "en",
+    "file": "letters/r.mp3"
+  },
+  {
+    "text": "S",
+    "lang": "en",
+    "file": "letters/s.mp3"
+  },
+  {
+    "text": "T",
+    "lang": "en",
+    "file": "letters/t.mp3"
+  },
+  {
+    "text": "U",
+    "lang": "en",
+    "file": "letters/u.mp3"
+  },
+  {
+    "text": "V",
+    "lang": "en",
+    "file": "letters/v.mp3"
+  },
+  {
+    "text": "W",
+    "lang": "en",
+    "file": "letters/w.mp3"
+  },
+  {
+    "text": "X",
+    "lang": "en",
+    "file": "letters/x.mp3"
+  },
+  {
+    "text": "Y",
+    "lang": "en",
+    "file": "letters/y.mp3"
+  },
+  {
+    "text": "Z",
+    "lang": "en",
+    "file": "letters/z.mp3"
+  },
+  {
+    "text": "A is for Apple",
+    "lang": "en",
+    "file": "letter-words/a.mp3"
+  },
+  {
+    "text": "B is for Bear",
+    "lang": "en",
+    "file": "letter-words/b.mp3"
+  },
+  {
+    "text": "C is for Cat",
+    "lang": "en",
+    "file": "letter-words/c.mp3"
+  },
+  {
+    "text": "D is for Dog",
+    "lang": "en",
+    "file": "letter-words/d.mp3"
+  },
+  {
+    "text": "E is for Elephant",
+    "lang": "en",
+    "file": "letter-words/e.mp3"
+  },
+  {
+    "text": "F is for Fish",
+    "lang": "en",
+    "file": "letter-words/f.mp3"
+  },
+  {
+    "text": "G is for Grapes",
+    "lang": "en",
+    "file": "letter-words/g.mp3"
+  },
+  {
+    "text": "H is for House",
+    "lang": "en",
+    "file": "letter-words/h.mp3"
+  },
+  {
+    "text": "I is for Ice cream",
+    "lang": "en",
+    "file": "letter-words/i.mp3"
+  },
+  {
+    "text": "J is for Jellyfish",
+    "lang": "en",
+    "file": "letter-words/j.mp3"
+  },
+  {
+    "text": "K is for Kite",
+    "lang": "en",
+    "file": "letter-words/k.mp3"
+  },
+  {
+    "text": "L is for Lion",
+    "lang": "en",
+    "file": "letter-words/l.mp3"
+  },
+  {
+    "text": "M is for Moon",
+    "lang": "en",
+    "file": "letter-words/m.mp3"
+  },
+  {
+    "text": "N is for Nest",
+    "lang": "en",
+    "file": "letter-words/n.mp3"
+  },
+  {
+    "text": "O is for Orange",
+    "lang": "en",
+    "file": "letter-words/o.mp3"
+  },
+  {
+    "text": "P is for Penguin",
+    "lang": "en",
+    "file": "letter-words/p.mp3"
+  },
+  {
+    "text": "Q is for Queen",
+    "lang": "en",
+    "file": "letter-words/q.mp3"
+  },
+  {
+    "text": "R is for Rainbow",
+    "lang": "en",
+    "file": "letter-words/r.mp3"
+  },
+  {
+    "text": "S is for Star",
+    "lang": "en",
+    "file": "letter-words/s.mp3"
+  },
+  {
+    "text": "T is for Tree",
+    "lang": "en",
+    "file": "letter-words/t.mp3"
+  },
+  {
+    "text": "U is for Umbrella",
+    "lang": "en",
+    "file": "letter-words/u.mp3"
+  },
+  {
+    "text": "V is for Violin",
+    "lang": "en",
+    "file": "letter-words/v.mp3"
+  },
+  {
+    "text": "W is for Whale",
+    "lang": "en",
+    "file": "letter-words/w.mp3"
+  },
+  {
+    "text": "X is for Xylophone",
+    "lang": "en",
+    "file": "letter-words/x.mp3"
+  },
+  {
+    "text": "Y is for Yarn",
+    "lang": "en",
+    "file": "letter-words/y.mp3"
+  },
+  {
+    "text": "Z is for Zebra",
+    "lang": "en",
+    "file": "letter-words/z.mp3"
+  },
+  {
+    "text": "1",
+    "lang": "en",
+    "file": "numbers/en/1.mp3"
+  },
+  {
+    "text": "2",
+    "lang": "en",
+    "file": "numbers/en/2.mp3"
+  },
+  {
+    "text": "3",
+    "lang": "en",
+    "file": "numbers/en/3.mp3"
+  },
+  {
+    "text": "4",
+    "lang": "en",
+    "file": "numbers/en/4.mp3"
+  },
+  {
+    "text": "5",
+    "lang": "en",
+    "file": "numbers/en/5.mp3"
+  },
+  {
+    "text": "6",
+    "lang": "en",
+    "file": "numbers/en/6.mp3"
+  },
+  {
+    "text": "7",
+    "lang": "en",
+    "file": "numbers/en/7.mp3"
+  },
+  {
+    "text": "8",
+    "lang": "en",
+    "file": "numbers/en/8.mp3"
+  },
+  {
+    "text": "9",
+    "lang": "en",
+    "file": "numbers/en/9.mp3"
+  },
+  {
+    "text": "10",
+    "lang": "en",
+    "file": "numbers/en/10.mp3"
+  },
+  {
+    "text": "11",
+    "lang": "en",
+    "file": "numbers/en/11.mp3"
+  },
+  {
+    "text": "12",
+    "lang": "en",
+    "file": "numbers/en/12.mp3"
+  },
+  {
+    "text": "13",
+    "lang": "en",
+    "file": "numbers/en/13.mp3"
+  },
+  {
+    "text": "14",
+    "lang": "en",
+    "file": "numbers/en/14.mp3"
+  },
+  {
+    "text": "15",
+    "lang": "en",
+    "file": "numbers/en/15.mp3"
+  },
+  {
+    "text": "16",
+    "lang": "en",
+    "file": "numbers/en/16.mp3"
+  },
+  {
+    "text": "17",
+    "lang": "en",
+    "file": "numbers/en/17.mp3"
+  },
+  {
+    "text": "18",
+    "lang": "en",
+    "file": "numbers/en/18.mp3"
+  },
+  {
+    "text": "19",
+    "lang": "en",
+    "file": "numbers/en/19.mp3"
+  },
+  {
+    "text": "20",
+    "lang": "en",
+    "file": "numbers/en/20.mp3"
+  },
+  {
+    "text": "21",
+    "lang": "en",
+    "file": "numbers/en/21.mp3"
+  },
+  {
+    "text": "22",
+    "lang": "en",
+    "file": "numbers/en/22.mp3"
+  },
+  {
+    "text": "23",
+    "lang": "en",
+    "file": "numbers/en/23.mp3"
+  },
+  {
+    "text": "24",
+    "lang": "en",
+    "file": "numbers/en/24.mp3"
+  },
+  {
+    "text": "25",
+    "lang": "en",
+    "file": "numbers/en/25.mp3"
+  },
+  {
+    "text": "26",
+    "lang": "en",
+    "file": "numbers/en/26.mp3"
+  },
+  {
+    "text": "27",
+    "lang": "en",
+    "file": "numbers/en/27.mp3"
+  },
+  {
+    "text": "28",
+    "lang": "en",
+    "file": "numbers/en/28.mp3"
+  },
+  {
+    "text": "29",
+    "lang": "en",
+    "file": "numbers/en/29.mp3"
+  },
+  {
+    "text": "30",
+    "lang": "en",
+    "file": "numbers/en/30.mp3"
+  },
+  {
+    "text": "31",
+    "lang": "en",
+    "file": "numbers/en/31.mp3"
+  },
+  {
+    "text": "32",
+    "lang": "en",
+    "file": "numbers/en/32.mp3"
+  },
+  {
+    "text": "33",
+    "lang": "en",
+    "file": "numbers/en/33.mp3"
+  },
+  {
+    "text": "34",
+    "lang": "en",
+    "file": "numbers/en/34.mp3"
+  },
+  {
+    "text": "35",
+    "lang": "en",
+    "file": "numbers/en/35.mp3"
+  },
+  {
+    "text": "36",
+    "lang": "en",
+    "file": "numbers/en/36.mp3"
+  },
+  {
+    "text": "37",
+    "lang": "en",
+    "file": "numbers/en/37.mp3"
+  },
+  {
+    "text": "38",
+    "lang": "en",
+    "file": "numbers/en/38.mp3"
+  },
+  {
+    "text": "39",
+    "lang": "en",
+    "file": "numbers/en/39.mp3"
+  },
+  {
+    "text": "40",
+    "lang": "en",
+    "file": "numbers/en/40.mp3"
+  },
+  {
+    "text": "41",
+    "lang": "en",
+    "file": "numbers/en/41.mp3"
+  },
+  {
+    "text": "42",
+    "lang": "en",
+    "file": "numbers/en/42.mp3"
+  },
+  {
+    "text": "43",
+    "lang": "en",
+    "file": "numbers/en/43.mp3"
+  },
+  {
+    "text": "44",
+    "lang": "en",
+    "file": "numbers/en/44.mp3"
+  },
+  {
+    "text": "45",
+    "lang": "en",
+    "file": "numbers/en/45.mp3"
+  },
+  {
+    "text": "46",
+    "lang": "en",
+    "file": "numbers/en/46.mp3"
+  },
+  {
+    "text": "47",
+    "lang": "en",
+    "file": "numbers/en/47.mp3"
+  },
+  {
+    "text": "48",
+    "lang": "en",
+    "file": "numbers/en/48.mp3"
+  },
+  {
+    "text": "49",
+    "lang": "en",
+    "file": "numbers/en/49.mp3"
+  },
+  {
+    "text": "50",
+    "lang": "en",
+    "file": "numbers/en/50.mp3"
+  },
+  {
+    "text": "51",
+    "lang": "en",
+    "file": "numbers/en/51.mp3"
+  },
+  {
+    "text": "52",
+    "lang": "en",
+    "file": "numbers/en/52.mp3"
+  },
+  {
+    "text": "53",
+    "lang": "en",
+    "file": "numbers/en/53.mp3"
+  },
+  {
+    "text": "54",
+    "lang": "en",
+    "file": "numbers/en/54.mp3"
+  },
+  {
+    "text": "55",
+    "lang": "en",
+    "file": "numbers/en/55.mp3"
+  },
+  {
+    "text": "56",
+    "lang": "en",
+    "file": "numbers/en/56.mp3"
+  },
+  {
+    "text": "57",
+    "lang": "en",
+    "file": "numbers/en/57.mp3"
+  },
+  {
+    "text": "58",
+    "lang": "en",
+    "file": "numbers/en/58.mp3"
+  },
+  {
+    "text": "59",
+    "lang": "en",
+    "file": "numbers/en/59.mp3"
+  },
+  {
+    "text": "60",
+    "lang": "en",
+    "file": "numbers/en/60.mp3"
+  },
+  {
+    "text": "61",
+    "lang": "en",
+    "file": "numbers/en/61.mp3"
+  },
+  {
+    "text": "62",
+    "lang": "en",
+    "file": "numbers/en/62.mp3"
+  },
+  {
+    "text": "63",
+    "lang": "en",
+    "file": "numbers/en/63.mp3"
+  },
+  {
+    "text": "64",
+    "lang": "en",
+    "file": "numbers/en/64.mp3"
+  },
+  {
+    "text": "65",
+    "lang": "en",
+    "file": "numbers/en/65.mp3"
+  },
+  {
+    "text": "66",
+    "lang": "en",
+    "file": "numbers/en/66.mp3"
+  },
+  {
+    "text": "67",
+    "lang": "en",
+    "file": "numbers/en/67.mp3"
+  },
+  {
+    "text": "68",
+    "lang": "en",
+    "file": "numbers/en/68.mp3"
+  },
+  {
+    "text": "69",
+    "lang": "en",
+    "file": "numbers/en/69.mp3"
+  },
+  {
+    "text": "70",
+    "lang": "en",
+    "file": "numbers/en/70.mp3"
+  },
+  {
+    "text": "71",
+    "lang": "en",
+    "file": "numbers/en/71.mp3"
+  },
+  {
+    "text": "72",
+    "lang": "en",
+    "file": "numbers/en/72.mp3"
+  },
+  {
+    "text": "73",
+    "lang": "en",
+    "file": "numbers/en/73.mp3"
+  },
+  {
+    "text": "74",
+    "lang": "en",
+    "file": "numbers/en/74.mp3"
+  },
+  {
+    "text": "75",
+    "lang": "en",
+    "file": "numbers/en/75.mp3"
+  },
+  {
+    "text": "76",
+    "lang": "en",
+    "file": "numbers/en/76.mp3"
+  },
+  {
+    "text": "77",
+    "lang": "en",
+    "file": "numbers/en/77.mp3"
+  },
+  {
+    "text": "78",
+    "lang": "en",
+    "file": "numbers/en/78.mp3"
+  },
+  {
+    "text": "79",
+    "lang": "en",
+    "file": "numbers/en/79.mp3"
+  },
+  {
+    "text": "80",
+    "lang": "en",
+    "file": "numbers/en/80.mp3"
+  },
+  {
+    "text": "81",
+    "lang": "en",
+    "file": "numbers/en/81.mp3"
+  },
+  {
+    "text": "82",
+    "lang": "en",
+    "file": "numbers/en/82.mp3"
+  },
+  {
+    "text": "83",
+    "lang": "en",
+    "file": "numbers/en/83.mp3"
+  },
+  {
+    "text": "84",
+    "lang": "en",
+    "file": "numbers/en/84.mp3"
+  },
+  {
+    "text": "85",
+    "lang": "en",
+    "file": "numbers/en/85.mp3"
+  },
+  {
+    "text": "86",
+    "lang": "en",
+    "file": "numbers/en/86.mp3"
+  },
+  {
+    "text": "87",
+    "lang": "en",
+    "file": "numbers/en/87.mp3"
+  },
+  {
+    "text": "88",
+    "lang": "en",
+    "file": "numbers/en/88.mp3"
+  },
+  {
+    "text": "89",
+    "lang": "en",
+    "file": "numbers/en/89.mp3"
+  },
+  {
+    "text": "90",
+    "lang": "en",
+    "file": "numbers/en/90.mp3"
+  },
+  {
+    "text": "91",
+    "lang": "en",
+    "file": "numbers/en/91.mp3"
+  },
+  {
+    "text": "92",
+    "lang": "en",
+    "file": "numbers/en/92.mp3"
+  },
+  {
+    "text": "93",
+    "lang": "en",
+    "file": "numbers/en/93.mp3"
+  },
+  {
+    "text": "94",
+    "lang": "en",
+    "file": "numbers/en/94.mp3"
+  },
+  {
+    "text": "95",
+    "lang": "en",
+    "file": "numbers/en/95.mp3"
+  },
+  {
+    "text": "96",
+    "lang": "en",
+    "file": "numbers/en/96.mp3"
+  },
+  {
+    "text": "97",
+    "lang": "en",
+    "file": "numbers/en/97.mp3"
+  },
+  {
+    "text": "98",
+    "lang": "en",
+    "file": "numbers/en/98.mp3"
+  },
+  {
+    "text": "99",
+    "lang": "en",
+    "file": "numbers/en/99.mp3"
+  },
+  {
+    "text": "100",
+    "lang": "en",
+    "file": "numbers/en/100.mp3"
+  },
+  {
+    "text": "一",
+    "lang": "zh",
+    "file": "numbers/zh/1.mp3"
+  },
+  {
+    "text": "二",
+    "lang": "zh",
+    "file": "numbers/zh/2.mp3"
+  },
+  {
+    "text": "三",
+    "lang": "zh",
+    "file": "numbers/zh/3.mp3"
+  },
+  {
+    "text": "四",
+    "lang": "zh",
+    "file": "numbers/zh/4.mp3"
+  },
+  {
+    "text": "五",
+    "lang": "zh",
+    "file": "numbers/zh/5.mp3"
+  },
+  {
+    "text": "六",
+    "lang": "zh",
+    "file": "numbers/zh/6.mp3"
+  },
+  {
+    "text": "七",
+    "lang": "zh",
+    "file": "numbers/zh/7.mp3"
+  },
+  {
+    "text": "八",
+    "lang": "zh",
+    "file": "numbers/zh/8.mp3"
+  },
+  {
+    "text": "九",
+    "lang": "zh",
+    "file": "numbers/zh/9.mp3"
+  },
+  {
+    "text": "十",
+    "lang": "zh",
+    "file": "numbers/zh/10.mp3"
+  },
+  {
+    "text": "十一",
+    "lang": "zh",
+    "file": "numbers/zh/11.mp3"
+  },
+  {
+    "text": "十二",
+    "lang": "zh",
+    "file": "numbers/zh/12.mp3"
+  },
+  {
+    "text": "十三",
+    "lang": "zh",
+    "file": "numbers/zh/13.mp3"
+  },
+  {
+    "text": "十四",
+    "lang": "zh",
+    "file": "numbers/zh/14.mp3"
+  },
+  {
+    "text": "十五",
+    "lang": "zh",
+    "file": "numbers/zh/15.mp3"
+  },
+  {
+    "text": "十六",
+    "lang": "zh",
+    "file": "numbers/zh/16.mp3"
+  },
+  {
+    "text": "十七",
+    "lang": "zh",
+    "file": "numbers/zh/17.mp3"
+  },
+  {
+    "text": "十八",
+    "lang": "zh",
+    "file": "numbers/zh/18.mp3"
+  },
+  {
+    "text": "十九",
+    "lang": "zh",
+    "file": "numbers/zh/19.mp3"
+  },
+  {
+    "text": "二十",
+    "lang": "zh",
+    "file": "numbers/zh/20.mp3"
+  },
+  {
+    "text": "二十一",
+    "lang": "zh",
+    "file": "numbers/zh/21.mp3"
+  },
+  {
+    "text": "二十二",
+    "lang": "zh",
+    "file": "numbers/zh/22.mp3"
+  },
+  {
+    "text": "二十三",
+    "lang": "zh",
+    "file": "numbers/zh/23.mp3"
+  },
+  {
+    "text": "二十四",
+    "lang": "zh",
+    "file": "numbers/zh/24.mp3"
+  },
+  {
+    "text": "二十五",
+    "lang": "zh",
+    "file": "numbers/zh/25.mp3"
+  },
+  {
+    "text": "二十六",
+    "lang": "zh",
+    "file": "numbers/zh/26.mp3"
+  },
+  {
+    "text": "二十七",
+    "lang": "zh",
+    "file": "numbers/zh/27.mp3"
+  },
+  {
+    "text": "二十八",
+    "lang": "zh",
+    "file": "numbers/zh/28.mp3"
+  },
+  {
+    "text": "二十九",
+    "lang": "zh",
+    "file": "numbers/zh/29.mp3"
+  },
+  {
+    "text": "三十",
+    "lang": "zh",
+    "file": "numbers/zh/30.mp3"
+  },
+  {
+    "text": "三十一",
+    "lang": "zh",
+    "file": "numbers/zh/31.mp3"
+  },
+  {
+    "text": "三十二",
+    "lang": "zh",
+    "file": "numbers/zh/32.mp3"
+  },
+  {
+    "text": "三十三",
+    "lang": "zh",
+    "file": "numbers/zh/33.mp3"
+  },
+  {
+    "text": "三十四",
+    "lang": "zh",
+    "file": "numbers/zh/34.mp3"
+  },
+  {
+    "text": "三十五",
+    "lang": "zh",
+    "file": "numbers/zh/35.mp3"
+  },
+  {
+    "text": "三十六",
+    "lang": "zh",
+    "file": "numbers/zh/36.mp3"
+  },
+  {
+    "text": "三十七",
+    "lang": "zh",
+    "file": "numbers/zh/37.mp3"
+  },
+  {
+    "text": "三十八",
+    "lang": "zh",
+    "file": "numbers/zh/38.mp3"
+  },
+  {
+    "text": "三十九",
+    "lang": "zh",
+    "file": "numbers/zh/39.mp3"
+  },
+  {
+    "text": "四十",
+    "lang": "zh",
+    "file": "numbers/zh/40.mp3"
+  },
+  {
+    "text": "四十一",
+    "lang": "zh",
+    "file": "numbers/zh/41.mp3"
+  },
+  {
+    "text": "四十二",
+    "lang": "zh",
+    "file": "numbers/zh/42.mp3"
+  },
+  {
+    "text": "四十三",
+    "lang": "zh",
+    "file": "numbers/zh/43.mp3"
+  },
+  {
+    "text": "四十四",
+    "lang": "zh",
+    "file": "numbers/zh/44.mp3"
+  },
+  {
+    "text": "四十五",
+    "lang": "zh",
+    "file": "numbers/zh/45.mp3"
+  },
+  {
+    "text": "四十六",
+    "lang": "zh",
+    "file": "numbers/zh/46.mp3"
+  },
+  {
+    "text": "四十七",
+    "lang": "zh",
+    "file": "numbers/zh/47.mp3"
+  },
+  {
+    "text": "四十八",
+    "lang": "zh",
+    "file": "numbers/zh/48.mp3"
+  },
+  {
+    "text": "四十九",
+    "lang": "zh",
+    "file": "numbers/zh/49.mp3"
+  },
+  {
+    "text": "五十",
+    "lang": "zh",
+    "file": "numbers/zh/50.mp3"
+  },
+  {
+    "text": "五十一",
+    "lang": "zh",
+    "file": "numbers/zh/51.mp3"
+  },
+  {
+    "text": "五十二",
+    "lang": "zh",
+    "file": "numbers/zh/52.mp3"
+  },
+  {
+    "text": "五十三",
+    "lang": "zh",
+    "file": "numbers/zh/53.mp3"
+  },
+  {
+    "text": "五十四",
+    "lang": "zh",
+    "file": "numbers/zh/54.mp3"
+  },
+  {
+    "text": "五十五",
+    "lang": "zh",
+    "file": "numbers/zh/55.mp3"
+  },
+  {
+    "text": "五十六",
+    "lang": "zh",
+    "file": "numbers/zh/56.mp3"
+  },
+  {
+    "text": "五十七",
+    "lang": "zh",
+    "file": "numbers/zh/57.mp3"
+  },
+  {
+    "text": "五十八",
+    "lang": "zh",
+    "file": "numbers/zh/58.mp3"
+  },
+  {
+    "text": "五十九",
+    "lang": "zh",
+    "file": "numbers/zh/59.mp3"
+  },
+  {
+    "text": "六十",
+    "lang": "zh",
+    "file": "numbers/zh/60.mp3"
+  },
+  {
+    "text": "六十一",
+    "lang": "zh",
+    "file": "numbers/zh/61.mp3"
+  },
+  {
+    "text": "六十二",
+    "lang": "zh",
+    "file": "numbers/zh/62.mp3"
+  },
+  {
+    "text": "六十三",
+    "lang": "zh",
+    "file": "numbers/zh/63.mp3"
+  },
+  {
+    "text": "六十四",
+    "lang": "zh",
+    "file": "numbers/zh/64.mp3"
+  },
+  {
+    "text": "六十五",
+    "lang": "zh",
+    "file": "numbers/zh/65.mp3"
+  },
+  {
+    "text": "六十六",
+    "lang": "zh",
+    "file": "numbers/zh/66.mp3"
+  },
+  {
+    "text": "六十七",
+    "lang": "zh",
+    "file": "numbers/zh/67.mp3"
+  },
+  {
+    "text": "六十八",
+    "lang": "zh",
+    "file": "numbers/zh/68.mp3"
+  },
+  {
+    "text": "六十九",
+    "lang": "zh",
+    "file": "numbers/zh/69.mp3"
+  },
+  {
+    "text": "七十",
+    "lang": "zh",
+    "file": "numbers/zh/70.mp3"
+  },
+  {
+    "text": "七十一",
+    "lang": "zh",
+    "file": "numbers/zh/71.mp3"
+  },
+  {
+    "text": "七十二",
+    "lang": "zh",
+    "file": "numbers/zh/72.mp3"
+  },
+  {
+    "text": "七十三",
+    "lang": "zh",
+    "file": "numbers/zh/73.mp3"
+  },
+  {
+    "text": "七十四",
+    "lang": "zh",
+    "file": "numbers/zh/74.mp3"
+  },
+  {
+    "text": "七十五",
+    "lang": "zh",
+    "file": "numbers/zh/75.mp3"
+  },
+  {
+    "text": "七十六",
+    "lang": "zh",
+    "file": "numbers/zh/76.mp3"
+  },
+  {
+    "text": "七十七",
+    "lang": "zh",
+    "file": "numbers/zh/77.mp3"
+  },
+  {
+    "text": "七十八",
+    "lang": "zh",
+    "file": "numbers/zh/78.mp3"
+  },
+  {
+    "text": "七十九",
+    "lang": "zh",
+    "file": "numbers/zh/79.mp3"
+  },
+  {
+    "text": "八十",
+    "lang": "zh",
+    "file": "numbers/zh/80.mp3"
+  },
+  {
+    "text": "八十一",
+    "lang": "zh",
+    "file": "numbers/zh/81.mp3"
+  },
+  {
+    "text": "八十二",
+    "lang": "zh",
+    "file": "numbers/zh/82.mp3"
+  },
+  {
+    "text": "八十三",
+    "lang": "zh",
+    "file": "numbers/zh/83.mp3"
+  },
+  {
+    "text": "八十四",
+    "lang": "zh",
+    "file": "numbers/zh/84.mp3"
+  },
+  {
+    "text": "八十五",
+    "lang": "zh",
+    "file": "numbers/zh/85.mp3"
+  },
+  {
+    "text": "八十六",
+    "lang": "zh",
+    "file": "numbers/zh/86.mp3"
+  },
+  {
+    "text": "八十七",
+    "lang": "zh",
+    "file": "numbers/zh/87.mp3"
+  },
+  {
+    "text": "八十八",
+    "lang": "zh",
+    "file": "numbers/zh/88.mp3"
+  },
+  {
+    "text": "八十九",
+    "lang": "zh",
+    "file": "numbers/zh/89.mp3"
+  },
+  {
+    "text": "九十",
+    "lang": "zh",
+    "file": "numbers/zh/90.mp3"
+  },
+  {
+    "text": "九十一",
+    "lang": "zh",
+    "file": "numbers/zh/91.mp3"
+  },
+  {
+    "text": "九十二",
+    "lang": "zh",
+    "file": "numbers/zh/92.mp3"
+  },
+  {
+    "text": "九十三",
+    "lang": "zh",
+    "file": "numbers/zh/93.mp3"
+  },
+  {
+    "text": "九十四",
+    "lang": "zh",
+    "file": "numbers/zh/94.mp3"
+  },
+  {
+    "text": "九十五",
+    "lang": "zh",
+    "file": "numbers/zh/95.mp3"
+  },
+  {
+    "text": "九十六",
+    "lang": "zh",
+    "file": "numbers/zh/96.mp3"
+  },
+  {
+    "text": "九十七",
+    "lang": "zh",
+    "file": "numbers/zh/97.mp3"
+  },
+  {
+    "text": "九十八",
+    "lang": "zh",
+    "file": "numbers/zh/98.mp3"
+  },
+  {
+    "text": "九十九",
+    "lang": "zh",
+    "file": "numbers/zh/99.mp3"
+  },
+  {
+    "text": "一百",
+    "lang": "zh",
+    "file": "numbers/zh/100.mp3"
+  },
+  {
+    "text": "Red",
+    "lang": "en",
+    "file": "vocab/en/red.mp3"
+  },
+  {
+    "text": "红色",
+    "lang": "zh",
+    "file": "vocab/zh/red.mp3"
+  },
+  {
+    "text": "Blue",
+    "lang": "en",
+    "file": "vocab/en/blue.mp3"
+  },
+  {
+    "text": "蓝色",
+    "lang": "zh",
+    "file": "vocab/zh/blue.mp3"
+  },
+  {
+    "text": "Green",
+    "lang": "en",
+    "file": "vocab/en/green.mp3"
+  },
+  {
+    "text": "绿色",
+    "lang": "zh",
+    "file": "vocab/zh/green.mp3"
+  },
+  {
+    "text": "Yellow",
+    "lang": "en",
+    "file": "vocab/en/yellow.mp3"
+  },
+  {
+    "text": "黄色",
+    "lang": "zh",
+    "file": "vocab/zh/yellow.mp3"
+  },
+  {
+    "text": "Purple",
+    "lang": "en",
+    "file": "vocab/en/purple.mp3"
+  },
+  {
+    "text": "紫色",
+    "lang": "zh",
+    "file": "vocab/zh/purple.mp3"
+  },
+  {
+    "text": "Orange",
+    "lang": "en",
+    "file": "vocab/en/orange.mp3"
+  },
+  {
+    "text": "橙色",
+    "lang": "zh",
+    "file": "vocab/zh/orange.mp3"
+  },
+  {
+    "text": "Pink",
+    "lang": "en",
+    "file": "vocab/en/pink.mp3"
+  },
+  {
+    "text": "粉色",
+    "lang": "zh",
+    "file": "vocab/zh/pink.mp3"
+  },
+  {
+    "text": "White",
+    "lang": "en",
+    "file": "vocab/en/white.mp3"
+  },
+  {
+    "text": "白色",
+    "lang": "zh",
+    "file": "vocab/zh/white.mp3"
+  },
+  {
+    "text": "Black",
+    "lang": "en",
+    "file": "vocab/en/black.mp3"
+  },
+  {
+    "text": "黑色",
+    "lang": "zh",
+    "file": "vocab/zh/black.mp3"
+  },
+  {
+    "text": "Brown",
+    "lang": "en",
+    "file": "vocab/en/brown.mp3"
+  },
+  {
+    "text": "棕色",
+    "lang": "zh",
+    "file": "vocab/zh/brown.mp3"
+  },
+  {
+    "text": "Cat",
+    "lang": "en",
+    "file": "vocab/en/cat.mp3"
+  },
+  {
+    "text": "猫",
+    "lang": "zh",
+    "file": "vocab/zh/cat.mp3"
+  },
+  {
+    "text": "Dog",
+    "lang": "en",
+    "file": "vocab/en/dog.mp3"
+  },
+  {
+    "text": "狗",
+    "lang": "zh",
+    "file": "vocab/zh/dog.mp3"
+  },
+  {
+    "text": "Fish",
+    "lang": "en",
+    "file": "vocab/en/fish.mp3"
+  },
+  {
+    "text": "鱼",
+    "lang": "zh",
+    "file": "vocab/zh/fish.mp3"
+  },
+  {
+    "text": "Bird",
+    "lang": "en",
+    "file": "vocab/en/bird.mp3"
+  },
+  {
+    "text": "鸟",
+    "lang": "zh",
+    "file": "vocab/zh/bird.mp3"
+  },
+  {
+    "text": "Rabbit",
+    "lang": "en",
+    "file": "vocab/en/rabbit.mp3"
+  },
+  {
+    "text": "兔子",
+    "lang": "zh",
+    "file": "vocab/zh/rabbit.mp3"
+  },
+  {
+    "text": "Horse",
+    "lang": "en",
+    "file": "vocab/en/horse.mp3"
+  },
+  {
+    "text": "马",
+    "lang": "zh",
+    "file": "vocab/zh/horse.mp3"
+  },
+  {
+    "text": "Pig",
+    "lang": "en",
+    "file": "vocab/en/pig.mp3"
+  },
+  {
+    "text": "猪",
+    "lang": "zh",
+    "file": "vocab/zh/pig.mp3"
+  },
+  {
+    "text": "Cow",
+    "lang": "en",
+    "file": "vocab/en/cow.mp3"
+  },
+  {
+    "text": "牛",
+    "lang": "zh",
+    "file": "vocab/zh/cow.mp3"
+  },
+  {
+    "text": "Monkey",
+    "lang": "en",
+    "file": "vocab/en/monkey.mp3"
+  },
+  {
+    "text": "猴子",
+    "lang": "zh",
+    "file": "vocab/zh/monkey.mp3"
+  },
+  {
+    "text": "Elephant",
+    "lang": "en",
+    "file": "vocab/en/elephant.mp3"
+  },
+  {
+    "text": "大象",
+    "lang": "zh",
+    "file": "vocab/zh/elephant.mp3"
+  },
+  {
+    "text": "Tiger",
+    "lang": "en",
+    "file": "vocab/en/tiger.mp3"
+  },
+  {
+    "text": "老虎",
+    "lang": "zh",
+    "file": "vocab/zh/tiger.mp3"
+  },
+  {
+    "text": "Panda",
+    "lang": "en",
+    "file": "vocab/en/panda.mp3"
+  },
+  {
+    "text": "熊猫",
+    "lang": "zh",
+    "file": "vocab/zh/panda.mp3"
+  },
+  {
+    "text": "Circle",
+    "lang": "en",
+    "file": "vocab/en/circle.mp3"
+  },
+  {
+    "text": "圆形",
+    "lang": "zh",
+    "file": "vocab/zh/circle.mp3"
+  },
+  {
+    "text": "Square",
+    "lang": "en",
+    "file": "vocab/en/square.mp3"
+  },
+  {
+    "text": "正方形",
+    "lang": "zh",
+    "file": "vocab/zh/square.mp3"
+  },
+  {
+    "text": "Triangle",
+    "lang": "en",
+    "file": "vocab/en/triangle.mp3"
+  },
+  {
+    "text": "三角形",
+    "lang": "zh",
+    "file": "vocab/zh/triangle.mp3"
+  },
+  {
+    "text": "Star",
+    "lang": "en",
+    "file": "vocab/en/star.mp3"
+  },
+  {
+    "text": "星形",
+    "lang": "zh",
+    "file": "vocab/zh/star.mp3"
+  },
+  {
+    "text": "Heart",
+    "lang": "en",
+    "file": "vocab/en/heart.mp3"
+  },
+  {
+    "text": "心形",
+    "lang": "zh",
+    "file": "vocab/zh/heart.mp3"
+  },
+  {
+    "text": "Diamond",
+    "lang": "en",
+    "file": "vocab/en/diamond.mp3"
+  },
+  {
+    "text": "菱形",
+    "lang": "zh",
+    "file": "vocab/zh/diamond.mp3"
+  },
+  {
+    "text": "Moon",
+    "lang": "en",
+    "file": "vocab/en/moon.mp3"
+  },
+  {
+    "text": "月亮",
+    "lang": "zh",
+    "file": "vocab/zh/moon.mp3"
+  },
+  {
+    "text": "Sun",
+    "lang": "en",
+    "file": "vocab/en/sun.mp3"
+  },
+  {
+    "text": "太阳",
+    "lang": "zh",
+    "file": "vocab/zh/sun.mp3"
+  },
+  {
+    "text": "Apple",
+    "lang": "en",
+    "file": "vocab/en/apple.mp3"
+  },
+  {
+    "text": "苹果",
+    "lang": "zh",
+    "file": "vocab/zh/apple.mp3"
+  },
+  {
+    "text": "Banana",
+    "lang": "en",
+    "file": "vocab/en/banana.mp3"
+  },
+  {
+    "text": "香蕉",
+    "lang": "zh",
+    "file": "vocab/zh/banana.mp3"
+  },
+  {
+    "text": "Rice",
+    "lang": "en",
+    "file": "vocab/en/rice.mp3"
+  },
+  {
+    "text": "米饭",
+    "lang": "zh",
+    "file": "vocab/zh/rice.mp3"
+  },
+  {
+    "text": "Noodles",
+    "lang": "en",
+    "file": "vocab/en/noodles.mp3"
+  },
+  {
+    "text": "面条",
+    "lang": "zh",
+    "file": "vocab/zh/noodles.mp3"
+  },
+  {
+    "text": "Bread",
+    "lang": "en",
+    "file": "vocab/en/bread.mp3"
+  },
+  {
+    "text": "面包",
+    "lang": "zh",
+    "file": "vocab/zh/bread.mp3"
+  },
+  {
+    "text": "Milk",
+    "lang": "en",
+    "file": "vocab/en/milk.mp3"
+  },
+  {
+    "text": "牛奶",
+    "lang": "zh",
+    "file": "vocab/zh/milk.mp3"
+  },
+  {
+    "text": "Egg",
+    "lang": "en",
+    "file": "vocab/en/egg.mp3"
+  },
+  {
+    "text": "鸡蛋",
+    "lang": "zh",
+    "file": "vocab/zh/egg.mp3"
+  },
+  {
+    "text": "Watermelon",
+    "lang": "en",
+    "file": "vocab/en/watermelon.mp3"
+  },
+  {
+    "text": "西瓜",
+    "lang": "zh",
+    "file": "vocab/zh/watermelon.mp3"
+  },
+  {
+    "text": "Grape",
+    "lang": "en",
+    "file": "vocab/en/grape.mp3"
+  },
+  {
+    "text": "葡萄",
+    "lang": "zh",
+    "file": "vocab/zh/grape.mp3"
+  },
+  {
+    "text": "Cake",
+    "lang": "en",
+    "file": "vocab/en/cake.mp3"
+  },
+  {
+    "text": "蛋糕",
+    "lang": "zh",
+    "file": "vocab/zh/cake.mp3"
+  },
+  {
+    "text": "Pizza",
+    "lang": "en",
+    "file": "vocab/en/pizza.mp3"
+  },
+  {
+    "text": "比萨",
+    "lang": "zh",
+    "file": "vocab/zh/pizza.mp3"
+  },
+  {
+    "text": "Ice cream",
+    "lang": "en",
+    "file": "vocab/en/ice-cream.mp3"
+  },
+  {
+    "text": "冰淇淋",
+    "lang": "zh",
+    "file": "vocab/zh/ice-cream.mp3"
+  },
+  {
+    "text": "Flower",
+    "lang": "en",
+    "file": "vocab/en/flower.mp3"
+  },
+  {
+    "text": "花",
+    "lang": "zh",
+    "file": "vocab/zh/flower.mp3"
+  },
+  {
+    "text": "Tree",
+    "lang": "en",
+    "file": "vocab/en/tree.mp3"
+  },
+  {
+    "text": "树",
+    "lang": "zh",
+    "file": "vocab/zh/tree.mp3"
+  },
+  {
+    "text": "Rainbow",
+    "lang": "en",
+    "file": "vocab/en/rainbow.mp3"
+  },
+  {
+    "text": "彩虹",
+    "lang": "zh",
+    "file": "vocab/zh/rainbow.mp3"
+  },
+  {
+    "text": "Cloud",
+    "lang": "en",
+    "file": "vocab/en/cloud.mp3"
+  },
+  {
+    "text": "云",
+    "lang": "zh",
+    "file": "vocab/zh/cloud.mp3"
+  },
+  {
+    "text": "Wave",
+    "lang": "en",
+    "file": "vocab/en/wave.mp3"
+  },
+  {
+    "text": "波浪",
+    "lang": "zh",
+    "file": "vocab/zh/wave.mp3"
+  },
+  {
+    "text": "Leaf",
+    "lang": "en",
+    "file": "vocab/en/leaf.mp3"
+  },
+  {
+    "text": "叶子",
+    "lang": "zh",
+    "file": "vocab/zh/leaf.mp3"
+  },
+  {
+    "text": "Mushroom",
+    "lang": "en",
+    "file": "vocab/en/mushroom.mp3"
+  },
+  {
+    "text": "蘑菇",
+    "lang": "zh",
+    "file": "vocab/zh/mushroom.mp3"
+  },
+  {
+    "text": "Sunflower",
+    "lang": "en",
+    "file": "vocab/en/sunflower.mp3"
+  },
+  {
+    "text": "向日葵",
+    "lang": "zh",
+    "file": "vocab/zh/sunflower.mp3"
+  },
+  {
+    "text": "Airplane",
+    "lang": "en",
+    "file": "vocab/en/airplane.mp3"
+  },
+  {
+    "text": "Ant",
+    "lang": "en",
+    "file": "vocab/en/ant.mp3"
+  },
+  {
+    "text": "Bear",
+    "lang": "en",
+    "file": "vocab/en/bear.mp3"
+  },
+  {
+    "text": "Carrot",
+    "lang": "en",
+    "file": "vocab/en/carrot.mp3"
+  },
+  {
+    "text": "Dinosaur",
+    "lang": "en",
+    "file": "vocab/en/dinosaur.mp3"
+  },
+  {
+    "text": "Door",
+    "lang": "en",
+    "file": "vocab/en/door.mp3"
+  },
+  {
+    "text": "Eye",
+    "lang": "en",
+    "file": "vocab/en/eye.mp3"
+  },
+  {
+    "text": "Frog",
+    "lang": "en",
+    "file": "vocab/en/frog.mp3"
+  },
+  {
+    "text": "Flag",
+    "lang": "en",
+    "file": "vocab/en/flag.mp3"
+  },
+  {
+    "text": "Gorilla",
+    "lang": "en",
+    "file": "vocab/en/gorilla.mp3"
+  },
+  {
+    "text": "Gift",
+    "lang": "en",
+    "file": "vocab/en/gift.mp3"
+  },
+  {
+    "text": "House",
+    "lang": "en",
+    "file": "vocab/en/house.mp3"
+  },
+  {
+    "text": "Island",
+    "lang": "en",
+    "file": "vocab/en/island.mp3"
+  },
+  {
+    "text": "Juice",
+    "lang": "en",
+    "file": "vocab/en/juice.mp3"
+  },
+  {
+    "text": "Jellyfish",
+    "lang": "en",
+    "file": "vocab/en/jellyfish.mp3"
+  },
+  {
+    "text": "Kite",
+    "lang": "en",
+    "file": "vocab/en/kite.mp3"
+  },
+  {
+    "text": "King",
+    "lang": "en",
+    "file": "vocab/en/king.mp3"
+  },
+  {
+    "text": "Koala",
+    "lang": "en",
+    "file": "vocab/en/koala.mp3"
+  },
+  {
+    "text": "Lion",
+    "lang": "en",
+    "file": "vocab/en/lion.mp3"
+  },
+  {
+    "text": "Lemon",
+    "lang": "en",
+    "file": "vocab/en/lemon.mp3"
+  },
+  {
+    "text": "Light",
+    "lang": "en",
+    "file": "vocab/en/light.mp3"
+  },
+  {
+    "text": "Nut",
+    "lang": "en",
+    "file": "vocab/en/nut.mp3"
+  },
+  {
+    "text": "Notebook",
+    "lang": "en",
+    "file": "vocab/en/notebook.mp3"
+  },
+  {
+    "text": "Octopus",
+    "lang": "en",
+    "file": "vocab/en/octopus.mp3"
+  },
+  {
+    "text": "Owl",
+    "lang": "en",
+    "file": "vocab/en/owl.mp3"
+  },
+  {
+    "text": "Penguin",
+    "lang": "en",
+    "file": "vocab/en/penguin.mp3"
+  },
+  {
+    "text": "Peach",
+    "lang": "en",
+    "file": "vocab/en/peach.mp3"
+  },
+  {
+    "text": "Queen",
+    "lang": "en",
+    "file": "vocab/en/queen.mp3"
+  },
+  {
+    "text": "Question",
+    "lang": "en",
+    "file": "vocab/en/question.mp3"
+  },
+  {
+    "text": "Rocket",
+    "lang": "en",
+    "file": "vocab/en/rocket.mp3"
+  },
+  {
+    "text": "Snake",
+    "lang": "en",
+    "file": "vocab/en/snake.mp3"
+  },
+  {
+    "text": "Turtle",
+    "lang": "en",
+    "file": "vocab/en/turtle.mp3"
+  },
+  {
+    "text": "Train",
+    "lang": "en",
+    "file": "vocab/en/train.mp3"
+  },
+  {
+    "text": "Umbrella",
+    "lang": "en",
+    "file": "vocab/en/umbrella.mp3"
+  },
+  {
+    "text": "Unicorn",
+    "lang": "en",
+    "file": "vocab/en/unicorn.mp3"
+  },
+  {
+    "text": "Violin",
+    "lang": "en",
+    "file": "vocab/en/violin.mp3"
+  },
+  {
+    "text": "Volcano",
+    "lang": "en",
+    "file": "vocab/en/volcano.mp3"
+  },
+  {
+    "text": "Whale",
+    "lang": "en",
+    "file": "vocab/en/whale.mp3"
+  },
+  {
+    "text": "Worm",
+    "lang": "en",
+    "file": "vocab/en/worm.mp3"
+  },
+  {
+    "text": "Xylophone",
+    "lang": "en",
+    "file": "vocab/en/xylophone.mp3"
+  },
+  {
+    "text": "Yarn",
+    "lang": "en",
+    "file": "vocab/en/yarn.mp3"
+  },
+  {
+    "text": "Zebra",
+    "lang": "en",
+    "file": "vocab/en/zebra.mp3"
+  },
+  {
+    "text": "How many apples?",
+    "lang": "en",
+    "file": "vocab/en/how-many-apples.mp3"
+  },
+  {
+    "text": "How many oranges?",
+    "lang": "en",
+    "file": "vocab/en/how-many-oranges.mp3"
+  },
+  {
+    "text": "How many lemons?",
+    "lang": "en",
+    "file": "vocab/en/how-many-lemons.mp3"
+  },
+  {
+    "text": "How many strawberries?",
+    "lang": "en",
+    "file": "vocab/en/how-many-strawberries.mp3"
+  },
+  {
+    "text": "How many blueberries?",
+    "lang": "en",
+    "file": "vocab/en/how-many-blueberries.mp3"
+  },
+  {
+    "text": "How many bananas?",
+    "lang": "en",
+    "file": "vocab/en/how-many-bananas.mp3"
+  },
+  {
+    "text": "How many cats?",
+    "lang": "en",
+    "file": "vocab/en/how-many-cats.mp3"
+  },
+  {
+    "text": "How many dogs?",
+    "lang": "en",
+    "file": "vocab/en/how-many-dogs.mp3"
+  },
+  {
+    "text": "How many frogs?",
+    "lang": "en",
+    "file": "vocab/en/how-many-frogs.mp3"
+  },
+  {
+    "text": "How many bees?",
+    "lang": "en",
+    "file": "vocab/en/how-many-bees.mp3"
+  },
+  {
+    "text": "How many butterflies?",
+    "lang": "en",
+    "file": "vocab/en/how-many-butterflies.mp3"
+  },
+  {
+    "text": "How many ladybugs?",
+    "lang": "en",
+    "file": "vocab/en/how-many-ladybugs.mp3"
+  },
+  {
+    "text": "How many flowers?",
+    "lang": "en",
+    "file": "vocab/en/how-many-flowers.mp3"
+  },
+  {
+    "text": "How many sunflowers?",
+    "lang": "en",
+    "file": "vocab/en/how-many-sunflowers.mp3"
+  },
+  {
+    "text": "How many stars?",
+    "lang": "en",
+    "file": "vocab/en/how-many-stars.mp3"
+  },
+  {
+    "text": "How many gems?",
+    "lang": "en",
+    "file": "vocab/en/how-many-gems.mp3"
+  },
+  {
+    "text": "How many balloons?",
+    "lang": "en",
+    "file": "vocab/en/how-many-balloons.mp3"
+  },
+  {
+    "text": "How many cookies?",
+    "lang": "en",
+    "file": "vocab/en/how-many-cookies.mp3"
+  },
+  {
+    "text": "How many cupcakes?",
+    "lang": "en",
+    "file": "vocab/en/how-many-cupcakes.mp3"
+  },
+  {
+    "text": "How many hearts?",
+    "lang": "en",
+    "file": "vocab/en/how-many-hearts.mp3"
+  },
+  {
+    "text": "How many fish?",
+    "lang": "en",
+    "file": "vocab/en/how-many-fish.mp3"
+  },
+  {
+    "text": "How many ducks?",
+    "lang": "en",
+    "file": "vocab/en/how-many-ducks.mp3"
+  },
+  {
+    "text": "How many beetles?",
+    "lang": "en",
+    "file": "vocab/en/how-many-beetles.mp3"
+  },
+  {
+    "text": "口",
+    "lang": "zh",
+    "file": "radicals/口.mp3"
+  },
+  {
+    "text": "means mouth",
+    "lang": "en",
+    "file": "radicals/口-meaning.mp3"
+  },
+  {
+    "text": "日",
+    "lang": "zh",
+    "file": "radicals/日.mp3"
+  },
+  {
+    "text": "means sun",
+    "lang": "en",
+    "file": "radicals/日-meaning.mp3"
+  },
+  {
+    "text": "月",
+    "lang": "zh",
+    "file": "radicals/月.mp3"
+  },
+  {
+    "text": "means moon",
+    "lang": "en",
+    "file": "radicals/月-meaning.mp3"
+  },
+  {
+    "text": "木",
+    "lang": "zh",
+    "file": "radicals/木.mp3"
+  },
+  {
+    "text": "means tree",
+    "lang": "en",
+    "file": "radicals/木-meaning.mp3"
+  },
+  {
+    "text": "水",
+    "lang": "zh",
+    "file": "radicals/水.mp3"
+  },
+  {
+    "text": "means water",
+    "lang": "en",
+    "file": "radicals/水-meaning.mp3"
+  },
+  {
+    "text": "火",
+    "lang": "zh",
+    "file": "radicals/火.mp3"
+  },
+  {
+    "text": "means fire",
+    "lang": "en",
+    "file": "radicals/火-meaning.mp3"
+  },
+  {
+    "text": "土",
+    "lang": "zh",
+    "file": "radicals/土.mp3"
+  },
+  {
+    "text": "means earth",
+    "lang": "en",
+    "file": "radicals/土-meaning.mp3"
+  },
+  {
+    "text": "人",
+    "lang": "zh",
+    "file": "radicals/人.mp3"
+  },
+  {
+    "text": "means person",
+    "lang": "en",
+    "file": "radicals/人-meaning.mp3"
+  },
+  {
+    "text": "大",
+    "lang": "zh",
+    "file": "radicals/大.mp3"
+  },
+  {
+    "text": "means big",
+    "lang": "en",
+    "file": "radicals/大-meaning.mp3"
+  },
+  {
+    "text": "小",
+    "lang": "zh",
+    "file": "radicals/小.mp3"
+  },
+  {
+    "text": "means small",
+    "lang": "en",
+    "file": "radicals/小-meaning.mp3"
+  },
+  {
+    "text": "山",
+    "lang": "zh",
+    "file": "radicals/山.mp3"
+  },
+  {
+    "text": "means mountain",
+    "lang": "en",
+    "file": "radicals/山-meaning.mp3"
+  },
+  {
+    "text": "女",
+    "lang": "zh",
+    "file": "radicals/女.mp3"
+  },
+  {
+    "text": "means woman",
+    "lang": "en",
+    "file": "radicals/女-meaning.mp3"
+  },
+  {
+    "text": "子",
+    "lang": "zh",
+    "file": "radicals/子.mp3"
+  },
+  {
+    "text": "means child",
+    "lang": "en",
+    "file": "radicals/子-meaning.mp3"
+  },
+  {
+    "text": "心",
+    "lang": "zh",
+    "file": "radicals/心.mp3"
+  },
+  {
+    "text": "means heart",
+    "lang": "en",
+    "file": "radicals/心-meaning.mp3"
+  },
+  {
+    "text": "手",
+    "lang": "zh",
+    "file": "radicals/手.mp3"
+  },
+  {
+    "text": "means hand",
+    "lang": "en",
+    "file": "radicals/手-meaning.mp3"
+  },
+  {
+    "text": "品",
+    "lang": "zh",
+    "file": "radicals/品.mp3"
+  },
+  {
+    "text": "明",
+    "lang": "zh",
+    "file": "radicals/明.mp3"
+  },
+  {
+    "text": "林",
+    "lang": "zh",
+    "file": "radicals/林.mp3"
+  },
+  {
+    "text": "森",
+    "lang": "zh",
+    "file": "radicals/森.mp3"
+  },
+  {
+    "text": "淼",
+    "lang": "zh",
+    "file": "radicals/淼.mp3"
+  },
+  {
+    "text": "江",
+    "lang": "zh",
+    "file": "radicals/江.mp3"
+  },
+  {
+    "text": "炎",
+    "lang": "zh",
+    "file": "radicals/炎.mp3"
+  },
+  {
+    "text": "灾",
+    "lang": "zh",
+    "file": "radicals/灾.mp3"
+  },
+  {
+    "text": "圭",
+    "lang": "zh",
+    "file": "radicals/圭.mp3"
+  },
+  {
+    "text": "地",
+    "lang": "zh",
+    "file": "radicals/地.mp3"
+  },
+  {
+    "text": "从",
+    "lang": "zh",
+    "file": "radicals/从.mp3"
+  },
+  {
+    "text": "休",
+    "lang": "zh",
+    "file": "radicals/休.mp3"
+  },
+  {
+    "text": "天",
+    "lang": "zh",
+    "file": "radicals/天.mp3"
+  },
+  {
+    "text": "因",
+    "lang": "zh",
+    "file": "radicals/因.mp3"
+  },
+  {
+    "text": "尖",
+    "lang": "zh",
+    "file": "radicals/尖.mp3"
+  },
+  {
+    "text": "岩",
+    "lang": "zh",
+    "file": "radicals/岩.mp3"
+  },
+  {
+    "text": "好",
+    "lang": "zh",
+    "file": "radicals/好.mp3"
+  },
+  {
+    "text": "妈",
+    "lang": "zh",
+    "file": "radicals/妈.mp3"
+  },
+  {
+    "text": "思",
+    "lang": "zh",
+    "file": "radicals/思.mp3"
+  },
+  {
+    "text": "性",
+    "lang": "zh",
+    "file": "radicals/性.mp3"
+  },
+  {
+    "text": "打",
+    "lang": "zh",
+    "file": "radicals/打.mp3"
+  },
+  {
+    "text": "把",
+    "lang": "zh",
+    "file": "radicals/把.mp3"
+  },
+  {
+    "text": "一",
+    "lang": "zh",
+    "file": "chars/一.mp3"
+  },
+  {
+    "text": "二",
+    "lang": "zh",
+    "file": "chars/二.mp3"
+  },
+  {
+    "text": "三",
+    "lang": "zh",
+    "file": "chars/三.mp3"
+  },
+  {
+    "text": "四",
+    "lang": "zh",
+    "file": "chars/四.mp3"
+  },
+  {
+    "text": "五",
+    "lang": "zh",
+    "file": "chars/五.mp3"
+  },
+  {
+    "text": "六",
+    "lang": "zh",
+    "file": "chars/六.mp3"
+  },
+  {
+    "text": "七",
+    "lang": "zh",
+    "file": "chars/七.mp3"
+  },
+  {
+    "text": "八",
+    "lang": "zh",
+    "file": "chars/八.mp3"
+  },
+  {
+    "text": "九",
+    "lang": "zh",
+    "file": "chars/九.mp3"
+  },
+  {
+    "text": "十",
+    "lang": "zh",
+    "file": "chars/十.mp3"
+  },
+  {
+    "text": "大",
+    "lang": "zh",
+    "file": "chars/大.mp3"
+  },
+  {
+    "text": "小",
+    "lang": "zh",
+    "file": "chars/小.mp3"
+  },
+  {
+    "text": "上",
+    "lang": "zh",
+    "file": "chars/上.mp3"
+  },
+  {
+    "text": "下",
+    "lang": "zh",
+    "file": "chars/下.mp3"
+  },
+  {
+    "text": "左",
+    "lang": "zh",
+    "file": "chars/左.mp3"
+  },
+  {
+    "text": "右",
+    "lang": "zh",
+    "file": "chars/右.mp3"
+  },
+  {
+    "text": "中",
+    "lang": "zh",
+    "file": "chars/中.mp3"
+  },
+  {
+    "text": "人",
+    "lang": "zh",
+    "file": "chars/人.mp3"
+  },
+  {
+    "text": "口",
+    "lang": "zh",
+    "file": "chars/口.mp3"
+  },
+  {
+    "text": "日",
+    "lang": "zh",
+    "file": "chars/日.mp3"
+  },
+  {
+    "text": "月",
+    "lang": "zh",
+    "file": "chars/月.mp3"
+  },
+  {
+    "text": "火",
+    "lang": "zh",
+    "file": "chars/火.mp3"
+  },
+  {
+    "text": "水",
+    "lang": "zh",
+    "file": "chars/水.mp3"
+  },
+  {
+    "text": "木",
+    "lang": "zh",
+    "file": "chars/木.mp3"
+  },
+  {
+    "text": "金",
+    "lang": "zh",
+    "file": "chars/金.mp3"
+  },
+  {
+    "text": "土",
+    "lang": "zh",
+    "file": "chars/土.mp3"
+  },
+  {
+    "text": "山",
+    "lang": "zh",
+    "file": "chars/山.mp3"
+  },
+  {
+    "text": "川",
+    "lang": "zh",
+    "file": "chars/川.mp3"
+  },
+  {
+    "text": "田",
+    "lang": "zh",
+    "file": "chars/田.mp3"
+  }
+]

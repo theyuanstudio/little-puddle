@@ -180,12 +180,22 @@
             playNote(NOTES.C6, 0.8, 0.14, { delay: 0.5, wet: 0.4 });
         },
 
-        // Speech — still uses speechSynthesis but with better settings
+        // Speech — uses pre-generated Azure Speech MP3s, falls back to browser TTS
         speak: function(text, lang) {
             if (!audioEnabled) return;
+            var normLang = (lang === 'zh' || lang === 'zh-CN') ? 'zh' : 'en';
+            var key = text.toLowerCase() + '|' + normLang;
+            var file = window._SPEECH_FILES && window._SPEECH_FILES[key];
+            if (file) {
+                var audio = new Audio(file);
+                audio.volume = 0.9;
+                audio.play().catch(function() {});
+                return;
+            }
+            // Fallback to browser speechSynthesis
             speechSynthesis.cancel();
-            const u = new SpeechSynthesisUtterance(text);
-            if (lang === 'zh' || lang === 'zh-CN') {
+            var u = new SpeechSynthesisUtterance(text);
+            if (normLang === 'zh') {
                 u.lang = 'zh-CN';
                 u.rate = 0.75;
                 u.pitch = 1.1;

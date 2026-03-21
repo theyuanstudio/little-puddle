@@ -43,7 +43,9 @@
         .size-btn{background:#e8f5e9;border:2px solid #a5d6a7;padding:5px 12px;border-radius:14px;font-size:12px;cursor:pointer;color:#2e7d32;font-weight:600;transition:all .2s}
         .size-btn.active{background:#4caf50;border-color:#2e7d32;color:white}
 
-        #start-screen{position:absolute;top:0;left:0;right:0;bottom:0;background:url('assets/thumbnails/memory-match.png') center/cover no-repeat, linear-gradient(180deg, #e8f5e9, #c8e6c9, #a5d6a7);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;z-index:10}
+        #start-screen{position:fixed;top:0;left:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:100;overflow:auto;padding:20px;background:url('assets/thumbnails/memory-match.png') center/cover no-repeat, linear-gradient(180deg, #e8f5e9, #c8e6c9, #a5d6a7)}
+        .start-character{width:80px;height:80px;margin-bottom:-48px;z-index:2;position:relative}
+        .start-card{background:rgba(255,255,255,0.92);border-radius:24px;padding:40px;padding-top:64px;display:flex;flex-direction:column;align-items:center;gap:16px;width:90%;max-width:400px;box-shadow:0 4px 24px rgba(0,0,0,0.06)}
         h1{color:#2e7d32;font-size:28px}
         .subtitle{color:#4caf50;font-size:16px}
         .btn{background:linear-gradient(135deg,#66bb6a,#4caf50);color:white;border:none;padding:18px 44px;font-size:22px;border-radius:16px;cursor:pointer;font-weight:600;box-shadow:0 4px 16px rgba(76,175,80,0.3)}
@@ -69,9 +71,12 @@
 <body>
 <div id="game">
     <div id="start-screen">
-        <h1>🧠 Memory Match</h1>
-        <p class="subtitle">Find the matching pairs!</p>
-        <button class="btn" onclick="startGame()">Start</button>
+        <img class="start-character" src="assets/character/waving.png" alt="">
+        <div class="start-card">
+            <h1>🧠 Memory Match</h1>
+            <p class="subtitle">Find the matching pairs!</p>
+            <button class="btn" onclick="startGame()">Start</button>
+        </div>
     </div>
 
     <div id="win-screen">
@@ -106,6 +111,7 @@
     <div class="feedback" id="feedback"></div>
 </div>
 
+<script src="speech-lookup.js"></script>
 <script src="audio-engine.js"></script>
 <script>
 const DECKS = {

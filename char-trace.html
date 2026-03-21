@@ -121,14 +121,14 @@
             transform: translate(-50%, -50%) scale(1.2);
         }
 
-        #start-screen, #complete-screen {
+        #complete-screen {
             position: absolute;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
             background: rgba(255, 255, 255, 0.95);
-            display: flex;
+            display: none;
             flex-direction: column;
             align-items: center;
             justify-content: center;
@@ -138,12 +138,21 @@
         }
 
         #start-screen {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+            overflow: auto;
+            padding: 20px;
             background: url('assets/thumbnails/char-trace.png') center/cover no-repeat,
-                        rgba(255, 255, 255, 0.85);
-            background-blend-mode: overlay;
+                        linear-gradient(180deg, #e8f5e9, #c8e6c9, #a5d6a7);
         }
 
-        #complete-screen { display: none; }
+        .start-character { width:80px;height:80px;margin-bottom:-48px;z-index:2;position:relative }
+        .start-card { background:rgba(255,255,255,0.92);border-radius:24px;padding:40px;padding-top:64px;display:flex;flex-direction:column;align-items:center;gap:16px;width:90%;max-width:400px;box-shadow:0 4px 24px rgba(0,0,0,0.06) }
 
         h1 {
             color: #2e7d32;
@@ -261,10 +270,13 @@
         <div id="celebration">🌱</div>
 
         <div id="start-screen">
-            <h1>🌱 Little Puddle</h1>
-            <p class="subtitle">Trace to help the plants grow!</p>
-            <div class="set-selector" id="set-selector"></div>
-            <button class="btn" onclick="startGame()">Start</button>
+            <img class="start-character" src="assets/character/waving.png" alt="">
+            <div class="start-card">
+                <h1>🌱 Little Puddle</h1>
+                <p class="subtitle">Trace to help the plants grow!</p>
+                <div class="set-selector" id="set-selector"></div>
+                <button class="btn" onclick="startGame()">Start</button>
+            </div>
         </div>
 
         <div id="complete-screen">
@@ -275,6 +287,7 @@
         </div>
     </div>
 
+    <script src="speech-lookup.js"></script>
     <script src="audio-engine.js"></script>
     <script>
         // Character Sets
